@@ -31,21 +31,19 @@ The common thread is research engineering: build a useful prototype, record what
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/cleantext-light.png">
-  <img src="assets/projects/cleantext-light.png" alt="Real CleanText Studio desktop interface showing structured document cleanup and preview" width="880">
+  <img src="assets/projects/cleantext-light.png" alt="CleanText Studio v2.5.5 running on Windows with the source editor, document preview, and rules inspector" width="880">
 </picture>
 
-**Local-first document processing for Windows, macOS, and Linux.** CleanText Studio turns copied pages, Markdown, HTML, TXT, and supported DOCX files into editable documents without flattening useful structure. Its **Document Structure Recovery Engine** produces one canonical `DocumentTree` consumed by text view, preview, validation, and DOCX export.
+**Local-first document and Markdown workspace for Windows, macOS, Linux, and the Web.** CleanText Studio cleans copied text and converts Markdown, TXT, and DOCX while retaining document structure. The desktop app also imports legacy binary DOC files when LibreOffice is installed.
 
-- Markdown and HTML structure recovery for headings, lists, links, quotes, code, tables, and paragraphs.
-- Native DOCX import with merged-cell preservation and source-aware structure handling.
-- A shared formula AST for supported LaTeX and Word OMML, with editable OMML equations on export.
-- Native Word tables and formulas rather than a text-only approximation.
-- Local cleanup, preview, and export by default; optional AI refinement is explicitly user initiated.
-- Real Qt desktop UI, automated tests, versioned releases, cross-platform packaging, and checksum-backed delivery.
+- Work in separate source and preview cards, collapse the sidebar, and choose System, Light, or Dark appearance.
+- Export Agent-ready Markdown that preserves instructions, code blocks, and paths without sending the document to an AI service.
+- Preserve headings, lists, links, and tables. The desktop app supports editable Word equations for supported LaTeX and OMML.
+- Use the browser for local conversion or the Qt desktop app for the full cleaning rules and optional AI refinement.
 
-`Python` · `Qt desktop` · `Markdown / HTML / DOCX` · `LaTeX AST / OMML` · `local-first`
+`Python` · `Qt desktop` · `TypeScript` · `Markdown / TXT / DOCX` · `LaTeX AST / OMML`
 
-[Source](https://github.com/SiriZhao/CleanText-Studio) · [v2.1.0 release](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.1.0) · [Latest releases](https://github.com/SiriZhao/CleanText-Studio/releases)
+[Source](https://github.com/SiriZhao/CleanText-Studio) · [Open the Web workspace](https://sirizhao.github.io/CleanText-Studio/) · [Download v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5)
 
 #### CleanText Studio — Anna-compatible Edition
 
