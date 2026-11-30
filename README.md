@@ -34,16 +34,18 @@ The common thread is research engineering: build a useful prototype, record what
   <img src="assets/projects/cleantext-light.png" alt="CleanText Studio v2.5.5 running on Windows with the source editor, document preview, and rules inspector" width="880">
 </picture>
 
-**Local-first document and Markdown workspace for Windows, macOS, Linux, and the Web.** CleanText Studio cleans copied text and converts Markdown, TXT, and DOCX while retaining document structure. The desktop app also imports legacy binary DOC files when LibreOffice is installed.
+**Local-first document and Markdown workspace for Windows, macOS, Linux, and the Web.** CleanText Studio cleans copied text and converts Markdown, TXT, and DOCX while retaining document structure. Desktop file conversion is built into the main workspace, alongside cleanup and preview. Legacy binary DOC input requires LibreOffice on the desktop.
 
-- Work in separate source and preview cards, collapse the sidebar, and choose System, Light, or Dark appearance.
+<img src="assets/projects/cleantext-conversion.png" alt="CleanText Studio v2.5.5 with in-window file conversion, Markdown source, and structured Word preview" width="880">
+
+- Work in separate source and preview cards and collapse the sidebar for more room. Language and theme follow the system by default; Light and Dark remain available.
 - Export Agent-ready Markdown that preserves instructions, code blocks, and paths without sending the document to an AI service.
 - Preserve headings, lists, links, and tables. The desktop app supports editable Word equations for supported LaTeX and OMML.
-- Use the browser for local conversion or the Qt desktop app for the full cleaning rules and optional AI refinement.
+- Use the browser in the same 12 interface languages as desktop and export cleaned results as TXT, DOCX, or structured Markdown. Desktop provides the full cleaning rules and optional AI refinement.
 
 `Python` · `Qt desktop` · `TypeScript` · `Markdown / TXT / DOCX` · `LaTeX AST / OMML`
 
-[Source](https://github.com/SiriZhao/CleanText-Studio) · [Open the Web workspace](https://sirizhao.github.io/CleanText-Studio/) · [Download v2.5.5](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v2.5.5)
+[Source](https://github.com/SiriZhao/CleanText-Studio) · [Open the Web workspace](https://sirizhao.github.io/CleanText-Studio/) · [Download the latest v2.5.5 build](https://github.com/SiriZhao/CleanText-Studio/releases/latest)
 
 #### CleanText Studio — Anna-compatible Edition
 
