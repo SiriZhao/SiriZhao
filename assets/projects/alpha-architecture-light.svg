@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+<title id="title">Alpha Mosaic agent-native architecture</title><desc id="desc">Agent hosts and Skills reach one ApplicationService through MCP; an external agent foundation supervises version-bound adapters, NDJSON events and a durable task store; research engines produce evidence-backed reports. Broker access is disabled.</desc>
+<rect width="1200" height="600" rx="16" fill="#f8fafc"/>
+<text x="40" y="44" fill="#5b5bd6" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">ALPHA MOSAIC · AGENT-NATIVE QUANTITATIVE RESEARCH HUB</text>
+<text x="40" y="72" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="400">One ApplicationService boundary · evidence-first contracts · broker access disabled</text>
+<rect x="40" y="96" width="352" height="84" rx="10" fill="#ecebfa" stroke="#5b5bd6" stroke-width="1.6"/>
+<text x="54" y="122" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Agent hosts</text>
+<text x="54" y="144" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">ChatGPT · Codex · Claude Code</text>
+<text x="54" y="162" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">Skills discover the workflow</text>
+<rect x="432" y="96" width="352" height="84" rx="10" fill="#ecebfa" stroke="#5b5bd6" stroke-width="1.6"/>
+<text x="446" y="122" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">5 Agent Skills</text>
+<text x="446" y="144" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">incl. multi-agent-research</text>
+<text x="446" y="162" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">bounded polling · evidence</text>
+<rect x="824" y="96" width="352" height="84" rx="10" fill="#ecebfa" stroke="#5b5bd6" stroke-width="1.6"/>
+<text x="838" y="122" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">MCP server · 37 tools</text>
+<text x="838" y="144" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">stdio + authenticated HTTP</text>
+<text x="838" y="162" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">read-only research surface</text>
+<path d="M392 138H425m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#5b5bd6" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M784 138H817m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#5b5bd6" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="40" y="204" width="1136" height="48" rx="10" fill="#ecebfa" stroke="#5b5bd6" stroke-width="1.6"/>
+<text x="608.0" y="233.0" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650" text-anchor="middle">ApplicationService — single orchestration authority</text>
+<path d="M310 180V204" stroke="#5b5bd6" stroke-width="1.8"/>
+<path d="M890 180V204" stroke="#5b5bd6" stroke-width="1.8"/>
+<rect x="40" y="276" width="540" height="176" rx="10" fill="#ffffff" stroke="#5b5bd6" stroke-width="1.6"/>
+<text x="56" y="302" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">External Agent Foundation</text>
+<rect x="56" y="310" width="508" height="26" rx="6" fill="#ecebfa"/>
+<text x="68" y="328" fill="#334155" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">Adapter contract + registry · version-bound discovery</text>
+<rect x="56" y="340" width="508" height="26" rx="6" fill="#ecebfa"/>
+<text x="68" y="358" fill="#334155" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">Worker supervisor · fixed commands · shell=False</text>
+<rect x="56" y="370" width="508" height="26" rx="6" fill="#ecebfa"/>
+<text x="68" y="388" fill="#334155" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">NDJSON v1 events · sequence · tool evidence · provenance</text>
+<rect x="56" y="400" width="508" height="26" rx="6" fill="#ecebfa"/>
+<text x="68" y="418" fill="#334155" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">SQLite task store · idempotency · INTERRUPTED fencing</text>
+<rect x="620" y="276" width="540" height="176" rx="10" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.6"/>
+<text x="636" y="302" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Data &amp; research engines</text>
+<rect x="636" y="316" width="246" height="36" rx="8" fill="#ffffff" stroke="#1a7f5a" stroke-width="1.4"/>
+<text x="648" y="332" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="600">OpenBB / Nasdaq</text>
+<text x="648" y="346" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400">verified</text>
+<rect x="898" y="316" width="246" height="36" rx="8" fill="#ffffff" stroke="#1a7f5a" stroke-width="1.4"/>
+<text x="910" y="332" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="600">QuantStats</text>
+<text x="910" y="346" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400">verified</text>
+<rect x="636" y="360" width="246" height="36" rx="8" fill="#ffffff" stroke="#1a7f5a" stroke-width="1.4"/>
+<text x="648" y="376" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="600">PyPortfolioOpt</text>
+<text x="648" y="390" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400">verified</text>
+<rect x="898" y="360" width="246" height="36" rx="8" fill="#ffffff" stroke="#5b6b7c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="910" y="376" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="600">TradingAgents 1.0.1</text>
+<text x="910" y="390" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400">WSL2 blocked</text>
+<rect x="636" y="404" width="246" height="36" rx="8" fill="#ffffff" stroke="#5b6b7c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="648" y="420" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="600">Danelfin MCP</text>
+<text x="648" y="434" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400">not configured</text>
+<rect x="898" y="404" width="246" height="36" rx="8" fill="#ffffff" stroke="#5b6b7c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="910" y="420" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="600">QuantConnect LEAN</text>
+<text x="910" y="434" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400">env blocked</text>
+<path d="M310 252V276" stroke="#5b5bd6" stroke-width="1.8"/>
+<path d="M890 252V276" stroke="#5b5bd6" stroke-width="1.8"/>
+<path d="M580 364H613m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#5b5bd6" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="40" y="476" width="1136" height="48" rx="10" fill="#edf1f5" stroke="#47617a" stroke-width="1.6"/>
+<text x="608.0" y="505.0" fill="#0f172a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650" text-anchor="middle">Evidence → evaluation → reports · JSON / Markdown · provenance · SHA-256</text>
+<path d="M608 452V476" stroke="#47617a" stroke-width="1.8"/>
+<path d="M40 552h34" stroke="#47617a" stroke-width="1.8"/>
+<text x="82" y="556" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">implemented / verified locally</text>
+<path d="M370 552h34" stroke="#5b6b7c" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="412" y="556" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">adapter present but unavailable / blocked</text>
+<text x="40" y="582" fill="#5b6b7c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">v0.3.0-rc1 prerelease · 502 tests passed · Ruff / Pyright clean · research infrastructure, no order route</text>
+</svg>
