@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+<title id="title">CleanText Studio architecture</title><desc id="desc">Desktop and web clients share product concepts; a deterministic document engine handles parsing, conversion and export, while an optional AI layer handles writing and rewriting with user review. Local model runtime is part of the unreleased v3 candidate.</desc>
+<rect width="1200" height="470" rx="16" fill="#0d1117"/>
+<text x="40" y="44" fill="#58a6e0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">CLEANTEXT STUDIO · LOCAL-FIRST DOCUMENT WORKBENCH</text>
+<text x="40" y="72" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="400">Deterministic structure engine + optional AI layer · desktop and web clients</text>
+<rect x="40" y="96" width="540" height="84" rx="10" fill="#122334" stroke="#58a6e0" stroke-width="1.6"/>
+<text x="54" y="122" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Desktop</text>
+<text x="54" y="144" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">PySide6 / Qt — v2.5.5 released</text>
+<text x="54" y="162" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">Tauri 2 + React 19 — v3 in development</text>
+<rect x="620" y="96" width="540" height="84" rx="10" fill="#122334" stroke="#58a6e0" stroke-width="1.6"/>
+<text x="634" y="122" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Web</text>
+<text x="634" y="144" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">TypeScript · Vite · Web Worker</text>
+<text x="634" y="162" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">local processing · 12 interface languages</text>
+<path d="M310 180V212" stroke="#58a6e0" stroke-width="1.8"/>
+<path d="M480 180V196H890V212" stroke="#58a6e0" stroke-width="1.8" fill="none"/>
+<path d="M700 180V204H460V212" stroke="#58a6e0" stroke-width="1.8" fill="none"/>
+<rect x="40" y="212" width="540" height="164" rx="10" fill="#161b22" stroke="#58a6e0" stroke-width="1.6"/>
+<text x="56" y="238" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Deterministic engine</text>
+<rect x="56" y="247" width="508" height="25" rx="6" fill="#122334"/>
+<text x="68" y="264" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">Markdown / HTML / DOCX parsing → DocumentTree</text>
+<rect x="56" y="275" width="508" height="25" rx="6" fill="#122334"/>
+<text x="68" y="292" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">cleanup rules · structure-aware conversion</text>
+<rect x="56" y="303" width="508" height="25" rx="6" fill="#122334"/>
+<text x="68" y="320" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">TXT / Markdown / DOCX (OOXML · OMML) export</text>
+<rect x="56" y="331" width="508" height="25" rx="6" fill="#122334"/>
+<text x="68" y="348" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">diagnostics · reproducible, reviewable output</text>
+<rect x="620" y="212" width="540" height="164" rx="10" fill="#161b22" stroke="#58a6e0" stroke-width="1.6" stroke-dasharray="0"/>
+<text x="636" y="238" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Optional AI layer</text>
+<rect x="636" y="247" width="508" height="25" rx="6" fill="#122334"/>
+<text x="648" y="264" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">BYOK cloud providers · user-confirmed requests</text>
+<rect x="636" y="275" width="508" height="25" rx="6" fill="#122334"/>
+<text x="648" y="292" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">llama.cpp local runtime · Qwen3.5 GGUF (v3 dev)</text>
+<rect x="636" y="303" width="508" height="25" rx="6" fill="#122334"/>
+<text x="648" y="320" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">AI writing · rewriting · Prompt Studio</text>
+<rect x="636" y="331" width="508" height="25" rx="6" fill="#122334"/>
+<text x="648" y="348" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">suggestions reviewed before acceptance</text>
+<path d="M580 286H613m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#58a6e0" stroke-width="1.8"/>
+<path d="M620 316H587m0 0 6-4.5m-6 4.5 6 4.5" fill="none" stroke="#58a6e0" stroke-width="1.8"/>
+<text x="600" y="392" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">complementary</text>
+<rect x="40" y="400" width="1120" height="44" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="600.0" y="427.0" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650" text-anchor="middle">Local-first · cleanup and conversion do not upload files · light / dark / system themes</text>
+</svg>

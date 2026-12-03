@@ -1,16 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" role="img" aria-labelledby="title desc">
-  <title id="title">AI-assisted engineering workflow</title>
-  <desc id="desc">Requirements become architecture, agent-assisted implementation, testing, review, deployment and iteration.</desc>
-  <rect width="1200" height="210" rx="18" fill="#0b1420" stroke="#24384b"/>
-  <g font-family="Inter,Segoe UI,Arial,sans-serif"><text x="34" y="38" font-size="13" font-weight="700" letter-spacing="2.2" fill="#8fc7f2">AI-ASSISTED ENGINEERING</text></g>
-  <g fill="none" stroke="#527b9d" stroke-width="3"><path d="M166 111H199M349 111H382M532 111H565M715 111H748M898 111H931"/><path d="M189 103l10 8-10 8M372 103l10 8-10 8M555 103l10 8-10 8M738 103l10 8-10 8M921 103l10 8-10 8"/></g>
-  <g font-family="Inter,Segoe UI,Arial,sans-serif" text-anchor="middle">
-    <g><rect x="28" y="75" width="138" height="72" rx="10" fill="#163552" stroke="#78b5e8" stroke-width="2"/><text x="97" y="104" font-size="14" font-weight="700" fill="#cce8ff">Requirements</text><text x="97" y="126" font-size="11" fill="#b1cada">specification</text></g>
-    <g><rect x="211" y="75" width="138" height="72" rx="10" fill="#153b38" stroke="#66c6b2" stroke-width="2"/><text x="280" y="104" font-size="14" font-weight="700" fill="#c7f5ea">Architecture</text><text x="280" y="126" font-size="11" fill="#b1d8cf">boundaries</text></g>
-    <g><rect x="394" y="75" width="138" height="72" rx="10" fill="#27274a" stroke="#9a98e4" stroke-width="2"/><text x="463" y="104" font-size="14" font-weight="700" fill="#dedcff">Implementation</text><text x="463" y="126" font-size="11" fill="#c1c3dc">agent-assisted</text></g>
-    <g><rect x="577" y="75" width="138" height="72" rx="10" fill="#352449" stroke="#c28ee1" stroke-width="2"/><text x="646" y="104" font-size="14" font-weight="700" fill="#f0d8ff">Test + review</text><text x="646" y="126" font-size="11" fill="#d6bce3">regression</text></g>
-    <g><rect x="760" y="75" width="138" height="72" rx="10" fill="#44331a" stroke="#e3b35d" stroke-width="2"/><text x="829" y="104" font-size="14" font-weight="700" fill="#ffe4ad">Deployment</text><text x="829" y="126" font-size="11" fill="#e3c98d">release</text></g>
-    <g><rect x="943" y="75" width="138" height="72" rx="10" fill="#243444" stroke="#8ea6bb" stroke-width="2"/><text x="1012" y="104" font-size="14" font-weight="700" fill="#d7e4ef">Iteration</text><text x="1012" y="126" font-size="11" fill="#b6c9d8">human decision</text></g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="264" viewBox="0 0 1200 264" role="img" aria-labelledby="title desc">
+<title id="title">Engineering workflow</title><desc id="desc">Problem, specification, architecture, AI-assisted implementation, validation, release and iteration, with human decision and review gates.</desc>
+<rect width="1200" height="264" rx="16" fill="#0d1117"/>
+<text x="40" y="44" fill="#8ba3ba" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">ENGINEERING METHOD · AI-ASSISTED, HUMAN-DECIDED</text>
+<rect x="28" y="76" width="148" height="72" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="102" y="106" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="650" text-anchor="middle">Problem</text>
+<text x="102" y="128" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">real need</text>
+<path d="M176 112H187m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#8ba3ba" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="194" y="76" width="148" height="72" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="268" y="106" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="650" text-anchor="middle">Specification</text>
+<text x="268" y="128" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">written spec</text>
+<path d="M342 112H353m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#8ba3ba" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="360" y="76" width="148" height="72" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="434" y="106" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="650" text-anchor="middle">Architecture</text>
+<text x="434" y="128" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">boundaries</text>
+<path d="M508 112H519m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#8ba3ba" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="526" y="76" width="148" height="72" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="600" y="106" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="650" text-anchor="middle">Implementation</text>
+<text x="600" y="128" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">AI agents assist</text>
+<path d="M674 112H685m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#8ba3ba" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="692" y="76" width="148" height="72" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="766" y="106" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="650" text-anchor="middle">Validation</text>
+<text x="766" y="128" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">tests · review</text>
+<path d="M840 112H851m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#8ba3ba" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="858" y="76" width="148" height="72" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="932" y="106" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="650" text-anchor="middle">Release</text>
+<text x="932" y="128" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">CI/CD · notes</text>
+<path d="M1006 112H1017m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#8ba3ba" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="1024" y="76" width="148" height="72" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="1098" y="106" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="650" text-anchor="middle">Iteration</text>
+<text x="1098" y="128" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">feedback</text>
+<path d="M1098 148V196H102V155m0 0-4.5-6m4.5 6 4.5-6" fill="none" stroke="#8ba3ba" stroke-width="1.6"/>
+<text x="600" y="190" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">iterate on evidence</text>
+<path d="M426 212l7 8-7 8-7-8z" fill="#58a6e0"/>
+<text x="440" y="224" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="600">human decision</text>
+<path d="M758 212l7 8-7 8-7-8z" fill="#58a6e0"/>
+<text x="772" y="224" fill="#c3ced9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="600">human review</text>
+<text x="40" y="248" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">Codex · Claude Code · DeepSeek are tools in the loop; final decisions, test interpretation and release boundaries stay human.</text>
 </svg>
-
