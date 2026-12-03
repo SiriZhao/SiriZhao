@@ -13,6 +13,7 @@ Hand-designed diagrams generated here:
   assets/profile/ai-engineering-{mode}.svg
   assets/projects/alpha-architecture-{mode}.svg
   assets/projects/cleantext-architecture-{mode}.svg
+  assets/projects/cleantext-ecosystem-{mode}.svg
   assets/projects/recallforge-loop-{mode}.svg
   assets/projects/meridian-{mode}.svg          (decision-stage card)
   assets/projects/meridian-mobile-{mode}.svg
@@ -163,18 +164,18 @@ def hero(p):
 def pestmotion(p):
     b = [
         eyebrow(40, 44, "PESTMOTION · UNDERGRADUATE RESEARCH SYSTEM", p["pm"]),
-        text(40, 72, "Motion intelligence for agricultural robotics · host-verified software · hardware acceptance pending", p["muted"], 13.5),
+        text(40, 72, "Motion intelligence for agricultural robotics · hardware integration and on-device validation completed", p["muted"], 13.5),
         text(40, 110, "VISION & EDGE PERCEPTION", p["pm"], 11.5, 700, 1.6),
     ]
     r1 = [
-        (40, "Vision sources", ["K230 · CanMV camera", "USB · LAN/RTSP · local"], False),
+        (40, "Vision sources", ["K230 · CanMV camera", "USB · LAN/RTSP · local replay"], False),
         (330, "Detection ingest", ["YOLO adapter · normalize", "typed DetectionFrame"], False),
         (620, "Protocol & capture", ["UART v1.1 decode · assemble", "JSONL capture + SHA-256"], False),
-        (910, "Edge platforms", ["Jetson Orin NX · ARM64", "on-device acceptance pending"], True),
+        (910, "Edge platforms", ["Jetson Orin NX · ARM64", "K230 link validated on device"], False),
     ]
     for x, t, ls, d in r1:
         b.append(box(x, 122, 250, 96, t, ls, p, "pm", dashed=d))
-    b += [harrow(290, 330, 170, p["pm"]), harrow(580, 620, 170, p["pm"]), harrow(870, 910, 170, p["muted"], True)]
+    b += [harrow(290, 330, 170, p["pm"]), harrow(580, 620, 170, p["pm"]), harrow(870, 910, 170, p["pm"])]
     b.append(text(40, 254, "MOTION INTELLIGENCE", p["pm2"], 11.5, 700, 1.6))
     r2 = [
         (40, "Multi-object tracking", ["identity · Mahalanobis gating", "Kalman (Joseph form)"]),
@@ -199,10 +200,10 @@ def pestmotion(p):
     for x, t, ls in r3:
         b.append(box(x, 488, 352, 96, t, ls, p, "neutral", dashed=True))
     b.append(elbow(1072, 362, 370, 488, p["muted"], dashed=True, mid=452))
-    b.append(legend(40, 616, p, "implemented · host-side evidence", "research / planned / team boundary"))
-    b.append(text(40, 642, "STABLE_CV is the default profile · advanced lanes stay research/shadow · no actuator control loop exists", p["muted"], 12))
+    b.append(legend(40, 616, p, "implemented · hardware validated", "research / planned / team boundary"))
+    b.append(text(40, 642, "STABLE_CV is the default profile · advanced lanes stay research/shadow · robot autonomy is the next research stage", p["muted"], 12))
     return svg(1200, 660, "PestMotion research system overview",
-               "Vision and edge perception feed host-verified motion intelligence; robotics integration remains research, planned, or team-owned. Studio provides monitoring, replay and experiment records.",
+               "Vision and edge perception feed motion intelligence validated on real hardware; robotics autonomy remains the next research stage. Studio provides monitoring, replay and experiment records.",
                "\n".join(b), p)
 
 
@@ -259,7 +260,7 @@ def alpha_arch(p):
     b.append(bar(40, 476, 1136, 48, "Evidence → evaluation → reports · JSON / Markdown · provenance · SHA-256", p, "neutral"))
     b.append(f'<path d="M608 452V476" stroke="{p["neutral"]}" stroke-width="1.8"/>')
     b.append(legend(40, 556, p, "implemented / verified locally", "adapter present but unavailable / blocked"))
-    b.append(text(40, 582, "v0.3.0-rc1 prerelease · 502 tests passed · Ruff / Pyright clean · remote ChatGPT NOT_VERIFIED · no order route", p["muted"], 12))
+    b.append(text(40, 582, "v0.3.0-rc1 prerelease · 502 tests passed · Ruff / Pyright clean · research infrastructure, no order route", p["muted"], 12))
     return svg(1200, 600, "Alpha Mosaic agent-native architecture",
                "Agent hosts and Skills reach one ApplicationService through MCP; an external agent foundation supervises version-bound adapters, NDJSON events and a durable task store; research engines produce evidence-backed reports. Broker access is disabled.",
                "\n".join(b), p)
@@ -270,7 +271,7 @@ def cleantext_arch(p):
     b = [
         eyebrow(40, 44, "CLEANTEXT STUDIO · LOCAL-FIRST DOCUMENT WORKBENCH", p["ct"]),
         text(40, 72, "Deterministic structure engine + optional AI layer · desktop and web clients", p["muted"], 13.5),
-        box(40, 96, 540, 84, "Desktop", ["PySide6 / Qt — v2.5.5 released", "Tauri 2 + React 19 — v3 in development"], p, "ct"),
+        box(40, 96, 540, 84, "Desktop", ["PySide6 / Qt — v2.5.5 stable", "Tauri 2 + React 19 — v3.0 upcoming"], p, "ct"),
         box(620, 96, 540, 84, "Web", ["TypeScript · Vite · Web Worker", "local processing · 12 interface languages"], p, "ct"),
         f'<path d="M310 180V212" stroke="{p["ct"]}" stroke-width="1.8"/>',
         f'<path d="M480 180V196H890V212" stroke="{p["ct"]}" stroke-width="1.8" fill="none"/>',
@@ -291,7 +292,7 @@ def cleantext_arch(p):
     b.append(text(636, 238, "Optional AI layer", p["ink"], 14, 650))
     for i, r in enumerate([
         "BYOK cloud providers · user-confirmed requests",
-        "llama.cpp local runtime · Qwen3.5 GGUF (v3 dev)",
+        "llama.cpp local runtime · Qwen3.5 GGUF (v3.0)",
         "AI writing · rewriting · Prompt Studio",
         "suggestions reviewed before acceptance",
     ]):
@@ -303,7 +304,32 @@ def cleantext_arch(p):
     b.append(text(600, 392, "complementary", p["muted"], 10.5, anchor="middle"))
     b.append(bar(40, 400, 1120, 44, "Local-first · cleanup and conversion do not upload files · light / dark / system themes", p, "neutral"))
     return svg(1200, 470, "CleanText Studio architecture",
-               "Desktop and web clients share product concepts; a deterministic document engine handles parsing, conversion and export, while an optional AI layer handles writing and rewriting with user review. Local model runtime is part of the unreleased v3 candidate.",
+               "Desktop and web clients share product concepts; a deterministic document engine handles parsing, conversion and export, while an optional AI layer handles writing and rewriting with user review. The local model runtime ships with the upcoming v3.0 release.",
+               "\n".join(b), p)
+
+
+# ------------------------------------------- cleantext product ecosystem
+def cleantext_ecosystem(p):
+    b = [
+        eyebrow(40, 44, "CLEANTEXT STUDIO · ONE PRODUCT, FOUR FORMS", p["ct"]),
+        text(40, 72, "Shared cleaning and structure specification · platform-native runtimes · local-first processing", p["muted"], 13.5),
+        bar(40, 96, 1136, 56, "Shared core specification", p, "ct",
+            "structure parsing · cleanup rules · formula / table protection · diagnostics"),
+    ]
+    forms = [
+        (40, "Desktop", ["Tauri 2 + React 19 · Python core", "v3.0 upcoming · Windows", "long documents · DOCX export"], False),
+        (330, "Web", ["React 19 · Vite · Web Worker", "browser-local · 12 languages", "install-free · light / dark"], False),
+        (620, "WeChat Mini Program", ["净文 v2.0.0 · TypeScript", "7 pages · Word export", "mobile capture · local history"], False),
+        (910, "Anna Edition", ["Anna Executa host runtime", "JSON-RPC bridge · CleanText core", "submitted for App Store review"], True),
+    ]
+    for x, t, ls, d in forms:
+        b.append(box(x, 196, 250, 116, t, ls, p, "ct", dashed=d, tsize=13.5))
+    for cx in (165, 455, 745, 1035):
+        b.append(f'<path d="M{cx} 152V189m0 0-4.5-6m4.5 6 4.5-6" fill="none" stroke="{p["ct"]}" stroke-width="1.8" stroke-linecap="round"/>')
+    b.append(bar(40, 336, 1136, 48, "Rule sync keeps the mini program aligned with the desktop cleaning specification", p, "neutral"))
+    b.append(text(40, 414, "Solid = released or in review · dashed = host App Store release pending · screenshots and mini program code in the project section", p["muted"], 12))
+    return svg(1200, 434, "CleanText Studio product ecosystem",
+               "Desktop, web, WeChat mini program and Anna Edition share one cleaning and structure specification, each running on its platform-native runtime; a rule-sync script keeps the mini program aligned with the desktop specification.",
                "\n".join(b), p)
 
 
@@ -336,7 +362,7 @@ def recallforge_loop(p):
           f'<path d="M323 258H297m0 0 6-4.5m-6 4.5 6 4.5" fill="none" stroke="{p["rf"]}" stroke-width="1.8"/>']
     b.append(f'<path d="M165 216V198H731V187m0 0-4.5-6m4.5 6 4.5-6" fill="none" stroke="{p["rf"]}" stroke-width="1.8"/>')
     b.append(text(450, 194, "next module · retest queue", p["muted"], 10.5, anchor="middle"))
-    b.append(text(40, 326, "Past papers stay reserved for explicit mock exams · host-native controls with honest text fallback", p["muted"], 12))
+    b.append(text(40, 326, "Past papers stay reserved for explicit mock exams · installed and tested in Doubao Office · host-native controls with text fallback", p["muted"], 12))
     return svg(1200, 340, "RecallForge learning loop",
                "Materials become a knowledge map, then module teaching, active recall, original quizzes, scored feedback, variant retests and a state update that drives the next module.",
                "\n".join(b), p)
@@ -367,7 +393,7 @@ def engineering(p):
     for cx, label in [(426, "human decision"), (758, "human review")]:
         b.append(f'<path d="M{cx} 212l7 8-7 8-7-8z" fill="{p["ct"]}"/>')
         b.append(text(cx + 14, 224, label, p["sub"], 11.5, 600))
-    b.append(text(40, 248, "Codex · Claude Code · DeepSeek are tools in the loop; final decisions, test interpretation and release boundaries stay human.", p["muted"], 12))
+    b.append(text(40, 248, "Specification-driven development · modular architecture · agent-assisted implementation · automated tests · CI/CD and release engineering.", p["muted"], 12))
     return svg(1200, 264, "Engineering workflow",
                "Problem, specification, architecture, AI-assisted implementation, validation, release and iteration, with human decision and review gates.",
                "\n".join(b), p)
@@ -426,6 +452,7 @@ for mode, palette in PALETTES.items():
     (PROFILE / f"ai-engineering-{mode}.svg").write_text(engineering(palette), encoding="utf-8")
     (PROJECTS / f"alpha-architecture-{mode}.svg").write_text(alpha_arch(palette), encoding="utf-8")
     (PROJECTS / f"cleantext-architecture-{mode}.svg").write_text(cleantext_arch(palette), encoding="utf-8")
+    (PROJECTS / f"cleantext-ecosystem-{mode}.svg").write_text(cleantext_ecosystem(palette), encoding="utf-8")
     (PROJECTS / f"recallforge-loop-{mode}.svg").write_text(recallforge_loop(palette), encoding="utf-8")
     (PROJECTS / f"meridian-{mode}.svg").write_text(meridian(palette), encoding="utf-8")
     (PROJECTS / f"meridian-mobile-{mode}.svg").write_text(meridian_mobile(palette), encoding="utf-8")
