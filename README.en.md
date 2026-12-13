@@ -172,7 +172,7 @@ Image-to-robot spatial mapping, ROS 2 data interfaces, RoboMaster C-board integr
 
 - Real experiment record: full-pipeline replay of a 1735-frame field video, 1106 detections and 2778 valid forecasts, 10.16 fps throughput and 45.3 ms mean inference, experiment state COMPLETE, with overlay video and trajectory CSV fully exported.
 - `STABLE_CV` (classical tracker + CV prediction) is the safe default; Robust / IMM / Adaptive configurations remain explicit research or shadow selections.
-- Host-side Windows software and the K230 device link are both validated; the system focuses on perception, estimation and prediction, while actuator control belongs to the robot platform.
+- Host-side Windows software and the K230 device link has been integrated, while v1.0.5 hardware acceptance remains pending; the system focuses on perception, estimation and prediction, while actuator control belongs to the robot platform.
 - Potential IP is respected: public content is limited to authorized parts, while private source, internal parameters and experiment data stay in the research workspace.
 
 <picture>
