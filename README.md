@@ -39,7 +39,7 @@
 | Agent 系统与宿主生态 | MCP（stdio / Streamable HTTP）· Agent Skills · 工具调用 · 多 Agent 编排 · 外部 Agent 适配器 · Anna Executa / JSON-RPC 宿主集成 · 豆包办公 Skill 装载实践 · 证据溯源与评估 | Alpha Mosaic、RecallForge Skill、CleanText Anna Edition、Meridian Alpha |
 | 计算机视觉 | OpenCV · YOLO 检测接入 · 多目标跟踪 · 全局数据关联与身份管理 | PestMotion（私有科研） |
 | 数学与算法 | Kalman 滤波（Joseph 形式）· Mahalanobis 门限 · CV / CA / CTRV-lite · IMM · 自适应模型选择 · 影子评估 | 运动状态估计与短时预测研究 |
-| 嵌入式与边缘计算 | Kendryte K230 / CanMV · Jetson Orin NX · ARM64 / Ubuntu · UART / USB / TCP / RTSP · CUDA / TensorRT（部署环境） | 端侧视觉接入；K230 实机联调与验收已完成 |
+| 嵌入式与边缘计算 | Kendryte K230 / CanMV · Jetson Orin NX · ARM64 / Ubuntu · UART / USB / TCP / RTSP · CUDA / TensorRT（部署环境） | 端侧视觉接入；K230 实机联调已完成，v1.0.5 硬件验收待复核 |
 | 机器人与自动化 | 坐标转换与空间映射（研究中）· 观察式规划建议 · RoboMaster C 板集成（团队）· ROS 2 / 导航（计划） | 农业机器人系统集成研究 |
 | 量化与数据研究 | OpenBB · QuantStats · PyPortfolioOpt · TradingAgents 适配 · Danelfin / LEAN（未配置 / 受阻）· 因子研究 · 回测诊断 | Alpha Mosaic、Meridian Alpha |
 | 测试与质量保障 | pytest · Vitest · Playwright · ruff · mypy / Pyright · 回归与覆盖率门槛 · pip-audit · SBOM | 全部公开项目 CI |
@@ -149,7 +149,7 @@ Anna Edition 把 CleanText 核心接入 Anna 宿主生态：Executa 运行时与
   <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion 科研系统概览：视觉与边缘感知、运动智能、机器人集成三层；实线为已实现并完成实机验证，虚线为研究中或团队边界" width="1200">
 </picture>
 
-**本科科研项目 · 已完成软硬件联调与实机验收 · 源码暂不公开。** PestMotion 是面向智慧农业机器人（SRT）场景的运动智能研究系统，把外部检测流与 K230 UART v1.1 报告转换为带溯源的类型化 `DetectionFrame`，再串联多目标跟踪、图像坐标运动状态估计、短时运动预测、回放诊断与观察式规划建议。它覆盖"感知 → 估计 → 预测 → 规划接口 → 机器人协同"的完整科研工程链路，并已在真实硬件上完成联调与验收。
+**本科科研项目 · v1.0.5 软件版本已完成发布同步 · 硬件验收仍待现场复核 · 源码仓库保持私有。** PestMotion 是面向智慧农业机器人（SRT）场景的运动智能研究系统，把外部检测流与 K230 UART v1.1 报告转换为带溯源的类型化 `DetectionFrame`，再串联多目标跟踪、图像坐标运动状态估计、短时运动预测、回放诊断与观察式规划建议。它覆盖"感知 → 估计 → 预测 → 规划接口 → 机器人协同"的完整科研工程链路，软件侧已完成 v1.0.5 发布同步与历史分支整理，K230、Jetson 和长期稳定性等硬件验收状态继续按证据记录为待复核。
 
 **研究与工程实践**：我负责机器视觉数据接入与契约、检测标准化、跟踪与预测算法、可视化与实验系统、观察式规划路径，以及 K230 视觉端与主机工作台的联调验收；YOLO 模型训练与数据集、机械结构、硬件电路与底盘控制由团队协同完成。
 
