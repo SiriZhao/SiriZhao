@@ -4,7 +4,7 @@
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/hero-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/hero-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg">
-  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · Nanjing Agricultural University · Agronomy major with a minor in Computer Science and Technology · 2025 cohort" width="100%">
+  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · Nanjing Agricultural University, 2025 cohort · Applied AI, software and robotics" width="100%">
 </picture>
 
 <p align="center"><strong>Undergraduate · Lifelong&nbsp;learner · Interdisciplinary&nbsp;explorer · Open‑source&nbsp;contributor</strong></p>
@@ -93,8 +93,10 @@ This replay uses a general-purpose COCO detector. The workbench synchronizes tra
 <summary>From edge perception to planning interfaces</summary>
 
 <picture>
+  <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-mobile-dark.svg">
+  <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion Phase I on-device integration complete. The research pipeline links K230 observations with tracking, state estimation and prediction experiments." width="100%">
+  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion research map. Detection frames, estimated trajectories, planning interfaces and simulated coverage." width="100%">
 </picture>
 
 - **Perception and communication** — The K230 / CanMV vision unit sends observations to the host over a serial link. I'm studying how to distribute capture, computation and replay across the vision unit and the Jetson Orin NX edge platform.

@@ -4,7 +4,7 @@
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/hero-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/hero-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg">
-  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · 南京农业大学 2025 级本科生，主修农学，辅修计算机科学与技术" width="100%">
+  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · 南京农业大学 2025 级本科生 · 应用 AI、软件与机器人" width="100%">
 </picture>
 
 <p align="center"><strong>本科生·持续学习者·跨学科探索者·开源贡献者</strong></p>
@@ -93,8 +93,10 @@
 <summary>从边缘视觉到机器人规划接口</summary>
 
 <picture>
+  <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-mobile-dark.svg">
+  <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion 第一阶段实机联调完成，研究路线从 K230 视觉输入延伸到多目标跟踪、状态估计与预测评估" width="100%">
+  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion 研究示意图，视觉端输出检测帧，算法估计轨迹，机器人方向研究规划接口与覆盖仿真。" width="100%">
 </picture>
 
 - **感知与通信** K230 / CanMV 视觉端通过串口与主机交换观测数据。面向 Jetson Orin NX 边缘平台，我在研究视觉采集、计算和回放之间的任务分配。
