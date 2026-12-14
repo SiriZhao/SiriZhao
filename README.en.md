@@ -7,9 +7,9 @@
   <img src="assets/profile/hero-light.svg" alt="Siri Zhao · Nanjing Agricultural University · Agronomy major with a minor in Computer Science and Technology · 2025 cohort" width="100%">
 </picture>
 
-<p align="center"><strong>Undergraduate · Lifelong learner · Interdisciplinary explorer · Open-source contributor</strong></p>
+<p align="center"><strong>Undergraduate · Lifelong&nbsp;learner · Interdisciplinary&nbsp;explorer · Open‑source&nbsp;contributor</strong></p>
 
-<p align="center"><a href="#about-me">About</a> · <a href="#areas-of-interest">Interests</a> · <a href="#featured-projects">Projects</a> · <a href="#technical-toolkit">Toolkit</a> · <a href="#learning-and-engineering">Practice</a> · <a href="#connect">Connect</a></p>
+<p align="center"><a href="#about-me">About</a> · <a href="#areas-of-interest">Focus</a> · <a href="#featured-projects">Projects</a> · <a href="#technical-toolkit">Tools</a> · <a href="#learning-and-engineering">Study</a> · <a href="#connect">Contact</a></p>
 
 ## About me
 
@@ -212,4 +212,4 @@ I enjoy talking through a concrete example, whether it's a document with tricky 
 ## Connect
 
 <p align="center">If you're curious about how machines can make sense of a changing field, I'd love to hear from you.</p>
-<p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">Project discussions</a> · <a href="#about-me">Back to top ↑</a></p>
+<p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">Project discussions</a> · <a href="#about-me">Back to top ↑</a></p>

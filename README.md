@@ -7,7 +7,7 @@
   <img src="assets/profile/hero-light.svg" alt="Siri Zhao · 南京农业大学 2025 级本科生，主修农学，辅修计算机科学与技术" width="100%">
 </picture>
 
-<p align="center"><strong>本科生 · 持续学习者 · 跨学科探索者 · 开源贡献者</strong></p>
+<p align="center"><strong>本科生·持续学习者·跨学科探索者·开源贡献者</strong></p>
 
 <p align="center"><a href="#关于我">关于我</a> · <a href="#探索方向">方向</a> · <a href="#代表项目">项目</a> · <a href="#技术与工具">工具</a> · <a href="#学习与工程实践">实践</a> · <a href="#联系与交流">联系</a></p>
 
