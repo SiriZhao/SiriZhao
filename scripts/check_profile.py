@@ -26,8 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 READMES = ["README.md", "README.en.md", "README.zh-CN.md"]
 PROJECTS = ["CleanText Studio", "PestMotion", "Alpha Mosaic", "RecallForge Skill", "C·Path"]
 SECTIONS = [
-    ("关于我", "About me"), ("探索方向", "Areas of interest"), ("代表项目", "Featured projects"),
-    ("技术与工具", "Technical toolkit"), ("学习与工程实践", "Learning and engineering"),
+    ("关于我", "About me"), ("代表项目", "Featured projects"),
+    ("技术与工具", "Technical toolkit"), ("探索方向", "Areas of interest"),
+    ("学习与工程实践", "Learning and engineering"),
     ("其他项目", "Other projects"), ("开源与协作", "Open source and collaboration"),
     ("GitHub 活动", "GitHub activity"), ("联系与交流", "Connect"),
 ]
@@ -81,6 +82,15 @@ def check_page(text: str, lang: int) -> list[str]:
     prefix = "user-content-" if lang == 0 else ""
     if projects != expected or overview != [(p, prefix + slug(h)) for p, h in zip(PROJECTS, expected)]:
         failures.append(f"{name}: project order/index mismatch: {projects}, {overview}")
+    sections = dict(re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", text, re.M | re.S))
+    for pair in SECTIONS[2:4]:
+        section = sections.get(pair[lang], "")
+        if len(re.findall(r"^- \*\*.+?\*\*", section, re.M)) != 9:
+            failures.append(f"{name}: expected nine Markdown entries in {pair[lang]}")
+    research = text.partition("### " + expected[1])[2].partition("### " + expected[2])[0]
+    tracks = re.findall(r"^#### (\w+) · ", research, re.M)
+    if tracks != ["Algorithm", "Vision", "Robotics"]:
+        failures.append(f"{name}: check PestMotion research sections: {tracks}")
     if READMES[1 - lang] not in all_local[name]:
         failures.append(f"{name}: missing language switch")
     pictures = re.findall(r"<picture>(.*?)</picture>", text, re.S)

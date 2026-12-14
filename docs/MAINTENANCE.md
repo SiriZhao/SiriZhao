@@ -15,6 +15,12 @@ python scripts/check_profile.py --network
 git diff --check
 ```
 
+## Reading order
+
+Keep the five-project index near the introduction. Use ordinary Markdown for the nine toolkit entries and nine interests so readers can search, copy and translate them. Keep implementation notes in disclosures and the main outcome of each project visible above them.
+
+PestMotion has three research sections, Algorithm, Vision and Robotics. Distinguish on-device milestones, offline simulation and future integration plans when changing them. The camera, trajectory and coverage drawings illustrate the method. The Studio replay shows an actual session.
+
 ## Profile navigation
 
 Use the rendered heading IDs (including the `user-content-` prefix) in the Chinese profile index and navigation. On the profile overview a bare fragment can change the URL without scrolling. The English file view resolves standard GitHub heading fragments. After a heading change, click the links in both the profile overview and the file view and check that the target is on screen.
