@@ -9,7 +9,7 @@
 
 <p align="center"><strong>Undergraduate · Lifelong&nbsp;learner · Interdisciplinary&nbsp;explorer · Open‑source&nbsp;contributor</strong></p>
 
-<p align="center"><a href="#featured-projects">Projects</a> · <a href="#02--pestmotion">Research</a> · <a href="#technical-toolkit">Tools</a> · <a href="#areas-of-interest">Focus</a> · <a href="#learning-and-engineering">Study</a> · <a href="#connect">Contact</a></p>
+<p align="center"><a href="#featured-projects">Projects</a>&nbsp;·&nbsp;<a href="#02--pestmotion">Research</a>&nbsp;·&nbsp;<a href="#technical-toolkit">Tools</a> <a href="#areas-of-interest">Focus</a>&nbsp;·&nbsp;<a href="#learning-and-engineering">Study</a>&nbsp;·&nbsp;<a href="#connect">Contact</a></p>
 
 ## About me
 
@@ -22,7 +22,7 @@ These questions shape my open-source projects and undergraduate research. I buil
 ## Featured projects
 
 01 [**CleanText Studio**](#01--cleantext-studio) · Documents · v3.0.0<br>
-02 [**PestMotion**](#02--pestmotion) · Robotics · Phase I integrated<br>
+02 [**PestMotion**](#02--pestmotion) · Phase I integration complete<br>
 03 [**Alpha Mosaic**](#03--alpha-mosaic) · Agent research · v0.3.0-rc1<br>
 04 [**RecallForge Skill**](#04--recallforge-skill) · AI tutoring · v3.0.0<br>
 05 [**C·Path**](#05--cpath) · 48 C exercises in the browser
@@ -83,13 +83,13 @@ An agricultural robot may see a moving object pause, turn or briefly disappear. 
 
 The tracker converts detections from different sources into timestamped frames and matches objects across frames. A Kalman filter combines each observation with the previous motion estimate to update position and velocity. This keeps the trajectory useful even when the detection box jitters.
 
-I replay the same sequence through several predictors, using constant velocity as a baseline. I compare their errors during **straight motion, acceleration and turns**, then measure how those errors change with the prediction horizon.
+Can a predictor that combines motion models anticipate a turn more accurately than a constant-velocity baseline? I replay the same sequence through individual models and an interacting multiple model (IMM) estimator. I compare errors during **straight motion, acceleration and turns**, then measure how those errors change with the prediction horizon.
 
 <details>
 <summary>Tracking identities, selecting models and calibrating predictions</summary>
 
 - **Data association.** Mahalanobis distance narrows the set of plausible matches. A global assignment step resolves competing matches across tracks. Track histories make it possible to study missed detections, reappearances and identity switches.
-- **Motion models.** I compare constant velocity (CV), constant acceleration (CA) and a simplified turning model (CTRV-lite). An interacting multiple model (IMM) estimator combines motion hypotheses. An adaptive selector switches predictors as motion changes.
+- **Motion models.** I compare constant velocity (CV), constant acceleration (CA) and a simplified turning model (CTRV-lite). The IMM estimator blends these motion hypotheses. An adaptive selector switches predictors as motion changes.
 - **Shadow evaluation.** The baseline and alternative models process the same observations in parallel. Once observations for each forecast time arrive, I compare position errors and interval coverage at each horizon.
 - **Next experiment.** Vary turn dynamics and communication delay separately to isolate the effects of motion assumptions and stale observations, then calibrate uncertainty by model and horizon.
 
@@ -97,7 +97,7 @@ I replay the same sequence through several predictors, using constant velocity a
 
 #### Vision · Computer vision and edge AI
 
-A **Kendryte K230 running CanMV** captures visual data. The host ingests YOLO detections and processes images with OpenCV. Phase I brought the vision device and host workbench together on hardware. I'm now studying how to measure capture, transport and inference time separately and trace each prediction back to its source frame.
+A **Kendryte K230 running CanMV** captures visual data. The host ingests YOLO detections and processes images with OpenCV. The **NVIDIA Jetson Orin NX** is the platform for my edge computing research. Phase I brought the vision device and host workbench together on hardware. I'm now studying how to measure capture, transport and inference time separately and trace each prediction back to its source frame.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-studio-dark.png">
@@ -110,7 +110,7 @@ A **Kendryte K230 running CanMV** captures visual data. The host ingests YOLO de
 <summary>Edge computing, data transport and performance diagnostics</summary>
 
 - **Transport.** UART carries structured observations. USB, TCP and RTSP support different capture and streaming setups. Frame numbers, dimensions and timestamps help align detections with video. JSONL records support replay.
-- **Deployment research.** On the NVIDIA Jetson Orin NX platform, I'm studying how to divide work between device perception, CUDA and TensorRT inference, and host tracking under ARM64 Linux.
+- **Deployment research.** I'm studying how to split work between on-device perception, GPU inference with CUDA and TensorRT, and host tracking under ARM64 Linux.
 - **Reliability.** Recorded sessions help reproduce dropped frames, disconnections and recovery. I compare frame age, processing latency and throughput. For prediction, the age of the image when a result arrives matters as much as frames per second.
 
 </details>
