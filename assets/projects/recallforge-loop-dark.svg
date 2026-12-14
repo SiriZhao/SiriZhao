@@ -1,40 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
-<title id="title">RecallForge learning loop</title><desc id="desc">Materials become a knowledge map, then module teaching, active recall, original quizzes, scored feedback, variant retests and a state update that drives the next module.</desc>
-<rect width="1200" height="340" rx="16" fill="#0d1117"/>
-<text x="40" y="44" fill="#fb923c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">RECALLFORGE SKILL · INTERACTIVE LEARNING LOOP</text>
-<text x="40" y="72" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="400">Progress updates only from answers the learner actually submits</text>
-<rect x="40" y="96" width="250" height="84" rx="10" fill="#2a1c0f" stroke="#fb923c" stroke-width="1.6"/>
-<text x="54" y="122" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Materials</text>
-<text x="54" y="144" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">slides · notes · past papers</text>
-<rect x="323" y="96" width="250" height="84" rx="10" fill="#2a1c0f" stroke="#fb923c" stroke-width="1.6"/>
-<text x="337" y="122" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Knowledge map</text>
-<text x="337" y="144" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">course structure rebuild</text>
-<rect x="606" y="96" width="250" height="84" rx="10" fill="#2a1c0f" stroke="#fb923c" stroke-width="1.6"/>
-<text x="620" y="122" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Module teaching</text>
-<text x="620" y="144" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">one small module at a time</text>
-<rect x="889" y="96" width="250" height="84" rx="10" fill="#2a1c0f" stroke="#fb923c" stroke-width="1.6"/>
-<text x="903" y="122" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Active recall</text>
-<text x="903" y="144" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">retrieve before reveal</text>
-<path d="M290 138H316m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M573 138H599m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M856 138H882m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/>
-<rect x="889" y="216" width="250" height="84" rx="10" fill="#2a1c0f" stroke="#fb923c" stroke-width="1.6"/>
-<text x="903" y="242" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Original quiz</text>
-<text x="903" y="264" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">fresh questions · partial credit</text>
-<rect x="606" y="216" width="250" height="84" rx="10" fill="#2a1c0f" stroke="#fb923c" stroke-width="1.6"/>
-<text x="620" y="242" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Feedback &amp; scoring</text>
-<text x="620" y="264" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">first error · visible rubric</text>
-<rect x="323" y="216" width="250" height="84" rx="10" fill="#2a1c0f" stroke="#fb923c" stroke-width="1.6"/>
-<text x="337" y="242" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Variant retest</text>
-<text x="337" y="264" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">weakness-targeted variants</text>
-<rect x="40" y="216" width="250" height="84" rx="10" fill="#2a1c0f" stroke="#fb923c" stroke-width="1.6"/>
-<text x="54" y="242" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">State update</text>
-<text x="54" y="264" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">snapshot · chapter gate</text>
-<path d="M1014 180V198H1014V209m0 0-4.5-6m4.5 6 4.5-6" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M889 258H863m0 0 6-4.5m-6 4.5 6 4.5" fill="none" stroke="#fb923c" stroke-width="1.8"/>
-<path d="M606 258H580m0 0 6-4.5m-6 4.5 6 4.5" fill="none" stroke="#fb923c" stroke-width="1.8"/>
-<path d="M323 258H297m0 0 6-4.5m-6 4.5 6 4.5" fill="none" stroke="#fb923c" stroke-width="1.8"/>
-<path d="M165 216V198H731V187m0 0-4.5-6m4.5 6 4.5-6" fill="none" stroke="#fb923c" stroke-width="1.8"/>
-<text x="450" y="194" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="10.5" font-weight="400" text-anchor="middle">next module · retest queue</text>
-<text x="40" y="326" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">Past papers stay reserved for explicit mock exams · installed and tested in Doubao Office · host-native controls with text fallback</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="298" viewBox="0 0 840 298" role="img" aria-labelledby="t d">
+<title id="t">RecallForge Skill</title>
+<desc id="d">Lessons, original questions, feedback and retesting. Saved progress informs the next lesson.</desc>
+<rect x="1" y="1" width="838" height="296" rx="18" fill="#101F30" stroke="#334C61"/>
+<text x="26" y="40" fill="#F0C581" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.8">RECALLFORGE   /   THE LEARNING CYCLE</text>
+<path d="M731 33h81" stroke="#F0C581" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M105 110H735A80 80 0 0 1 815 190V202Q815 264 753 264H87Q25 264 25 202V190Q25 110 98 110" stroke="#F0C581" stroke-width="2.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M82 103l10 7-10 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="294" y="242" width="252" height="38" rx="13" fill="#101F30" stroke="none"/>
+<text x="420" y="271" fill="#F0C581" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Saved study state</text>
+<circle cx="138" cy="110" r="40" fill="#192D41" stroke="#F0C581" stroke-width="2"/>
+<g transform="translate(116 88) scale(0.92)"><path d="M4 8Q14 5 24 12Q34 5 44 8V39Q34 36 24 43Q14 36 4 39Z M24 12V43" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="138" y="189" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Study</text>
+<text x="138" y="221" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Topic map</text>
+<circle cx="326" cy="110" r="40" fill="#192D41" stroke="#F0C581" stroke-width="2"/>
+<g transform="translate(304 88) scale(0.92)"><path d="M14 17a10 10 0 1 1 15 8q-5 3-5 8 M23 40h2" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="326" y="189" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Recall</text>
+<text x="326" y="221" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">New questions</text>
+<path d="M226 103l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="514" cy="110" r="40" fill="#192D41" stroke="#F0C581" stroke-width="2"/>
+<g transform="translate(492 88) scale(0.92)"><path d="M5 6H43V35H24L14 43V35H5Z M15 20l6 6 12-12" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="514" y="189" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Feedback</text>
+<text x="514" y="221" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Step scoring</text>
+<path d="M414 103l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="702" cy="110" r="40" fill="#192D41" stroke="#F0C581" stroke-width="2"/>
+<g transform="translate(680 88) scale(0.92)"><path d="M6 21A18 18 0 0 1 38 13L42 18M42 7v11H31M42 27A18 18 0 0 1 10 35L6 30M6 41V30H17" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="702" y="189" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Retest</text>
+<text x="702" y="221" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Weak points</text>
+<path d="M602 103l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

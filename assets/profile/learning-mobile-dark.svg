@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="160" viewBox="0 0 540 160" role="img" aria-labelledby="t d">
+<title id="t">Learning through experiments</title>
+<desc id="d">Explore → Learn → Design → Experiment → Build → Validate → Iterate</desc>
+<rect x="1" y="1" width="538" height="158" rx="18" fill="#101F30" stroke="#334C61"/>
+<path d="M488 38Q520 38 520 80T483 122h-13m7-7-7 7 7 7" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M105 38h18m-6-6 6 6 -6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M224 38h18m-6-6 6 6 -6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M350 38h18m-6-6 6 6 -6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M360 122h-18m6-6 -6 6 6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M190 122h-18m6-6 -6 6 6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="56" y="45" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Explore</text>
+<text x="173" y="45" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Learn</text>
+<text x="296" y="45" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Design</text>
+<text x="430" y="45" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Experiment</text>
+<text x="420" y="129" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Build</text>
+<text x="265" y="129" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Validate</text>
+<text x="102" y="129" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Iterate</text>
+</svg>

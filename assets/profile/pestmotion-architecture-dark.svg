@@ -1,74 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
-<title id="title">PestMotion research system overview</title><desc id="desc">Vision and edge perception feed motion intelligence validated on real hardware; robotics autonomy remains the next research stage. Studio provides monitoring, replay and experiment records.</desc>
-<rect width="1200" height="660" rx="16" fill="#0d1117"/>
-<text x="40" y="44" fill="#4cc38a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">PESTMOTION · UNDERGRADUATE RESEARCH SYSTEM</text>
-<text x="40" y="72" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13.5" font-weight="400">Motion intelligence for agricultural robotics · hardware integration and on-device validation completed</text>
-<text x="40" y="110" fill="#4cc38a" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.6">VISION &amp; EDGE PERCEPTION</text>
-<rect x="40" y="122" width="250" height="96" rx="10" fill="#12261d" stroke="#4cc38a" stroke-width="1.6"/>
-<text x="54" y="148" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Vision sources</text>
-<text x="54" y="170" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">K230 · CanMV camera</text>
-<text x="54" y="188" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">USB · LAN/RTSP · local replay</text>
-<rect x="330" y="122" width="250" height="96" rx="10" fill="#12261d" stroke="#4cc38a" stroke-width="1.6"/>
-<text x="344" y="148" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Detection ingest</text>
-<text x="344" y="170" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">YOLO adapter · normalize</text>
-<text x="344" y="188" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">typed DetectionFrame</text>
-<rect x="620" y="122" width="250" height="96" rx="10" fill="#12261d" stroke="#4cc38a" stroke-width="1.6"/>
-<text x="634" y="148" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Protocol &amp; capture</text>
-<text x="634" y="170" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">UART v1.1 decode · assemble</text>
-<text x="634" y="188" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">JSONL capture + SHA-256</text>
-<rect x="910" y="122" width="250" height="96" rx="10" fill="#12261d" stroke="#4cc38a" stroke-width="1.6"/>
-<text x="924" y="148" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Edge platforms</text>
-<text x="924" y="170" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">Jetson Orin NX · ARM64</text>
-<text x="924" y="188" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">K230 link validated on device</text>
-<path d="M290 170H323m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#4cc38a" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M580 170H613m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#4cc38a" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M870 170H903m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#4cc38a" stroke-width="1.8" stroke-linecap="round"/>
-<text x="40" y="254" fill="#39b8a8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.6">MOTION INTELLIGENCE</text>
-<rect x="40" y="266" width="208" height="96" rx="10" fill="#0f2422" stroke="#39b8a8" stroke-width="1.6"/>
-<text x="54" y="292" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="650">Multi-object tracking</text>
-<text x="54" y="314" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">identity · Mahalanobis gating</text>
-<text x="54" y="332" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">Kalman (Joseph form)</text>
-<rect x="272" y="266" width="208" height="96" rx="10" fill="#0f2422" stroke="#39b8a8" stroke-width="1.6"/>
-<text x="286" y="292" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="650">Motion state</text>
-<text x="286" y="314" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">image coordinates</text>
-<text x="286" y="332" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">behavior-aware estimate</text>
-<rect x="504" y="266" width="208" height="96" rx="10" fill="#0f2422" stroke="#39b8a8" stroke-width="1.6"/>
-<text x="518" y="292" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="650">Prediction models</text>
-<text x="518" y="314" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">CV · CA · CTRV-lite</text>
-<text x="518" y="332" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">IMM fusion</text>
-<rect x="736" y="266" width="208" height="96" rx="10" fill="#0f2422" stroke="#39b8a8" stroke-width="1.6"/>
-<text x="750" y="292" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="650">Model selection</text>
-<text x="750" y="314" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">adaptive · field-adaptive</text>
-<text x="750" y="332" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">shadow evaluation</text>
-<rect x="968" y="266" width="208" height="96" rx="10" fill="#0f2422" stroke="#39b8a8" stroke-width="1.6"/>
-<text x="982" y="292" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="13" font-weight="650">Structured output</text>
-<text x="982" y="314" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">trajectories · diagnostics</text>
-<text x="982" y="332" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">advisory planning only</text>
-<path d="M248 314H265m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#39b8a8" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M480 314H497m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#39b8a8" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M712 314H729m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#39b8a8" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M944 314H961m0 0-6-4.5m6 4.5-6 4.5" fill="none" stroke="#39b8a8" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M745 218V242H230V259m0 0-4.5-6m4.5 6 4.5-6" fill="none" stroke="#4cc38a" stroke-width="1.8" stroke-linecap="round"/>
-<rect x="40" y="386" width="1136" height="52" rx="10" fill="#1a222c" stroke="#8ba3ba" stroke-width="1.6"/>
-<text x="608.0" y="417.0" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650" text-anchor="middle">PestMotion Studio — monitoring · visualization · replay · experiment records</text>
-<path d="M608 362V386" stroke="#8ba3ba" stroke-width="1.8"/>
-<text x="40" y="476" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.6">ROBOTICS · RESEARCH &amp; INTEGRATION</text>
-<rect x="40" y="488" width="352" height="96" rx="10" fill="#161b22" stroke="#93a1b0" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="54" y="514" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Spatial mapping</text>
-<text x="54" y="536" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">image → robot coordinates</text>
-<text x="54" y="554" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">research in progress</text>
-<rect x="432" y="488" width="352" height="96" rx="10" fill="#161b22" stroke="#93a1b0" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="446" y="514" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">ROS 2 / navigation</text>
-<text x="446" y="536" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">planned data interfaces</text>
-<text x="446" y="554" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">future sensors &amp; autonomy</text>
-<rect x="824" y="488" width="352" height="96" rx="10" fill="#161b22" stroke="#93a1b0" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="838" y="514" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="14" font-weight="650">Robot platform</text>
-<text x="838" y="536" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">RoboMaster C board · chassis</text>
-<text x="838" y="554" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">team responsibility</text>
-<path d="M1072 362V452H370V481m0 0-4.5-6m4.5 6 4.5-6" fill="none" stroke="#93a1b0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/>
-<path d="M40 612h34" stroke="#8ba3ba" stroke-width="1.8"/>
-<text x="82" y="616" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">implemented · hardware validated</text>
-<path d="M370 612h34" stroke="#93a1b0" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="412" y="616" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="11.5" font-weight="400">research / planned / team boundary</text>
-<text x="40" y="642" fill="#93a1b0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Microsoft YaHei','PingFang SC',Arial,sans-serif" font-size="12" font-weight="400">STABLE_CV is the default profile · advanced lanes stay research/shadow · robot autonomy is the next research stage</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="258" viewBox="0 0 840 258" role="img" aria-labelledby="t d">
+<title id="t">PestMotion   /   Phase I on-device integration complete</title>
+<desc id="d">From camera observations to tracks and short-term predictions.</desc>
+<rect x="1" y="1" width="838" height="256" rx="18" fill="#101F30" stroke="#334C61"/>
+<text x="26" y="40" fill="#99D9AF" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.9">PESTMOTION   /   PHASE I ON-DEVICE INTEGRATION COMPLETE</text>
+<path d="M731 33h81" stroke="#99D9AF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="23" y="62" width="250" height="174" rx="13" fill="#192D41" stroke="#334C61"/>
+<g transform="translate(128 78) scale(0.84)"><path d="M4 15V5h11 M33 5h11v10 M4 33v10h11 M33 43h11V33 M7 24Q24 3 41 24Q24 45 7 24Z M18 24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0" stroke="#99D9AF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="148" y="150" fill="#F3F7FB" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Vision</text>
+<text x="148" y="185" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">K230 · CanMV</text>
+<text x="148" y="212" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">YOLO detections</text>
+<rect x="295" y="62" width="250" height="174" rx="13" fill="#192D41" stroke="#334C61"/>
+<g transform="translate(400 78) scale(0.84)"><path d="M4 36Q10 17 19 22T32 20L42 7M34 7h8v8M5 42h38" stroke="#99D9AF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="420" y="150" fill="#F3F7FB" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Tracking</text>
+<text x="420" y="185" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Jetson Orin NX</text>
+<text x="420" y="212" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Kalman filter</text>
+<path d="M277 147h14m-6-6 6 6-6 6" stroke="#99D9AF" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="567" y="62" width="250" height="174" rx="13" fill="#192D41" stroke="#334C61"/>
+<g transform="translate(672 78) scale(0.84)"><path d="M3 14L24 4L45 14L24 24Z M3 24L24 34L45 24 M3 34L24 44L45 34" stroke="#99D9AF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="692" y="150" fill="#F3F7FB" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Prediction</text>
+<text x="692" y="185" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">CV · CA · CTRV-lite</text>
+<text x="692" y="212" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">IMM · Replay</text>
+<path d="M549 147h14m-6-6 6 6-6 6" stroke="#99D9AF" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

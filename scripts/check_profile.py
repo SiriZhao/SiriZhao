@@ -13,14 +13,24 @@ Checks:
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import re
+import time
 import sys
 import urllib.request
+from urllib.parse import urldefrag
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 READMES = ["README.md", "README.en.md", "README.zh-CN.md"]
+PROJECTS = ["CleanText Studio", "PestMotion", "Alpha Mosaic", "RecallForge Skill", "C·Path"]
+SECTIONS = [
+    ("关于我", "About me"), ("探索方向", "Areas of interest"), ("代表项目", "Featured projects"),
+    ("技术与工具", "Technical toolkit"), ("学习与工程实践", "Learning and engineering"),
+    ("其他项目", "Other projects"), ("开源与协作", "Open source and collaboration"),
+    ("GitHub 活动", "GitHub activity"), ("联系与交流", "Connect"),
+]
 NETWORK = "--network" in sys.argv
 
 failures: list[str] = []
@@ -59,48 +69,98 @@ def refs(text: str) -> tuple[set[str], set[str], set[str]]:
 all_local: dict[str, set[str]] = {}
 all_ext: dict[str, set[str]] = {}
 
-for name in READMES:
+
+def check_page(text: str, lang: int) -> list[str]:
+    name = READMES[lang]
+    heads = re.findall(r"^## (.+)$", text, re.M)
+    projects = re.findall(r"^### (.+)$", text, re.M)
+    expected = [f"{i:02} · {project}" for i, project in enumerate(PROJECTS, 1)]
+    overview = re.findall(r"^\d\d \[\*\*(.+?)\*\*\]\(#(.*?)\)", text, re.M)
+    if heads != [pair[lang] for pair in SECTIONS]:
+        failures.append(f"{name}: section order or title changed: {heads}")
+    if projects != expected or overview != [(p, slug(h)) for p, h in zip(PROJECTS, expected)]:
+        failures.append(f"{name}: project order/index mismatch: {projects}, {overview}")
+    if READMES[1 - lang] not in all_local[name]:
+        failures.append(f"{name}: missing language switch")
+    pictures = re.findall(r"<picture>(.*?)</picture>", text, re.S)
+    if not pictures or len(pictures) != text.count("<img "):
+        failures.append(f"{name}: expected paired pictures")
+    for block in pictures:
+        dark = re.search(r'media="\(prefers-color-scheme: dark\)" srcset="([^"]+)"', block)
+        light = re.search(r'<img src="([^"]+)" alt="[^"]+" width="100%">', block)
+        if not dark or not light or "-light." not in light[1] or dark[1] != light[1].replace("-light.", "-dark."):
+            failures.append(f"{name}: check picture pair, width and alt text: {block}")
+        if "max-width:" in block and light:
+            mobile = re.findall(r'media="\(max-width: 620px\)[^"]*" srcset="([^"]+)"', block)
+            expected_mobile = [light[1].replace("-light.", f"-mobile-{m}.") for m in ("dark", "light")]
+            if mobile != expected_mobile or "(max-width: 620px) and (prefers-color-scheme: dark)" not in block:
+                failures.append(f"{name}: check mobile picture pair: {block}")
+    if text.count("<details>") != text.count("</details>") or text.count("<details>") != text.count("<summary>"):
+        failures.append(f"{name}: unbalanced disclosures")
+    return re.findall(r'(?:src|srcset)="([^"]+)"', text)
+
+
+images = []
+versions = []
+for name in READMES + ["docs/MAINTENANCE.md"]:
     path = ROOT / name
     text = path.read_text(encoding="utf-8")
     local, external, anchors = refs(text)
     all_local[name] = local
     all_ext[name] = external
 
+    if name in READMES[:2]:
+        images.append(check_page(text, READMES.index(name)))
+        versions.append(re.findall(r"\bv\d+\.\d+\.\d+(?:-rc\d+)?", text))
     headings = [slug(m.group(1)) for m in re.finditer(r"^#{1,6}\s+(.*)$", text, re.M)]
     for a in sorted(anchors):
         if a not in headings:
             failures.append(f"{name}: anchor #{a} has no matching heading")
 
     for u in sorted(local):
-        target = (ROOT / u).resolve()
-        if not target.exists():
+        target = (path.parent / u).resolve()
+        if not target.is_relative_to(ROOT) or not target.is_file():
             failures.append(f"{name}: missing local asset {u}")
             continue
         if target.suffix == ".svg":
             try:
                 raw = target.read_text(encoding="utf-8")
-                ET.fromstring(raw)
-                if re.search(r"<script|href=\"http|url\(http", raw):
+                root = ET.fromstring(raw)
+                ns = "{http://www.w3.org/2000/svg}"
+                if root.tag != ns+"svg" or not root.get("viewBox") or not root.findtext(ns+"title") or not root.findtext(ns+"desc"):
+                    failures.append(f"{u}: missing SVG structure or description")
+                if re.search(r"<script|<foreignObject|\bhref\s*=|\bon\w+\s*=|url\((?!#)|@import", raw, re.I):
                     failures.append(f"{name}: SVG {u} contains script or external reference")
             except ET.ParseError as e:
                 failures.append(f"{name}: SVG {u} invalid XML: {e}")
 
 # language parity (ignore the language-switch links themselves)
 switch = {"README.md", "README.en.md", "README.zh-CN.md"}
-zh_ext = {u for u in all_ext["README.md"] if not u.endswith(tuple(switch))}
-en_ext = {u for u in all_ext["README.en.md"] if not u.endswith(tuple(switch))}
-if zh_ext != en_ext:
-    failures.append(f"zh/en external link mismatch: only-zh={sorted(zh_ext - en_ext)} only-en={sorted(en_ext - zh_ext)}")
+def localized_links(name):
+    return {u.replace("teaching-evaluation.zh-CN.md", "teaching-evaluation.md") for u in all_ext[name]}
+
+
+diff = localized_links(READMES[0]) ^ localized_links(READMES[1])
+if diff:
+    failures.append(f"zh/en external link mismatch: {sorted(diff)}")
+if versions[0] != versions[1]:
+    failures.append("zh/en version labels or versioned links differ")
+if images[0] != images[1]:
+    failures.append("zh/en images differ in order or paths")
 zh_loc = all_local["README.md"] - switch
 en_loc = all_local["README.en.md"] - switch
 if zh_loc != en_loc:
     failures.append(f"zh/en asset mismatch: only-zh={sorted(zh_loc - en_loc)} only-en={sorted(en_loc - zh_loc)}")
 
+assets = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*") if p.is_file()}
+if assets != zh_loc:
+    failures.append(f"Check unused assets and exact path case: {sorted(assets ^ zh_loc)}")
+
 # secret / private-path scan over committed text files
 secret_pat = re.compile(r"(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
 private_pat = re.compile(r"[A-Za-z]:\\Users\\|E:\\CSDIY|/Users/[a-z]+/|developer-portfolio|personal-alpha-terminal")
 for p in ROOT.rglob("*"):
-    if not p.is_file() or ".git" in p.parts:
+    if not p.is_file() or {".git", ".serena", ".preview"}.intersection(p.parts):
         continue
     if p.suffix not in {".md", ".svg", ".py", ".yml", ".yaml", ".json", ".txt"}:
         continue
@@ -110,22 +170,26 @@ for p in ROOT.rglob("*"):
     if private_pat.search(t) and p.name != "check_profile.py":
         failures.append(f"private path / private repo name in {p.relative_to(ROOT)}")
 
-if NETWORK:
-    urls = sorted(all_ext["README.md"] | all_ext["README.en.md"])
-    for u in urls:
+def check_url(url):
+    for attempt in range(3):
         try:
-            req = urllib.request.Request(u, method="GET", headers={"User-Agent": "profile-check"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                code = r.status
-            if code >= 400:
-                failures.append(f"HTTP {code}: {u}")
-            else:
-                notes.append(f"HTTP {code}: {u}")
-        except Exception as e:  # noqa: BLE001
-            failures.append(f"network error {u}: {e}")
+            req = urllib.request.Request(url, headers={"User-Agent": "SiriZhao-profile-check"})
+            with urllib.request.urlopen(req, timeout=20) as response:
+                return f"HTTP {response.status}: {url}"
+        except OSError as exc:
+            if attempt == 2:
+                return f"network error {url}: {exc}"
+            time.sleep(2 ** attempt)
 
-print(f"checked {len(READMES)} READMEs; "
-      f"{len(all_local['README.md'])} local refs, {len(all_ext['README.md'])} external refs (zh)")
+
+if NETWORK:
+    urls = sorted({urldefrag(u).url for group in all_ext.values() for u in group})
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for result in pool.map(check_url, urls):
+            (notes if result.startswith("HTTP 200") else failures).append(result)
+
+print(f"Checked {len(READMES)} READMEs and maintenance docs, {len(PROJECTS)} featured projects, "
+      f"{len(assets)} assets, {len(images[0]) // 2} theme pairs per page")
 for n in notes:
     print(" ", n)
 if failures:
