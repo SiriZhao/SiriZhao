@@ -9,7 +9,7 @@
 
 <p align="center"><strong>本科生·持续学习者·跨学科探索者·开源贡献者</strong></p>
 
-<p align="center"><a href="#关于我">关于我</a> · <a href="#探索方向">方向</a> · <a href="#代表项目">项目</a> · <a href="#技术与工具">工具</a> · <a href="#学习与工程实践">实践</a> · <a href="#联系与交流">联系</a></p>
+<p align="center"><a href="#user-content-关于我">关于我</a> · <a href="#user-content-探索方向">方向</a> · <a href="#user-content-代表项目">项目</a> · <a href="#user-content-技术与工具">工具</a> · <a href="#user-content-学习与工程实践">实践</a> · <a href="#user-content-联系与交流">联系</a></p>
 
 ## 关于我
 
@@ -32,11 +32,11 @@
 
 ## 代表项目
 
-01 [**CleanText Studio**](#01--cleantext-studio) 智能文档工作台 · v3.0.0 稳定版<br>
-02 [**PestMotion**](#02--pestmotion) 农业机器人 · 第一阶段实机联调完成<br>
-03 [**Alpha Mosaic**](#03--alpha-mosaic) 多智能体数据研究 · v0.3.0-rc1 预发布<br>
-04 [**RecallForge Skill**](#04--recallforge-skill) 交互式学习 · v3.0.0 正式发布 · 多平台兼容性验证完成<br>
-05 [**C·Path**](#05--cpath) 浏览器端 C 语言练习 · 已上线
+01 [**CleanText Studio**](#user-content-01--cleantext-studio) 智能文档工作台 · v3.0.0 稳定版<br>
+02 [**PestMotion**](#user-content-02--pestmotion) 农业机器人 · 第一阶段实机联调完成<br>
+03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) 多智能体数据研究 · v0.3.0-rc1 预发布<br>
+04 [**RecallForge Skill**](#user-content-04--recallforge-skill) 交互式学习 · v3.0.0 正式发布 · 多平台兼容性验证完成<br>
+05 [**C·Path**](#user-content-05--cpath) 浏览器端 C 语言练习 · 已上线
 
 ### 01 · CleanText Studio
 
@@ -212,4 +212,4 @@ Agent Skills 通过 MCP 调用研究工具。外部智能体适配器收集结�
 ## 联系与交流
 
 <p align="center">如果你也在研究怎样让机器读懂田间的变化，欢迎来聊聊。</p>
-<p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">项目讨论</a> · <a href="#关于我">回到开头 ↑</a></p>
+<p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">项目讨论</a> · <a href="#user-content-关于我">回到开头 ↑</a></p>

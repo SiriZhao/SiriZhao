@@ -15,6 +15,10 @@ python scripts/check_profile.py --network
 git diff --check
 ```
 
+## Profile navigation
+
+Use the rendered heading IDs (including the `user-content-` prefix) in the Chinese profile index and navigation. On the profile overview a bare fragment can change the URL without scrolling. The English file view resolves standard GitHub heading fragments. After a heading change, click the links in both the profile overview and the file view and check that the target is on screen.
+
 ## Sources and media
 
 - **CleanText Studio** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) and [architecture](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/ARCHITECTURE.md). The cleanup PNGs show the released Web ZIP in Chrome at 1280 × 800. Import a sample Markdown field notebook, run cleanup, and capture the source and rendered equation together in each theme. The three JingWen images are the original public v2.0.0 assets. Preserve the official WeChat code as supplied. Check Anna Edition’s distribution status separately from desktop releases.

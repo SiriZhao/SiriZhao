@@ -78,7 +78,8 @@ def check_page(text: str, lang: int) -> list[str]:
     overview = re.findall(r"^\d\d \[\*\*(.+?)\*\*\]\(#(.*?)\)", text, re.M)
     if heads != [pair[lang] for pair in SECTIONS]:
         failures.append(f"{name}: section order or title changed: {heads}")
-    if projects != expected or overview != [(p, slug(h)) for p, h in zip(PROJECTS, expected)]:
+    prefix = "user-content-" if lang == 0 else ""
+    if projects != expected or overview != [(p, prefix + slug(h)) for p, h in zip(PROJECTS, expected)]:
         failures.append(f"{name}: project order/index mismatch: {projects}, {overview}")
     if READMES[1 - lang] not in all_local[name]:
         failures.append(f"{name}: missing language switch")
@@ -114,7 +115,10 @@ for name in READMES + ["docs/MAINTENANCE.md"]:
         versions.append(re.findall(r"\bv\d+\.\d+\.\d+(?:-rc\d+)?", text))
     headings = [slug(m.group(1)) for m in re.finditer(r"^#{1,6}\s+(.*)$", text, re.M)]
     for a in sorted(anchors):
-        if a not in headings:
+        # The profile overview relies on the browser resolving GitHub's actual DOM IDs.
+        if name == "README.md" and not a.startswith("user-content-"):
+            failures.append(f"{name}: use the full rendered id for #{a}")
+        if a.removeprefix("user-content-") not in headings:
             failures.append(f"{name}: anchor #{a} has no matching heading")
 
     for u in sorted(local):
