@@ -1,16 +1,16 @@
 """Draw the profile from editable SVG primitives. Run with Python 3.10+."""
 from html import escape
-from math import sin
+from math import atan2, cos, degrees, sin, tau
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "assets"
 THEMES = {
     "light": dict(bg="#F1F6F8", panel="#FFFFFF", ink="#122C45", soft="#455F75",
                   blue="#225C9F", teal="#096C70", leaf="#287551", gold="#996226",
-                  line="#C7D8DF", haze="#E0EFEB", grain="#C79340"),
+                  line="#C7D8DF"),
     "dark": dict(bg="#101F30", panel="#192D41", ink="#F3F7FB", soft="#B0C7D8",
                  blue="#90BFFF", teal="#72D4CE", leaf="#99D9AF", gold="#F0C581",
-                 line="#334C61", haze="#193838", grain="#EACA8D"),
+                 line="#334C61"),
 }
 SANS = "Segoe UI, Helvetica, Arial, sans-serif"
 SERIF = "Georgia, Times New Roman, serif"
@@ -45,64 +45,56 @@ def svg(title, desc, width, height, body, p):
     ])
 
 
-def ear(x, y, angle, scale, p):
-    """A grain spike with alternating spikelets and fine awns."""
-    a = [f'<g transform="translate({x} {y}) rotate({angle}) scale({scale})">',
-         path("M0 184 Q-3 75 0 -6", p["leaf"], 2.6)]
-    for i in range(14):
-        sign = 1 if i % 2 else -1
-        size = round(0.73 + 0.26 * sin(i / 14 * 3.14), 2)
-        a.extend([f'<g transform="translate(0 {i * 6}) scale({round(size * sign, 2)} {size})">',
-                  path("M1 2 Q0 -15 15 -23 Q20 -8 1 2Z", p["grain"], 1, 1, p["grain"]),
-                  path("M14 -21 L24 -46", p["gold"], 1.1),
-                  path("M2 0 L12 -17", p["bg"], 1, .65), "</g>"])
-    a.append("</g>")
-    return "\n".join(a)
+def orbit(p):
+    """Project elliptical sections along a figure eight, starting at its lower opening."""
+    sections = []
+    for i in range(160):
+        t = tau * i / 160
+        x = 145 * cos(t)
+        y = 52 * sin(2 * t) - 22 * cos(t)
+        order = t if t < 3.75 else t - tau
+        rx = 40 + 12 * cos(t * 3)
+        ry = 22 + 8 * sin(t * 2)
+        angle = degrees(atan2(104 * cos(2 * t) + 22 * sin(t), -145 * sin(t))) + 90
+        color = "url(#signal)" if t <= tau / 2 else p["blue"]
+        sections.append((order, f'<ellipse cx="0" cy="0" rx="{rx:.1f}" ry="{ry:.1f}" '
+                         f'transform="translate({x:.1f} {y:.1f}) rotate({angle:.1f})" '
+                         f'fill="{p["bg"]}" fill-opacity=".42" stroke="{color}" stroke-width="1.45"/>'))
+    return "\n".join(ellipse for _, ellipse in sorted(sections))
 
 
-def field(p):
-    # Curved contour lines echo rows in a field. The orbit follows a tracked point.
-    a = [dot(746, 151, 127, p["haze"])]
-    for x in range(512, 967, 24):
-        for y in range(32, 290, 24):
-            a.append(dot(x, y, 1.25, p["line"]))
-    for i in range(22):
-        d = (f'M{370 - i * 7} {309 + i * 4} C570 {300 - 6*i} 670 {126 + 13*i} '
-             f'820 {188 + 7*i} S1010 {170 + 4*i} 1060 {90 + 5*i}')
-        a.append(path(d, p["teal"], 1.35, .34))
-    a.extend([dot(746, 151, 110, "none", p["line"], 1.6),
-              path("M530 206 C651 219 754 18 964 60", p["blue"], 1.7, .78,
-                   extra='stroke-dasharray="5 7"'),
-              path("M722 306 Q689 156 580 129 Q675 189 722 306Z", p["teal"], 1, .9, p["teal"]),
-              path("M730 312 Q753 174 892 129 Q790 181 730 312Z", p["leaf"], 1, .94, p["leaf"]),
-              path("M736 303 Q750 202 835 146 Q771 219 736 303Z", p["teal"], 1, .6, p["teal"]),
-              path("M731 298 Q713 197 645 165 Q710 227 731 298Z", p["leaf"], 1, .8, p["leaf"]),
-              ear(677, 109, -18, .98, p), ear(789, 58, 17, 1.12, p),
-              path("M730 302L733 280 M730 296L729 255", p["leaf"], 2.5),
-              path("M709 73V57H725 M811 57H827V73 M709 137V153H725 M811 153H827V137",
-                   p["ink"], 2.4)])
-    for x, y in [(560, 204), (662, 162), (863, 62)]:
-        a.extend([dot(x, y, 8, p["bg"], p["blue"], 1.7), dot(x, y, 3.4, p["blue"])])
-    return "\n".join(a)
+def hero(p, narrow=False):
+    w, h = (560, 202) if narrow else (960, 272)
+    x, y, scale = (432, 102, .58) if narrow else (728, 133, 1)
+    a = [f'<linearGradient id="signal" x1="0" x2="1"><stop stop-color="{p["teal"]}"/>'
+         f'<stop offset="1" stop-color="{p["blue"]}"/></linearGradient>',
+         f'<g transform="translate({x} {y}) scale({scale})">',
+         f'<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">'
+         f'{dot(8, 8, 1.2, p["line"])}</pattern>',
+         rect(-212, -122, 424, 244, "url(#dots)"),
+         path("M-210 0H210M0 -120V120", p["line"], 1),
+         path("M-169 -90h22m-11 -11v22M141 90h22m-11 -11v22", p["soft"], 1.5),
+         orbit(p), "</g>"]
+    left = 21 if narrow else 44
+    a.extend([label(left, 32 if narrow else 43, "NANJING AGRICULTURAL UNIVERSITY",
+                    p["teal"], 14 if narrow else 17, 650, track=.4 if narrow else 1.7),
+              label(left - 4, 109 if narrow else 151, "Siri Zhao", p["ink"],
+                    60 if narrow else 89, 700, track=-2.6 if narrow else -4),
+              label(left, 149 if narrow else 204, "Applied AI  /  Software  /  Robotics", p["blue"],
+                    17 if narrow else 27, 600),
+              label(left, 181 if narrow else 242, "UNDERGRADUATE  ·  2025 COHORT",
+                    p["soft"], 15 if narrow else 18, 500, font=MONO, track=1)])
+    return svg("Siri Zhao", "Nanjing Agricultural University, 2025 cohort. "
+               "Applied AI, software systems and robotics.", w, h, a, p)
 
 
-def hero(p):
-    a = ['<clipPath id="frame"><rect x="1" y="1" width="958" height="296" rx="18"/></clipPath>',
-         '<g clip-path="url(#frame)">', field(p), "</g>"]
-    a.extend([path("M46 49h28", p["leaf"], 4),
-              label(87, 55, "NANJING AGRICULTURAL UNIVERSITY", p["teal"], 17, 650, track=1.55),
-              label(42, 159, "Siri Zhao", p["ink"], 99, 500, font=SERIF, track=-4),
-              label(48, 217, "Agronomy × Computer Science", p["ink"], 30, 500),
-              label(49, 257, "UNDERGRADUATE   /   2025 COHORT", p["soft"], 18, 600, font=MONO, track=1.3)])
-    return svg("Siri Zhao", "Agronomy and computer science at Nanjing Agricultural University. "
-               "Grain spikes framed by a vision sensor above field contours.", 960, 298, a, p)
+
+
 
 
 # Each glyph uses a 48-unit square. Shared strokes keep small figures legible.
 GLYPHS = {
     "network": "M10 12L24 24L39 9M24 24L10 37M24 24L39 37 M5 7h10v10H5z M34 4h10v10H34z M5 32h10v10H5z M34 32h10v10H34z",
-    "vision": "M4 15V5h11 M33 5h11v10 M4 33v10h11 M33 43h11V33 M7 24Q24 3 41 24Q24 45 7 24Z M18 24a6 6 0 1 0 12 0a6 6 0 1 0 -12 0",
-    "field": "M3 40q18-20 42-6M14 43q11-12 29-4M26 42q7-4 13 1M24 29V17Q23 4 6 5Q6 20 24 20M24 24Q24 9 42 8Q42 23 24 24",
     "layers": "M3 14L24 4L45 14L24 24Z M3 24L24 34L45 24 M3 34L24 44L45 34",
     "report": "M8 4H30L40 14V44H8Z M29 5V15H39 M15 34V28M23 34V21M31 34V25",
     "book": "M4 8Q14 5 24 12Q34 5 44 8V39Q34 36 24 43Q14 36 4 39Z M24 12V43",
@@ -110,7 +102,6 @@ GLYPHS = {
     "feedback": "M5 6H43V35H24L14 43V35H5Z M15 20l6 6 12-12",
     "repeat": "M6 21A18 18 0 0 1 38 13L42 18M42 7v11H31M42 27A18 18 0 0 1 10 35L6 30M6 41V30H17",
     "chip": "M10 10h28v28H10z M18 18h12v12H18z M18 4v6M30 4v6M18 38v6M30 38v6M4 18h6M4 30h6M38 18h6M38 30h6",
-    "track": "M4 36Q10 17 19 22T32 20L42 7M34 7h8v8M5 42h38",
     "desktop": "M4 6h40v27H4zM24 34v8M14 42h20",
     "web": "M4 8h40v32H4z M4 17h40M10 12h1M16 12h1M22 12h1",
     "phone": "M12 4h24v40H12zM20 9h8M22 39h4",
@@ -123,8 +114,8 @@ def glyph(name, x, y, color, scale=1):
             path(GLYPHS[name], color, 2.65) + "</g>")
 
 
-def cards(p, title, desc, items, accent, *, flow=False, domains=()):
-    """An index, parallel platforms, or a left-to-right architecture."""
+def cards(p, title, desc, items, accent, *, flow=False):
+    """Parallel products or a left-to-right architecture."""
     w = 840
     n = len(items)
     step = (w - 24) // n
@@ -141,19 +132,7 @@ def cards(p, title, desc, items, accent, *, flow=False, domains=()):
                   label(cx, 212, line2, p["soft"], 20, 500, "middle")])
         if flow and i:
             a.append(path(f"M{x-18} 147h14m-6-6 6 6-6 6", key, 2.4))
-    if domains:
-        for i, domain in enumerate(domains):
-            a.append(label(148 + i * step, 278, domain, key, 20, 600, "middle"))
-        a.extend([dot(284, 272, 3, key), dot(556, 272, 3, key)])
-    return svg(title, desc, w, 302 if domains else 258, a, p)
-
-
-def interests(p):
-    return cards(p, "Areas of interest", "Computing, perception and intelligent machines.", [
-        ("network", "Applied AI", "Software systems", "Multi-agent systems"),
-        ("vision", "Perception", "Computer vision", "Embedded & edge AI"),
-        ("field", "Robotics", "Intelligent machines", "Autonomous systems"),
-    ], "teal", domains=("Smart agriculture", "Intelligent driving", "Smart manufacturing"))
+    return svg(title, desc, w, 258, a, p)
 
 
 def ecosystem(p):
@@ -174,13 +153,63 @@ def architecture(p):
     ], "teal", flow=True)
 
 
-def pestmotion(p):
-    return cards(p, "PestMotion   /   Phase I on-device integration complete",
-                 "From camera observations to tracks and short-term predictions.", [
-        ("vision", "Vision", "K230 · CanMV", "YOLO detections"),
-        ("track", "Tracking", "Jetson Orin NX", "Kalman filter"),
-        ("layers", "Prediction", "CV · CA · CTRV-lite", "IMM · Replay"),
-    ], "leaf", flow=True)
+def motion_sketch(index, p):
+    """Conceptual diagrams use normalized geometry, independent of research data."""
+    c = (p["blue"], p["teal"], p["leaf"])[index]
+    if index == 0:
+        shapes = [rect(13, 4, 161, 96, p["bg"], p["line"], 8),
+                  path("M25 27V16h12 M150 16h12v11 M25 77v11h12 M150 88h12V77", c),
+                  path("M13 51h161M92 4v96", p["line"], 1)]
+        for x, y, size in [(41, 29, 35), (88, 62, 24), (130, 22, 19)]:
+            shapes.extend([rect(x, y, size, size, "none", c, 2),
+                           dot(x + size / 2, y + size / 2, 3.5, c)])
+        return shapes
+    if index == 1:
+        shapes = [path("M8 93H180 M8 14V93", p["line"]),
+                  path("M86 53Q134 11 177 9Q155 44 168 77Q119 36 86 53Z", c, 1, .13, c),
+                  path("M8 83C31 82 64 69 86 53", c, 2.8),
+                  path("M86 53Q125 27 175 43", c, 2.8, extra='stroke-dasharray="5 6"'),
+                  path("M86 53L150 8", p["soft"], 1.5, .8, extra='stroke-dasharray="2 5"')]
+        for x, y in [(15, 82), (37, 77), (60, 70), (86, 53)]:
+            shapes.append(dot(x, y, 4, p["panel"], c, 2.5))
+        shapes.append(dot(175, 43, 5, c))
+        return shapes
+    shapes = [path("M20 88L57 15H177L140 88Z", p["line"], 1.5, fill=p["bg"])]
+    for x in range(40, 140, 20):
+        shapes.append(path(f"M{x} 88l37-73", p["line"], 1))
+    for i in range(1, 4):
+        shapes.append(path(f"M{20+i*9} {88-i*18}h120", p["line"], 1))
+    shapes.extend([path("M40 88L68 33H88L69 70H89L108 33H128L109 70H129L148 33",
+                        c, 2.8), dot(40, 88, 5, c), dot(148, 33, 6, p["panel"], c, 3)])
+    return shapes
+
+
+def pestmotion(p, narrow=False):
+    title = "PestMotion   /   Vision  ·  Algorithm  ·  Robotics"
+    desc = "System concept. Visual observations feed tracking and prediction. Planning research uses trajectories."
+    w, h = (468, 528) if narrow else (900, 336)
+    a = [label(24, 38, "PESTMOTION   /   RESEARCH MAP", p["soft"], 18, 650, track=1.8)]
+    items = [("Vision", "K230  /  Jetson", "Detection frames"),
+             ("Algorithm", "Tracking  /  Forecasts", "Motion estimates"),
+             ("Robotics", "Planning interfaces", "Coverage simulation")]
+    for i, (name, line1, line2) in enumerate(items):
+        left, top = (14, 58 + i * 157) if narrow else (18 + i * 297, 60)
+        color = (p["blue"], p["teal"], p["leaf"])[i]
+        a.append(rect(left, top, 440 if narrow else 270, 141 if narrow else 255, p["panel"], p["line"]))
+        dx, dy = (left + 4, top + 20) if narrow else (left + 40, top + 19)
+        a.extend([f'<g transform="translate({dx} {dy})">', *motion_sketch(i, p), "</g>"])
+        tx = left + 202 if narrow else left + 135
+        ty = top + 49 if narrow else top + 164
+        align = "start" if narrow else "middle"
+        a.extend([label(tx, ty, name, color, 27, 650, align),
+                  label(tx, ty + 35, line1, p["ink"], 21, 500, align),
+                  label(tx, ty + 63, line2, p["soft"], 20, 500, align)])
+        if i and not narrow:
+            a.append(path(f"M{left-22} 132h17m-6-6 6 6-6 6", p["soft"], 2))
+        elif i:
+            a.append(path(f"M99 {top-14}v12m-5-5 5 5 5-5", p["soft"], 2))
+    return svg(title, desc, w, h, a, p)
+
 
 
 def alpha(p):
@@ -245,29 +274,6 @@ def cpath(p):
     return svg("C·Path", "Add two integers in the browser. 13 + 29 = 42.", 840, 200, a, p)
 
 
-def toolkit(p, narrow=False):
-    rows = [
-        ("layers", "Computing", "Python · C · TypeScript"),
-        ("network", "AI & agents", "MCP · Agent Skills · LLMs"),
-        ("vision", "Vision & algorithms", "OpenCV · YOLO · Kalman"),
-        ("chip", "Embedded & edge", "K230 · CanMV · Jetson"),
-        ("track", "Robotics", "Tracking · Motion prediction"),
-        ("web", "Software & web", "React · Tauri · FastAPI"),
-        ("report", "Data & research", "SQLite · NumPy · Pandas"),
-        ("bridge", "Testing & CI", "pytest · Playwright · Actions"),
-    ]
-    a = []
-    for i, (icon, title, caption) in enumerate(rows):
-        cols = 1 if narrow else 2
-        x, y = 14 + i % cols * 412, 14 + i // cols * 103
-        a.extend([rect(x, y, 400, 91, p["panel"], p["line"]),
-                  glyph(icon, x + 17, y + 28, p["teal" if i % 2 else "blue"], .76),
-                  label(x + 70, y + 37, title, p["ink"], 23, 650),
-                  label(x + 70, y + 67, caption, p["soft"], 20)])
-    return svg("Technical toolkit", ". ".join(f"{t} — {c}" for _, t, c in rows),
-               428 if narrow else 840, 840 if narrow else 428, a, p)
-
-
 def method(p, narrow=False):
     steps = ["Explore", "Learn", "Design", "Experiment", "Build", "Validate", "Iterate"]
     if narrow:
@@ -287,24 +293,11 @@ def method(p, narrow=False):
     return svg("Learning through experiments", " → ".join(steps), 840, 132, a, p)
 
 
-def mobile_hero(p):
-    # Keep the field illustration and reflow the typography on narrow screens.
-    a = ['<clipPath id="crop"><rect x="324" y="2" width="214" height="216" rx="16"/></clipPath>',
-         '<g clip-path="url(#crop)">', '<g transform="translate(-102 20) scale(.72)">',
-         field(p), '</g>', '</g>',
-         label(21, 39, "NANJING AGRICULTURAL UNIVERSITY", p["teal"], 15, 650, track=.5),
-         label(18, 112, "Siri Zhao", p["ink"], 71, 500, font=SERIF, track=-2),
-         label(22, 156, "Agronomy × Computer Science", p["ink"], 19, 600),
-         label(22, 194, "UNDERGRADUATE  /  2025 COHORT", p["soft"], 16, 600, font=MONO)]
-    return svg("Siri Zhao", "Agronomy and computer science at Nanjing Agricultural University.",
-               540, 220, a, p)
-
-
 FIGURES = {
-    "profile/hero": hero, "profile/interests": interests,
+    "profile/hero": hero,
     "profile/pestmotion-architecture": pestmotion, "profile/learning": method,
-    "profile/toolkit": toolkit, "profile/hero-mobile": mobile_hero,
-    "profile/toolkit-mobile": lambda p: toolkit(p, narrow=True),
+    "profile/hero-mobile": lambda p: hero(p, narrow=True),
+    "profile/pestmotion-architecture-mobile": lambda p: pestmotion(p, narrow=True),
     "profile/learning-mobile": lambda p: method(p, narrow=True),
     "projects/cleantext-ecosystem": ecosystem, "projects/cleantext-architecture": architecture,
     "projects/alpha-architecture": alpha, "projects/recallforge-loop": recall,
