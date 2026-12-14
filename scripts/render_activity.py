@@ -8,8 +8,7 @@ from __future__ import annotations
 
 import json
 import os
-from html import escape
-from collections import Counter
+from make_project_art import THEMES, dot, label, path, svg, MONO
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -33,7 +32,10 @@ def fetch_repositories() -> list[dict]:
         repositories.extend(
             repo
             for repo in batch
-            if not repo.get("fork")
+            if repo.get("visibility") == "public"
+            and not repo.get("archived")
+            and repo.get("pushed_at")
+            and not repo.get("fork")
             and not repo.get("private")
             and repo.get("name") != OWNER
         )
@@ -44,26 +46,25 @@ def fetch_repositories() -> list[dict]:
 
 
 def render(repositories: list[dict], mode: str) -> str:
-    count = len(repositories)
-    language_counts = Counter(repo["language"] for repo in repositories if repo.get("language"))
-    leading_language = language_counts.most_common(1)[0][0] if language_counts else "Unknown"
-    leading_language = escape(leading_language[:16])
-    language_size = 30 if len(leading_language) <= 9 else 22
-    ink, muted, line = (
-        ("#d7dee6", "#a9b7c2", "#475564") if mode == "dark" else ("#24313c", "#5c6a77", "#d8dfe5")
-    )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="720" height="104" viewBox="0 0 720 104" role="img" aria-labelledby="title desc">
-<title id="title">Public GitHub work</title>
-<desc id="desc">{count} public non-fork repositories. {leading_language} is the most common primary repository language.</desc>
-<line x1="0" y1="1" x2="720" y2="1" stroke="{line}"/>
-<line x1="0" y1="103" x2="720" y2="103" stroke="{line}"/>
-<text x="4" y="27" fill="{muted}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12" letter-spacing="1.2">PUBLIC WORK</text>
-<text x="4" y="74" fill="{ink}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="38" font-weight="600">{count}</text>
-<text x="63" y="69" fill="{muted}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">original repositories</text>
-<line x1="380" y1="23" x2="380" y2="81" stroke="{line}"/>
-<text x="415" y="65" fill="{ink}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="{language_size}" font-weight="600">{leading_language}</text>
-<text x="415" y="84" fill="{muted}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12">most common primary language</text>
-</svg>'''
+    if not repositories:
+        raise ValueError("No public activity returned by GitHub")
+    p = THEMES[mode]
+    latest = sorted(repositories, key=lambda r: (r["pushed_at"], r["name"]), reverse=True)[:3]
+    body = [label(32, 42, "RECENT PUSHES", p["teal"], 19, 650, track=1.8),
+            label(800, 42, "UTC", p["soft"], 18, 600, "end", MONO),
+            path(f"M42 86v{(len(latest) - 1) * 52}", p["line"], 3)]
+    desc = []
+    for i, repo in enumerate(latest):
+        y = 94 + 52 * i
+        name, date = repo["name"], repo["pushed_at"][:10]
+        desc.append(f"{name} on {date}")
+        if len(name) > 28:
+            name = name[:27] + "…"
+        body.extend([dot(42, y - 8, 7, p["leaf"], p["bg"], 2),
+                     label(68, y, name, p["ink"], 25, 600, font=MONO),
+                     label(800, y, date, p["soft"], 24, 500, "end", MONO)])
+    return svg("Recent pushes to public repositories", ". ".join(desc), 840,
+               76 + len(latest) * 52, body, p)
 
 
 if __name__ == "__main__":
@@ -74,5 +75,5 @@ if __name__ == "__main__":
         content = render(repositories, mode)
         # Preserve the timestamp and avoid a commit when the data did not change.
         if not output.exists() or output.read_text(encoding="utf-8") != content:
-            output.write_text(content, encoding="utf-8")
+            output.write_text(content, encoding="utf-8", newline="\n")
         print(f"Rendered {output.name}")

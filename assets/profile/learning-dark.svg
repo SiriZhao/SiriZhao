@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="132" viewBox="0 0 840 132" role="img" aria-labelledby="t d">
+<title id="t">Learning through experiments</title>
+<desc id="d">Explore → Learn → Design → Experiment → Build → Validate → Iterate</desc>
+<rect x="1" y="1" width="838" height="130" rx="18" fill="#101F30" stroke="#334C61"/>
+<path d="M64 48H776" stroke="#334C61" stroke-width="3" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="64" cy="48" r="20" fill="#192D41" stroke="#72D4CE" stroke-width="2"/>
+<text x="64" y="55" fill="#72D4CE" font-size="20" font-family="Consolas, Menlo, monospace" font-weight="600" text-anchor="middle" letter-spacing="0">1</text>
+<text x="64" y="102" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Explore</text>
+<circle cx="175" cy="48" r="20" fill="#192D41" stroke="#72D4CE" stroke-width="2"/>
+<text x="175" y="55" fill="#72D4CE" font-size="20" font-family="Consolas, Menlo, monospace" font-weight="600" text-anchor="middle" letter-spacing="0">2</text>
+<text x="175" y="102" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Learn</text>
+<circle cx="284" cy="48" r="20" fill="#192D41" stroke="#72D4CE" stroke-width="2"/>
+<text x="284" y="55" fill="#72D4CE" font-size="20" font-family="Consolas, Menlo, monospace" font-weight="600" text-anchor="middle" letter-spacing="0">3</text>
+<text x="284" y="102" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Design</text>
+<circle cx="420" cy="48" r="20" fill="#192D41" stroke="#90BFFF" stroke-width="2"/>
+<text x="420" y="55" fill="#90BFFF" font-size="20" font-family="Consolas, Menlo, monospace" font-weight="600" text-anchor="middle" letter-spacing="0">4</text>
+<text x="420" y="102" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Experiment</text>
+<circle cx="550" cy="48" r="20" fill="#192D41" stroke="#90BFFF" stroke-width="2"/>
+<text x="550" y="55" fill="#90BFFF" font-size="20" font-family="Consolas, Menlo, monospace" font-weight="600" text-anchor="middle" letter-spacing="0">5</text>
+<text x="550" y="102" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Build</text>
+<circle cx="658" cy="48" r="20" fill="#192D41" stroke="#99D9AF" stroke-width="2"/>
+<text x="658" y="55" fill="#99D9AF" font-size="20" font-family="Consolas, Menlo, monospace" font-weight="600" text-anchor="middle" letter-spacing="0">6</text>
+<text x="658" y="102" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Validate</text>
+<circle cx="776" cy="48" r="20" fill="#192D41" stroke="#99D9AF" stroke-width="2"/>
+<text x="776" y="55" fill="#99D9AF" font-size="20" font-family="Consolas, Menlo, monospace" font-weight="600" text-anchor="middle" letter-spacing="0">7</text>
+<text x="776" y="102" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Iterate</text>
+</svg>
