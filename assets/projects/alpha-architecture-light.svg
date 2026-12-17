@@ -1,23 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="322" viewBox="0 0 840 322" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-labelledby="t d">
 <title id="t">Alpha Mosaic</title>
-<desc id="d">Agent Skills use MCP and ApplicationService to combine external research with deterministic analysis in a reproducible report.</desc>
-<rect x="1" y="1" width="838" height="320" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
-<text x="28" y="42" fill="#225C9F" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.7">ALPHA MOSAIC   /   AGENT-NATIVE RESEARCH</text>
-<path d="M731 35h81" stroke="#225C9F" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M209 178H232Q248 178 248 162V122Q248 106 264 106H282 M232 178Q248 178 248 194V234Q248 250 264 250H282 M558 106H576Q592 106 592 122V162Q592 178 608 178H632 M558 250H576Q592 250 592 234V194Q592 178 608 178" stroke="#225C9F" stroke-width="2.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M620 170l9 8-9 8" stroke="#225C9F" stroke-width="2.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<g transform="translate(95 97) scale(1)"><path d="M10 12L24 24L39 9M24 24L10 37M24 24L39 37 M5 7h10v10H5z M34 4h10v10H34z M5 32h10v10H5z M34 32h10v10H34z" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="119" y="184" fill="#122C45" font-size="25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Agent Skills</text>
-<text x="119" y="217" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">MCP</text>
-<text x="119" y="245" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">ApplicationService</text>
-<g transform="translate(697 97) scale(1)"><path d="M8 4H30L40 14V44H8Z M29 5V15H39 M15 34V28M23 34V21M31 34V25" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="721" y="184" fill="#122C45" font-size="25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Report</text>
-<text x="721" y="217" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Sources</text>
-<text x="721" y="245" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Calculations</text>
-<rect x="282" y="60" width="276" height="98" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<text x="420" y="103" fill="#225C9F" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">External agents</text>
-<text x="420" y="134" fill="#455F75" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Structured evidence</text>
-<rect x="282" y="200" width="276" height="98" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<text x="420" y="243" fill="#096C70" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Research tools</text>
-<text x="420" y="274" fill="#455F75" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Factors &amp; risk</text>
+<desc id="d">One Skill and ten MCP tools replay two scenarios on one snapshot. Simulated net returns across five matched windows at 5 and 10 basis points of slippage.</desc>
+<rect x="1" y="1" width="838" height="298" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="24" y="38" fill="#225C9F" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.5">ALPHA MOSAIC   /   SCENARIO REPLAY</text>
+<g transform="translate(84 96) scale(1)"><path d="M10 12L24 24L39 9M24 24L10 37M24 24L39 37 M5 7h10v10H5z M34 4h10v10H34z M5 32h10v10H5z M34 32h10v10H34z" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="108" y="177" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Agent Skill</text>
+<text x="108" y="213" fill="#455F75" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">10 MCP tools</text>
+<g transform="translate(299 96) scale(1)"><path d="M8 4H30L40 14V44H8Z M29 5V15H39 M15 34V28M23 34V21M31 34V25" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="323" y="177" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Snapshot</text>
+<text x="323" y="213" fill="#455F75" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">502 sessions</text>
+<path d="M183 158h64m-8-8 8 8-8 8" stroke="#225C9F" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M391 158h31m-8-8 8 8-8 8" stroke="#225C9F" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="432" y="60" width="388" height="207" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<text x="451" y="92" fill="#455F75" font-size="17" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.2">SIMULATED NET RETURN</text>
+<text x="451" y="132" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">5 bp slippage</text>
+<text x="801" y="132" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+6.85%</text>
+<rect x="451" y="146" width="350" height="10" rx="5" fill="#C7D8DF" stroke="none"/>
+<rect x="451" y="146" width="299.7" height="10" rx="5" fill="#225C9F" stroke="none"/>
+<text x="451" y="201" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">10 bp slippage</text>
+<text x="801" y="201" fill="#096C70" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+6.42%</text>
+<rect x="451" y="215" width="350" height="10" rx="5" fill="#C7D8DF" stroke="none"/>
+<rect x="451" y="215" width="280.9" height="10" rx="5" fill="#096C70" stroke="none"/>
 </svg>

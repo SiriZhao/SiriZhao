@@ -1,9 +1,9 @@
-name: Update profile activity
+name: Update contribution snake
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 4 * * 1,4"
+    - cron: "23 4 * * *"
 
 permissions:
   contents: write
@@ -22,9 +22,15 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Render public repository snapshot
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      - name: Animate the contribution calendar
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/generated/activity-light.svg?color_snake=%23225C9F&color_dots=%23E9EFF4,%23B4E2DB,%2361BFAF,%231D9084,%230A615C
+            assets/generated/activity-dark.svg?color_snake=%2390BFFF&color_dots=%231B2A3C,%231C504F,%2328837E,%2346BBB0,%2391E7CC
+
+      - name: Add accessible labels and a reduced-motion view
         run: python3 scripts/render_activity.py
 
       - name: Validate profile and graphics
@@ -37,5 +43,5 @@ jobs:
             echo "Activity assets are unchanged."
             exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update profile activity assets'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh contribution snake'
           git push origin "HEAD:$GITHUB_REF"

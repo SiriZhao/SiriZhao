@@ -30,7 +30,7 @@ SECTIONS = [
     ("技术与工具", "Technical toolkit"), ("探索方向", "Areas of interest"),
     ("学习与工程实践", "Learning and engineering"),
     ("其他项目", "Other projects"), ("开源与协作", "Open source and collaboration"),
-    ("GitHub 活动", "GitHub activity"), ("联系与交流", "Connect"),
+    ("GitHub 贡献", "GitHub contributions"), ("联系与交流", "Connect"),
 ]
 NETWORK = "--network" in sys.argv
 
@@ -69,6 +69,7 @@ def refs(text: str) -> tuple[set[str], set[str], set[str]]:
 
 all_local: dict[str, set[str]] = {}
 all_ext: dict[str, set[str]] = {}
+tool_rows: list[list[list[str]]] = []
 
 
 def check_page(text: str, lang: int) -> list[str]:
@@ -83,10 +84,16 @@ def check_page(text: str, lang: int) -> list[str]:
     if projects != expected or overview != [(p, prefix + slug(h)) for p, h in zip(PROJECTS, expected)]:
         failures.append(f"{name}: project order/index mismatch: {projects}, {overview}")
     sections = dict(re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", text, re.M | re.S))
-    for pair in SECTIONS[2:4]:
-        section = sections.get(pair[lang], "")
-        if len(re.findall(r"^- \*\*.+?\*\*", section, re.M)) != 9:
-            failures.append(f"{name}: expected nine Markdown entries in {pair[lang]}")
+    toolkit = sections.get(SECTIONS[2][lang], "").strip().splitlines()
+    rows = [re.findall(r"`([^`]+)`", row.partition("<br>")[0]) for row in toolkit[2:]]
+    tool_rows.append(rows)
+    if (len(toolkit) != 12 or toolkit[1] != "| --- | --- |" or not all(rows)
+            or any(line.count("|") != 3 or not line.startswith("| **") or "<br>" not in line
+                   for line in toolkit[2:])):
+        failures.append(f"{name}: expected a two-column toolkit with ten areas")
+    interests = sections.get(SECTIONS[3][lang], "")
+    if len(re.findall(r"^- \*\*.+?\*\*", interests, re.M)) != 9:
+        failures.append(f"{name}: expected nine areas of interest")
     research = text.partition("### " + expected[1])[2].partition("### " + expected[2])[0]
     tracks = re.findall(r"^#### (\w+) · ", research, re.M)
     if tracks != ["Algorithm", "Vision", "Robotics"]:
@@ -145,6 +152,10 @@ for name in READMES + ["docs/MAINTENANCE.md"]:
                     failures.append(f"{u}: missing SVG structure or description")
                 if re.search(r"<script|<foreignObject|\bhref\s*=|\bon\w+\s*=|url\((?!#)|@import", raw, re.I):
                     failures.append(f"{name}: SVG {u} contains script or external reference")
+                if u.startswith("assets/generated/activity-") and not all(
+                    key in raw for key in ("@keyframes", 'class="s ', "prefers-reduced-motion")
+                ):
+                    failures.append(f"{u}: expected a contribution snake with a reduced-motion view")
             except ET.ParseError as e:
                 failures.append(f"{name}: SVG {u} invalid XML: {e}")
 
@@ -159,6 +170,8 @@ if diff:
     failures.append(f"zh/en external link mismatch: {sorted(diff)}")
 if versions[0] != versions[1]:
     failures.append("zh/en version labels or versioned links differ")
+if tool_rows[0] != tool_rows[1]:
+    failures.append("zh/en toolkit names or row order differ")
 if images[0] != images[1]:
     failures.append("zh/en images differ in order or paths")
 zh_loc = all_local["README.md"] - switch

@@ -17,7 +17,7 @@ git diff --check
 
 ## Reading order
 
-Keep the five-project index near the introduction. Use ordinary Markdown for the nine toolkit entries and nine interests so readers can search, copy and translate them. Keep implementation notes in disclosures and the main outcome of each project visible above them.
+Keep the five-project index near the introduction. Use a two-column Markdown table for the toolkit and a list for the nine interests so readers can search, copy and translate them. Keep implementation notes in disclosures and the main outcome of each project visible above them.
 
 PestMotion has three research sections, Algorithm, Vision and Robotics. Distinguish on-device milestones, offline simulation and future integration plans when changing them. The camera, trajectory and coverage drawings illustrate the method. The Studio replay shows an actual session.
 
@@ -29,13 +29,13 @@ Use the rendered heading IDs (including the `user-content-` prefix) in the Chine
 
 - **CleanText Studio** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) and [architecture](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/ARCHITECTURE.md). The cleanup PNGs show the released Web ZIP in Chrome at 1280 × 800. Import a sample Markdown field notebook, run cleanup, and capture the source and rendered equation together in each theme. The three JingWen images are the original public v2.0.0 assets. Preserve the official WeChat code as supplied. Check Anna Edition’s distribution status separately from desktop releases.
 - **PestMotion** · Phase I on-device integration is the owner’s research milestone. The existing public Studio stills show frame 480 of a replay with a general-purpose COCO detector. The 12-second MP4 covers the same sequence as the former GIF. Use approved public materials for future updates.
-- **Alpha Mosaic** · Use the [prerelease](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.3.0-rc1) and [tagged architecture](https://github.com/SiriZhao/alpha-mosaic/blob/v0.3.0-rc1/ARCHITECTURE.md) together. Check the latest prerelease explicitly.
+- **Alpha Mosaic** · Keep the [release](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.5.0), [architecture](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/ARCHITECTURE.md) and [case study](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/docs/research-walkthrough.md) on the same tag. The figure compares five out-of-sample windows at two slippage settings.
 - **RecallForge Skill** · Check the [release](https://github.com/SiriZhao/recallforge-skill/releases/tag/v3.0.0) and [evaluation design](https://github.com/SiriZhao/recallforge-skill/blob/main/docs/teaching-evaluation.md). Compatibility and teaching progress are summarized at the project level.
-- **C·Path** · Check [the original exercise bank](https://github.com/SiriZhao/c-path/tree/main/src/data) and the [live workspace](https://sirizhao.github.io/c-path/). The four PNGs show the deployed dashboard and the two-integer sum exercise. In each theme, capture the program with input `13 29`, output `42` and the test result. Keep the banner example and counts in sync.
+- **C·Path** · Check [the original exercise bank](https://github.com/SiriZhao/c-path/tree/main/src/data) and the [live workspace](https://sirizhao.github.io/c-path/). The dashboard images come from [C·Path v1.0.0 screenshots](https://github.com/SiriZhao/c-path/tree/8a98528e90574dbbe97840415386a4e532382958/assets/screenshots/v1.0.0). Capture the two-integer sum exercise on Pages. In each theme, capture the program with input `13 29`, output `42` and the test result. Keep the banner example and counts in sync.
 - **Other work** · Check [RecallForge AI](https://github.com/SiriZhao/recallforge-ai) and [Meridian Alpha](https://github.com/SiriZhao/meridian-alpha) before revising their descriptions.
 
-## Activity
+## Contribution snake
 
-[Update profile activity](../.github/workflows/activity.yml) runs on Mondays and Thursdays at 04:23 UTC and supports manual dispatch. [render_activity.py](../scripts/render_activity.py) reads GitHub’s public repository metadata. It filters out forks, archived projects and this profile, then displays the three latest repository push dates in UTC. These are repository events, independent of the author of each push.
+[Update contribution snake](../.github/workflows/activity.yml) runs daily at 04:23 UTC and supports manual runs. [Platane/snk](https://github.com/Platane/snk) draws the owner's GitHub contribution calendar in two palettes. [render_activity.py](../scripts/render_activity.py) adds accessible titles and a static view for readers who prefer reduced motion. The workflow checks both READMEs and commits the SVG pair when it changes.
 
-Run `python scripts/render_activity.py` to refresh locally. The workflow validates both pages and commits changed activity SVGs. If a request fails, the previous published images remain available.
+Edit the two color palettes in the workflow together. To preview the calendar on a branch, run the workflow on that branch, pull the generated files and check both themes in a browser.

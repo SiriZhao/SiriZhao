@@ -15,7 +15,7 @@
 
 我是 **Siri Zhao**，南京农业大学 **2025 级本科生**，主修**农学**，辅修**计算机科学与技术**。
 
-把一页笔记导出为 Word 时，公式怎样才能继续编辑？多个 AI 智能体给出不同结论时，怎样找到它们各自的依据？把相机接到机器人上，从拍下画面到处理完这一帧，目标已经移动了多远？
+把一页笔记导出为 Word 时，公式怎样才能继续编辑？智能体改动一个实验参数，怎样看清它对结果的影响？把相机接到机器人上，从拍下画面到处理完这一帧，目标已经移动了多远？
 
 这些问题成了我做开源项目和科研实验的起点。目前，我一边开发**应用 AI 与多智能体系统**，一边研究**计算机视觉、运动预测与嵌入式计算**，探索软件里的算法如何在真实设备上工作。
 
@@ -23,9 +23,9 @@
 
 01 [**CleanText Studio**](#user-content-01--cleantext-studio) · 智能文档 · v3.0.0 稳定版<br>
 02 [**PestMotion**](#user-content-02--pestmotion) · 运动预测 · 一期实机联调完成<br>
-03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · 多智能体研究 · v0.3.0-rc1<br>
+03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · 智能体量化研究 · v0.5.0<br>
 04 [**RecallForge Skill**](#user-content-04--recallforge-skill) · 跨平台学习 · v3.0.0<br>
-05 [**C·Path**](#user-content-05--cpath) · 浏览器编程 · 48 道原创练习
+05 [**C·Path**](#user-content-05--cpath) · 12 章课程 · 200 道原创练习
 
 ### 01 · CleanText Studio
 
@@ -70,20 +70,20 @@
 
 **本科科研 · 运动智能与机器人系统** · `第一阶段实机联调完成`
 
-在农业机器人的镜头里，目标会停顿、转向，也会短暂离开视野。从相机拍下画面到机器人用上这条信息，传输和计算都要花时间。PestMotion（PM）研究的核心问题是，**怎样用带噪声、有延迟的观测，估计目标此刻的位置和接下来的运动？**
+在农业机器人的镜头里，目标会停顿、转向，也会短暂离开视野。传输和计算需要时间，机器人看到的画面总比现场慢一步。PestMotion（PM）研究的核心问题是，**怎样用带噪声、有延迟的观测，估计目标此刻的位置和接下来的运动？**
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion 研究示意图，视觉端输出检测帧，算法估计轨迹，机器人方向研究规划接口与覆盖仿真。" width="100%">
+  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion 从视觉检测帧估计运动轨迹，机器人团队在 ROS 2 和 Gazebo 中研究建图与导航" width="100%">
 </picture>
 
 #### Algorithm · 运动智能
 
 先把不同来源的检测结果统一成带时间戳的检测帧，再跨帧关联目标。Kalman 滤波器结合观测和历史运动状态，估计每个目标的位置与速度。这样，即使检测框有抖动，也能沿着同一条轨迹研究运动变化。
 
-目标突然转向时，融合多个运动模型能比匀速预测更准吗？我把同一段录像交给各个单一模型和交互多模型（IMM）估计器，比较它们在**直行、加速和转弯**时的误差，以及预测时间拉长后误差怎样变化。
+目标突然转向时，融合多个运动模型能比匀速预测更准吗？我用同一段录像测试单一模型和交互多模型（IMM）估计器，比较它们在**直行、加速和转弯**时的误差，以及预测时间拉长后误差怎样变化。
 
 <details>
 <summary>算法实验 · 身份关联、模型选择与预测校准</summary>
@@ -91,13 +91,14 @@
 - **跟踪与身份管理** 利用 Mahalanobis 距离筛选与历史轨迹相符的观测，再通过全局匹配处理多个目标之间的竞争。结合轨迹生命周期，分析漏检、重现与身份切换。
 - **多模型预测** 比较匀速（CV）、匀加速（CA）和简化转弯模型（CTRV-lite）。IMM 融合不同运动假设，自适应选择器则根据运动状态切换预测器。
 - **影子评估（Shadow Evaluation）** 基线与其他预测器并行读取同一批观测。记录各自的预测，等对应时刻的观测到达后，再按预测时距比较位置误差和不确定区间的覆盖率。
+- **多尺度预测** 按时间戳对齐间隔不均的观测。对每个目标分别统计不同预测时距的历史误差，据此调整各时间尺度的权重，再与匀速基线比较。
 - **下一步实验** 把目标转向和通信延迟分开分析，研究哪些误差来自运动模型，哪些来自观测过时，再按模型和预测时距校准不确定性。
 
 </details>
 
 #### Vision · 计算机视觉与边缘智能
 
-**Kendryte K230 / CanMV** 负责端侧视觉采集，主机接入 YOLO 检测流并用 OpenCV 处理图像。边缘计算研究以 **NVIDIA Jetson Orin NX** 为平台。第一阶段完成了视觉端与主机工作台的实机联调。现在我在研究如何把采集、传输和推理的耗时分开测量，让每个预测都能对应到正确的源帧。
+**Kendryte K230 / CanMV** 负责端侧视觉采集，主机接入 YOLO 检测流并用 OpenCV 处理图像。第一阶段完成了视觉端与主机工作台的实机联调。在 **NVIDIA Jetson Orin NX** 上，我关注采集、传输和推理各自要花多长时间，以及如何把每次预测对应到正确的源帧。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-studio-dark.png">
@@ -110,6 +111,7 @@
 <summary>边缘计算 · 数据通路与性能诊断</summary>
 
 - **通信** UART 传递结构化观测，USB、TCP 与 RTSP 用于不同采集和传输场景。按帧序号、图像尺寸和时间戳对齐视频与检测结果，用 JSONL 保存可回放的记录。
+- **视觉实验** 在实拍视频回放中对照整帧和局部裁剪的检测结果。合并重复框后，利用连续多帧的观测确认目标，再将图像坐标传给跟踪模块。
 - **部署研究** 在 ARM64 Linux 环境下，研究 CUDA 与 TensorRT 推理、主机侧跟踪和端侧感知之间的任务分配。
 - **稳定性** 用录制会话重现丢帧、断连与恢复过程，比较输入帧龄、处理延迟和吞吐量。对于预测任务，收到结果时这帧图像已经有多旧，与每秒能处理多少帧同样重要。
 
@@ -117,35 +119,39 @@
 
 #### Robotics · 机器人与自主系统
 
-**当前研究**聚焦运动预测与规划接口。跟踪结果按目标编号、时间和图像坐标组织，给规划模块提供短时轨迹和建议。团队在离线栅格仿真中研究 A* 寻路、未知区域探索和农业行间覆盖，用来比较不同巡检路线的效率。
+**从观测到规划** 在机器人工作台中回放视觉检测和短时预测轨迹，按目标编号、时间戳与图像坐标对齐。沿着每条预测轨迹，都可以追溯到相应的观测帧。
 
-**后续路线**从相机标定和图像坐标到机器人坐标的映射开始，再结合相机、里程计与惯性传感器研究多传感器融合。与团队协作的方向包括 RoboMaster C 板、底盘控制系统与感知计算平台的接口联调。我计划进一步学习 ROS 2 与 Nav2，探索自主巡检、协同导航和智能装备作业。
+**团队仿真** 在 ROS 2 Jazzy 与 Gazebo Harmonic 中，我们用 SLAM Toolbox 建图、用 Nav2 导航。重新载入地图后，机器人通过 AMCL 重新定位，再次抵达目标。二维栅格实验还覆盖了 A* 寻路、作物行间巡检和遇到动态障碍时的路径重规划。
+
+**下一步** 我想把图像坐标映射到车体坐标系，结合相机、里程计和惯性传感器研究运动预测如何辅助规划。团队协作还包括感知计算平台、RoboMaster C 板与底盘控制系统的接口联调，面向自主巡检和多机器人协同。
 
 ### 03 · Alpha Mosaic
 
-**面向智能体的数据与量化研究系统** · `v0.3.0-rc1 预发布`
+**面向 AI 智能体的量化研究工作台** · `v0.5.0 正式发布`
 
-一份研究报告里，哪些结论来自原始数据，哪些来自计算，哪些是智能体的解释？Alpha Mosaic 把这三者关联起来，让读者能回到原始输入，重新计算并比较结论。
+同一套策略，如果每笔交易的成交价都比预期差一点，结果会变多少？我用 Alpha Mosaic 把这个问题做成了一组可重复的对照实验。固定行情和五个样本外窗口，把单边滑点从 5 个基点调到 10 个基点，策略的模拟累计净收益率从 **6.85%** 变为 **6.42%**。
 
 <picture>
+  <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-mobile-dark.svg">
+  <source media="(max-width: 620px)" srcset="assets/projects/alpha-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-dark.svg">
-  <img src="assets/projects/alpha-architecture-light.svg" alt="Agent Skills 通过 MCP 调用统一应用服务，将外部智能体的结构化证据与确定性因子和风险计算汇入研究报告" width="100%">
+  <img src="assets/projects/alpha-architecture-light.svg" alt="一个 Agent Skill 连接 10 个 MCP 工具，在同一份行情快照上比较两种滑点假设下的模拟净收益率" width="100%">
 </picture>
 
-五个 **Agent Skills** 通过 MCP 调用统一的应用服务。多个智能体可以分工收集材料和比较观点，外部适配器把来源与结果整理成结构化证据。因子和风险指标由确定性代码计算，报告保留输入与计算依据。
+Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill**。智能体通过 **10 个本地 MCP 工具** 获取行情、计算因子、查看证据和重跑实验。每次研究都保留数据快照，方便不同智能体从同一组观测出发，比较各自的解释。
+
+[交互演示](https://sirizhao.github.io/alpha-mosaic/) · [研究案例](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/docs/research-walkthrough.md) · [源码](https://github.com/SiriZhao/alpha-mosaic) · [下载 v0.5.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.5.0)
 
 <details>
-<summary>系统设计 · 外部智能体、任务状态与复现实验</summary>
+<summary>研究架构 · 证据、情景对照与多智能体协作</summary>
 
-- **编排** CLI 与 MCP 共用 `ApplicationService`。外部智能体在独立进程中运行，适配器解析 NDJSON 事件，SQLite 持久化任务状态，便于跨进程查询进度和结果。
-- **工具集成** OpenBB 提供数据获取接口，TradingAgents 适配器把外部研究任务接入同一套证据结构。
-- **研究案例** 以 250 个对齐交易日的历史数据为例，先用 QuantStats 分析波动、回撤和相关性，再用 PyPortfolioOpt 研究约束下的最小波动组合。保留输入哈希和计算假设，便于复现与比较。
+- **任务分工** 由宿主编排研究和复核任务。CLI 和 MCP 共用 `ApplicationService`，由确定性代码完成数据对齐、风险计算与策略回放。
+- **情景对照** 通过 `research_evidence` 按需调取原始记录，用 `research_scenario` 在同一份包含 502 个交易日的快照上调整手续费或滑点，逐个窗口分析差异。
+- **研究笔记** 用 `research_note` 保存观点、依据和反例，下一次通过 `research_recall` 找回笔记，对照新的观察继续研究。
 
-[研究案例与测试记录](https://github.com/SiriZhao/alpha-mosaic/blob/v0.3.0-rc1/reports/ALPHA_MOSAIC_V0.3.0_DELIVERY.md) · [证据结构](https://github.com/SiriZhao/alpha-mosaic/blob/v0.3.0-rc1/src/alphamosaic/reporting/external_evidence.py)
+[架构](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/ARCHITECTURE.md) · [Skill](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/skills/alphamosaic/SKILL.md) · [情景对照实现](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/src/alphamosaic/core/agent_evidence.py)
 
 </details>
-
-[源码](https://github.com/SiriZhao/alpha-mosaic) · [预发布版本](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.3.0-rc1) · [该版本架构](https://github.com/SiriZhao/alpha-mosaic/blob/v0.3.0-rc1/ARCHITECTURE.md)
 
 ### 04 · RecallForge Skill
 
@@ -175,57 +181,53 @@
 
 ### 05 · C·Path
 
-**Learn C by Doing · 浏览器端交互式 C 语言学习工作台** · `GitHub Pages 在线体验`
+**Learn C by Doing · 浏览器里的 C 语言练习台** · `v1.0.0 · GitHub Pages`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-dark.svg">
-  <img src="assets/projects/cpath-light.svg" alt="C·Path 的两数求和练习，输入 13 和 29，输出 42。共 48 道原创练习、240 个本地测试" width="100%">
+  <img src="assets/projects/cpath-light.svg" alt="C·Path 的 12 章课程、200 道原创练习和 1,323 组本地测试。两数求和示例将 13 与 29 相加得到 42。" width="100%">
 </picture>
 
-学 C 时，我想把题目、代码和运行结果放在同一个屏幕上。打开 C·Path，选一道题就能输入数据、编译运行、查看标准输出和编译诊断。比如下面这道题，输入 `13 29`，程序输出 `42`，接着可以运行五组本地测试。
+学 C 时，我喜欢先改一行代码，猜一猜输出，再运行看看。C·Path 把这个过程放进了 **12 章可运行课程、200 道原创练习和 1,323 组本地测试**。从第一条输出到指针和动态内存，每章的示例都能直接修改、编译和运行。
+
+[开始第一题](https://sirizhao.github.io/c-path/#/practice/orig-hello-world) · [学习台](https://sirizhao.github.io/c-path/) · [在线题库](https://sirizhao.github.io/c-path/#/bank) · [源码](https://github.com/SiriZhao/c-path)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-practice-dark.png">
-  <img src="assets/projects/cpath-practice-light.png" alt="C·Path 在线练习工作台，两个整数求和的 C 程序、标准输入、输出 42 和本地测试通过状态" width="100%">
+  <img src="assets/projects/cpath-practice-light.png" alt="C·Path 的 CodeMirror 编辑器中打开两数求和程序，五组测试通过，自定义输入 13 和 29 得到 42" width="100%">
 </picture>
 
-**48 道完整原创练习，240 个本地测试。** Sandrun/xcc 在 iframe 与 Web Worker 沙箱中执行 C 程序。运行器把编译错误、超时、退出码和输出分别交给界面，方便判断是语法、运行过程还是答案出了问题。
-
-[立即练习](https://sirizhao.github.io/c-path/) · [试试两数求和](https://sirizhao.github.io/c-path/#/practice/orig-sum-two-integers) · [源码](https://github.com/SiriZhao/c-path)
+在[两个整数求和](https://sirizhao.github.io/c-path/#/practice/orig-sum-two-integers)中输入 `13 29`，得到 `42`，再提交五组本地测试。CodeMirror 编辑器和运行结果并排显示。编译错误会标出行号，输出差异可以逐字对照。
 
 <details>
-<summary>学习路线、浏览器运行时与深浅色界面</summary>
+<summary>浏览器编译、学习路线与深浅色界面</summary>
 
-从表达式、循环到数组、函数与指针，练习按知识主题组织，附带分步提示。React 19、TypeScript 与 Vite 构建响应式界面，localStorage 保存草稿、测试进度和学习记录。
+- **编译与执行** xcc-wasm 在浏览器内编译 C 程序。隔离的 iframe 启动 Web Worker，代码相同时复用编译产物，每组测试重新创建 WebAssembly 实例、内存、标准流和临时文件系统。
+- **练习与复习** React 19、TypeScript 和 Vite 按需加载课程与工作区。手机端可在题目、代码和结果之间切换。草稿和进度保存在浏览器中，支持 JSON 备份与恢复。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-home-dark.png">
-  <img src="assets/projects/cpath-home-light.png" alt="C·Path 学习首页，包含学习路线、题库和练习入口" width="100%">
+  <img src="assets/projects/cpath-home-light.png" alt="C·Path 学习台展示章节、知识点、学习进度和最近练习" width="100%">
 </picture>
 
-[浅色界面](assets/projects/cpath-home-light.png) · [深色界面](assets/projects/cpath-home-dark.png) · [浏览器运行时](https://github.com/SiriZhao/c-path/blob/main/src/lib/runtime/browser-adapter.ts)
+[六条专项路线](https://github.com/SiriZhao/c-path/blob/main/docs/practice-trails.md) · [运行器设计](https://github.com/SiriZhao/c-path/blob/main/docs/runtime.md) · [编译与执行源码](https://github.com/SiriZhao/c-path/blob/main/src/lib/runtime/worker.js) · [浅色](assets/projects/cpath-home-light.png) · [深色](assets/projects/cpath-home-dark.png)
 
 </details>
 
 ## 技术与工具
 
-#### 编程基础与软件系统
-
-- **语言与计算机基础** 用 Python 实现算法、分析实验数据，用 C 学习指针、内存和数据结构。用 JavaScript、TypeScript 编写交互界面，用 SQL 查询学习状态与研究记录。
-- **应用架构** CleanText 采用 React、Vite、Tauri 2 和 Rust 宿主，通过进程间通信调用 Python 引擎。RecallForge AI 用 FastAPI 提供 REST API，异步处理资料解析和学习包生成。
-- **文档与产品工程** 从 Markdown AST 到 OOXML、DOCX、OMML 和 LaTeX，重点是保存文档结构。扫描件通过 OCR 提取文本。界面设计涉及多语言排版、键盘操作、响应式布局与深浅色主题。
-
-#### 人工智能与研究计算
-
-- **大模型应用** 把 LLM API、llama.cpp 与 GGUF 本地模型接入写作工作流，利用结构化输出把模型建议接回应用。
-- **智能体系统** 通过 Agent Skills 组织任务，用 MCP 连接工具，以 Pydantic 和 JSON Schema 描述输入输出。独立进程、事件记录和 SQLite 支持多智能体编排与上下文恢复。
-- **数据与实验** NumPy、pandas 用于数值处理和时间序列对齐，JSONL 用于逐帧回放。用 OpenBB、QuantStats 和 PyPortfolioOpt 完成数据获取、风险分析与组合实验。
-
-#### 智能设备与工程验证
-
-- **视觉与算法** 从 OpenCV 和 YOLO 检测流出发，研究数据关联、Kalman 滤波和多模型轨迹预测。用相同输入比较模型误差、预测时距和处理开销。
-- **嵌入式与机器人** K230、CanMV 与 Jetson Orin NX 构成边缘计算研究平台。关注 UART、USB、TCP、RTSP 数据链路，结合离线仿真研究空间映射与路径规划。
-- **测试与交付** 用 pytest、Vitest 和 Playwright 覆盖算法、界面与完整操作流程，通过 Ruff、Pyright 做静态检查。Git、Shell、PowerShell、Docker 和 GitHub Actions 支撑 Linux 环境、跨平台构建、回归与发布。
+| 方向 | 常用技术与项目实践 |
+| --- | --- |
+| **编程** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>用 C 学习指针和数据结构，用 Python 实现算法、分析实验数据。 |
+| **应用 AI** | `LLM APIs` `llama.cpp` `GGUF`<br>CleanText 接入本地与云端模型，把修改建议和原文并排展示。 |
+| **智能体** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>用结构化输出整理 Alpha Mosaic 的研究证据，保存 RecallForge 的学习状态。 |
+| **视觉** | `OpenCV` `YOLO` `Kalman` `IMM`<br>用同一段视频比较多目标跟踪效果和不同预测时距下的轨迹误差。 |
+| **边缘** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `UART` `RTSP`<br>按时间戳对齐视频和检测帧，分析采集、传输与推理耗时。 |
+| **机器人** | `ROS 2 Jazzy` `Gazebo Harmonic` `SLAM Toolbox` `Nav2` `AMCL`<br>在团队仿真中研究建图、重定位与动态避障。 |
+| **软件** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `WebAssembly`<br>桌面端用 Python sidecar，浏览器用 Web Worker，让界面在处理任务时保持响应。 |
+| **文档** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>转换文档时保留公式与表格结构，从扫描件中提取课程资料。 |
+| **数据** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>对齐时间序列，计算风险指标，用同一份数据比较不同假设。 |
+| **DevOps** | `Git` `GitHub Actions` `Docker` `pytest` `Vitest` `Playwright` `Ruff` `Pyright`<br>用 Shell 和 PowerShell 串联静态检查、回归测试与跨平台构建。 |
 
 ## 探索方向
 
@@ -269,14 +271,14 @@
 
 我欢迎应用 AI、软件系统、计算机视觉、嵌入式与机器人方向的科研合作和实习机会。对项目有想法，也可以直接提交 Issue、改进文档或贡献代码。
 
-## GitHub 活动
+## GitHub 贡献
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
-  <img src="assets/generated/activity-light.svg" alt="按最近推送日期排列的三个公开原创仓库，时间采用 UTC" width="100%">
+  <img src="assets/generated/activity-light.svg" alt="蓝色贪吃蛇沿着 Siri Zhao 过去一年的 GitHub 贡献日历移动，逐格收集青绿色的贡献方块" width="100%">
 </picture>
 
-[浏览公开仓库](https://github.com/SiriZhao?tab=repositories) · [活动图更新记录](https://github.com/SiriZhao/SiriZhao/actions/workflows/activity.yml)
+[浏览公开仓库](https://github.com/SiriZhao?tab=repositories)
 
 ## 联系与交流
 
