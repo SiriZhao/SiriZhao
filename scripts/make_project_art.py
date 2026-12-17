@@ -186,12 +186,12 @@ def motion_sketch(index, p):
 
 def pestmotion(p, narrow=False):
     title = "PestMotion   /   Vision  ·  Algorithm  ·  Robotics"
-    desc = "System concept. Visual observations feed tracking and prediction. Planning research uses trajectories."
+    desc = "System concept. Visual observations feed tracking and prediction. The robotics team studies mapping and navigation in simulation."
     w, h = (468, 528) if narrow else (900, 336)
     a = [label(24, 38, "PESTMOTION   /   RESEARCH MAP", p["soft"], 18, 650, track=1.8)]
     items = [("Vision", "K230  /  Jetson", "Detection frames"),
-             ("Algorithm", "Tracking  /  Forecasts", "Motion estimates"),
-             ("Robotics", "Planning interfaces", "Coverage simulation")]
+             ("Algorithm", "Multi-scale forecasts", "Tracking  /  IMM"),
+             ("Robotics", "ROS 2  /  Gazebo", "Mapping  /  Nav2")]
     for i, (name, line1, line2) in enumerate(items):
         left, top = (14, 58 + i * 157) if narrow else (18 + i * 297, 60)
         color = (p["blue"], p["teal"], p["leaf"])[i]
@@ -212,29 +212,33 @@ def pestmotion(p, narrow=False):
 
 
 
-def alpha(p):
-    # The application service branches to two independent sources of evidence.
+def alpha(p, narrow=False):
+    """The two scenarios share a snapshot, test windows and a zero-based bar scale."""
+    w, h = (468, 428) if narrow else (840, 300)
     key = p["blue"]
-    a = [label(28, 42, "ALPHA MOSAIC   /   AGENT-NATIVE RESEARCH", key, 18, 650, track=1.7),
-         path("M731 35h81", key),
-         path("M209 178H232Q248 178 248 162V122Q248 106 264 106H282 "
-              "M232 178Q248 178 248 194V234Q248 250 264 250H282 "
-              "M558 106H576Q592 106 592 122V162Q592 178 608 178H632 "
-              "M558 250H576Q592 250 592 234V194Q592 178 608 178", key, 2.2),
-         path("M620 170l9 8-9 8", key, 2.2)]
-    for cx, symbol, name, one, two in [(119, "network", "Agent Skills", "MCP", "ApplicationService"),
-                                       (721, "report", "Report", "Sources", "Calculations")]:
-        a.extend([glyph(symbol, cx - 24, 97, key),
-                  label(cx, 184, name, p["ink"], 25, 650, "middle"),
-                  label(cx, 217, one, p["soft"], 20, 500, "middle"),
-                  label(cx, 245, two, p["soft"], 19, 500, "middle")])
-    for cy, title, desc, accent in [(108, "External agents", "Structured evidence", key),
-                                    (248, "Research tools", "Factors & risk", p["teal"])]:
-        a.extend([rect(282, cy - 48, 276, 98, p["panel"], p["line"]),
-                  label(420, cy - 5, title, accent, 24, 650, "middle"),
-                  label(420, cy + 26, desc, p["soft"], 21, 500, "middle")])
-    return svg("Alpha Mosaic", "Agent Skills use MCP and ApplicationService to combine "
-               "external research with deterministic analysis in a reproducible report.", 840, 322, a, p)
+    a = [label(24, 38, "ALPHA MOSAIC   /   SCENARIO REPLAY", key, 18, 650, track=1.5)]
+    for x, symbol, name, caption in [(108, "network", "Agent Skill", "10 MCP tools"),
+                                     (351 if narrow else 323, "report", "Snapshot", "502 sessions")]:
+        y = 61 if narrow else 96
+        a.extend([glyph(symbol, x - 24, y, key),
+                  label(x, y + 81, name, p["ink"], 26, 650, "middle"),
+                  label(x, y + 117, caption, p["soft"], 22, 500, "middle")])
+    a.append(path("M190 123h71m-8-8 8 8-8 8" if narrow else "M183 158h64m-8-8 8 8-8 8", key))
+    left, top = (20, 201) if narrow else (432, 60)
+    if not narrow:
+        a.append(path("M391 158h31m-8-8 8 8-8 8", key))
+    width = w - left - 20
+    a.extend([rect(left, top, width, 207, p["panel"], p["line"]),
+              label(left + 19, top + 32, "SIMULATED NET RETURN", p["soft"], 17, 650, track=1.2)])
+    for i, (bps, value, accent) in enumerate([(5, 6.85, key), (10, 6.42, p["teal"])]):
+        y = top + 72 + 69 * i
+        a.extend([label(left + 19, y, f"{bps} bp slippage", p["ink"], 22, 500),
+                  label(w - 39, y, f"+{value:.2f}%", accent, 24, 650, "end", MONO),
+                  rect(left + 19, y + 14, width - 38, 10, p["line"], radius=5),
+                  rect(left + 19, y + 14, round((width - 38) * value / 8, 1), 10, accent, radius=5)])
+    return svg("Alpha Mosaic", "One Skill and ten MCP tools replay two scenarios on one snapshot. "
+               "Simulated net returns across five matched windows at 5 and 10 basis points of slippage.",
+               w, h, a, p)
 
 
 def recall(p):
@@ -261,9 +265,9 @@ def recall(p):
 
 
 def cpath(p):
-    a = [label(32, 52, "C·PATH   /   BROWSER LAB", p["blue"], 18, 650, track=1.4),
+    a = [label(32, 52, "C·PATH   /   12 CHAPTERS", p["blue"], 18, 650, track=1.4),
          label(30, 116, "Learn C by Doing", p["ink"], 46, 600, font=SERIF),
-         label(33, 158, "48 exercises   ·   240 local tests", p["soft"], 23),
+         label(33, 158, "200 exercises   ·   1,323 local tests", p["soft"], 23),
          rect(462, 23, 354, 154, p["panel"], p["line"]),
          label(490, 65, "stdin", p["soft"], 21, font=MONO),
          label(490, 106, "a + b", p["blue"], 24, 600, font=MONO),
@@ -271,7 +275,7 @@ def cpath(p):
          label(782, 65, "13  29", p["ink"], 22, 600, "end", MONO),
          path("M622 98H775m-8-8 8 8-8 8", p["blue"], 2),
          label(782, 146, "42", p["leaf"], 26, 700, "end", MONO)]
-    return svg("C·Path", "Add two integers in the browser. 13 + 29 = 42.", 840, 200, a, p)
+    return svg("C·Path", "12 chapters, 200 exercises and 1,323 local tests. Add two integers in the browser. 13 + 29 = 42.", 840, 200, a, p)
 
 
 def method(p, narrow=False):
@@ -300,7 +304,9 @@ FIGURES = {
     "profile/pestmotion-architecture-mobile": lambda p: pestmotion(p, narrow=True),
     "profile/learning-mobile": lambda p: method(p, narrow=True),
     "projects/cleantext-ecosystem": ecosystem, "projects/cleantext-architecture": architecture,
-    "projects/alpha-architecture": alpha, "projects/recallforge-loop": recall,
+    "projects/alpha-architecture": alpha,
+    "projects/alpha-architecture-mobile": lambda p: alpha(p, narrow=True),
+    "projects/recallforge-loop": recall,
     "projects/cpath": cpath,
 }
 

@@ -15,7 +15,7 @@
 
 I'm **Siri Zhao**, an undergraduate at **Nanjing Agricultural University** (2025 cohort). I major in **Agronomy** and minor in **Computer Science and Technology**.
 
-How do you keep an equation editable when you export a set of notes to Word? When two AI agents disagree, can you trace each conclusion back to its evidence? By the time a robot processes a camera frame, how far has the subject moved?
+How do you keep an equation editable when you export a set of notes to Word? If an AI agent changes one assumption in an experiment, how can you isolate its effect? By the time a robot processes a camera frame, how far has the subject moved?
 
 These questions shape my open-source projects and undergraduate research. I build **AI applications and multi-agent systems** and study **computer vision, motion prediction and embedded computing** to understand how algorithms behave on real devices.
 
@@ -23,9 +23,9 @@ These questions shape my open-source projects and undergraduate research. I buil
 
 01 [**CleanText Studio**](#01--cleantext-studio) · Documents · v3.0.0<br>
 02 [**PestMotion**](#02--pestmotion) · Phase I integration complete<br>
-03 [**Alpha Mosaic**](#03--alpha-mosaic) · Agent research · v0.3.0-rc1<br>
+03 [**Alpha Mosaic**](#03--alpha-mosaic) · Quant research · v0.5.0<br>
 04 [**RecallForge Skill**](#04--recallforge-skill) · AI tutoring · v3.0.0<br>
-05 [**C·Path**](#05--cpath) · 48 C exercises in the browser
+05 [**C·Path**](#05--cpath) · 12 chapters · 200 C exercises
 
 ### 01 · CleanText Studio
 
@@ -76,7 +76,7 @@ An agricultural robot may see a moving object pause, turn or briefly disappear. 
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion research map. Detection frames, estimated trajectories, planning interfaces and simulated coverage." width="100%">
+  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion estimates motion from visual detections. The team studies mapping and navigation in ROS 2 and Gazebo." width="100%">
 </picture>
 
 #### Algorithm · Motion intelligence
@@ -91,6 +91,7 @@ Can a predictor that combines motion models anticipate a turn more accurately th
 - **Data association.** Mahalanobis distance narrows the set of plausible matches. A global assignment step resolves competing matches across tracks. Track histories make it possible to study missed detections, reappearances and identity switches.
 - **Motion models.** I compare constant velocity (CV), constant acceleration (CA) and a simplified turning model (CTRV-lite). The IMM estimator blends these motion hypotheses. An adaptive selector switches predictors as motion changes.
 - **Shadow evaluation.** The baseline and alternative models process the same observations in parallel. Once observations for each forecast time arrive, I compare position errors and interval coverage at each horizon.
+- **Multi-scale prediction.** I align irregular observations by timestamp. For each track and prediction horizon, recent errors determine the weight of each time scale. I compare the result with the constant-velocity baseline.
 - **Next experiment.** Vary turn dynamics and communication delay separately to isolate the effects of motion assumptions and stale observations, then calibrate uncertainty by model and horizon.
 
 </details>
@@ -110,6 +111,7 @@ A **Kendryte K230 running CanMV** captures visual data. The host ingests YOLO de
 <summary>Edge computing, data transport and performance diagnostics</summary>
 
 - **Transport.** UART carries structured observations. USB, TCP and RTSP support different capture and streaming setups. Frame numbers, dimensions and timestamps help align detections with video. JSONL records support replay.
+- **Vision experiments.** I compare full-frame and cropped detections on recorded video, merge duplicate boxes and use successive observations to confirm an object before passing its image coordinates to the tracker.
 - **Deployment research.** I'm studying how to split work between on-device perception, GPU inference with CUDA and TensorRT, and host tracking under ARM64 Linux.
 - **Reliability.** Recorded sessions help reproduce dropped frames, disconnections and recovery. I compare frame age, processing latency and throughput. For prediction, the age of the image when a result arrives matters as much as frames per second.
 
@@ -117,35 +119,39 @@ A **Kendryte K230 running CanMV** captures visual data. The host ingests YOLO de
 
 #### Robotics · Robotics and autonomous systems
 
-**Current research** connects motion prediction to planning. Object IDs, timestamps and image coordinates tie short trajectories to planning suggestions. Our team's offline grid simulations cover A* pathfinding, frontier exploration and coverage between crop rows. They provide a way to compare inspection routes.
+**From perception to planning.** The robotics workbench replays detections and short-term trajectories together. Object IDs, timestamps and image coordinates let us trace each prediction back to the observation that informed it.
 
-**Next steps** start with calibrating the camera and mapping image coordinates into the robot's frame and studying how to combine camera, odometry and inertial measurements. With the team, I want to connect the RoboMaster C board, chassis controls and perception computer. I plan to study ROS 2 and Nav2 for autonomous inspection, cooperative navigation and coordination between robots.
+**Team simulations.** In ROS 2 Jazzy and Gazebo Harmonic, our team mapped the environment with SLAM Toolbox and navigated with Nav2. After reloading the map, the robot localized itself with AMCL and reached the goal again. Separate 2D grid experiments cover A* pathfinding, crop-row inspection and replanning around moving obstacles.
+
+**Next steps.** I want to map image coordinates into the robot's frame and combine camera, odometry and inertial data to study how predictions can guide planning. Our integration plans connect the perception computer, RoboMaster C board and chassis controls for autonomous inspection and multi-robot coordination.
 
 ### 03 · Alpha Mosaic
 
-**An agent-native system for data analysis and quantitative research** · `v0.3.0-rc1 prerelease`
+**Quantitative research inside an AI agent** · `v0.5.0 released`
 
-Which parts of a report come from the data, which are calculated, and which reflect an agent's interpretation? Alpha Mosaic connects each claim to its sources and calculations so readers can rerun the analysis and compare conclusions.
+How much does a strategy change if every trade fills at a slightly worse price? I used Alpha Mosaic to run a controlled comparison. With the same prices and five out-of-sample windows, raising one-way slippage from 5 to 10 basis points changed the simulated compounded net return from **6.85%** to **6.42%**.
 
 <picture>
+  <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-mobile-dark.svg">
+  <source media="(max-width: 620px)" srcset="assets/projects/alpha-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-dark.svg">
-  <img src="assets/projects/alpha-architecture-light.svg" alt="Agent Skills call the application service through MCP. Structured evidence from external agents and deterministic factor and risk calculations feed a research report." width="100%">
+  <img src="assets/projects/alpha-architecture-light.svg" alt="One Agent Skill uses 10 MCP tools to compare simulated net returns under two slippage assumptions on the same snapshot." width="100%">
 </picture>
 
-Five **Agent Skills** use MCP to call a shared application service. Agents divide up research tasks and compare interpretations. Adapters turn external results and their sources into structured evidence. Deterministic code computes factors and risk metrics, and the report records the inputs and assumptions.
+Codex, Claude Code and OpenCode share one **Agent Skill**. It connects to **10 local MCP tools** for price data, factor calculations, evidence retrieval and strategy replay. A saved snapshot gives collaborating agents a common set of observations to interpret and discuss.
+
+[Interactive demo](https://sirizhao.github.io/alpha-mosaic/) · [Research notebook](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/docs/research-walkthrough.md) · [Source](https://github.com/SiriZhao/alpha-mosaic) · [Download v0.5.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.5.0)
 
 <details>
-<summary>External agents, task state and reproducible experiments</summary>
+<summary>Research architecture, scenario comparisons and multi-agent collaboration</summary>
 
-- **Orchestration.** The CLI and MCP share an `ApplicationService`. External agents run in separate processes. Adapters parse NDJSON events, and SQLite stores job state so other processes can retrieve progress and results.
-- **Research tools.** OpenBB provides data access. A TradingAgents adapter brings external research into the same evidence model.
-- **A worked example.** Using 250 aligned trading days of historical data, the study examines volatility, drawdowns and correlations with QuantStats, then builds a constrained minimum-volatility portfolio with PyPortfolioOpt. Input hashes and assumptions make the results reproducible.
+- **Orchestration.** The host coordinates research and review. The CLI and MCP share an `ApplicationService` that handles data alignment, risk calculations and strategy replay with deterministic code.
+- **Scenario comparisons.** The agent can retrieve individual records with `research_evidence`. In this study, `research_scenario` reuses a snapshot of 502 trading days to isolate the effects of fees or slippage in each window.
+- **Research notes.** The agent can save a hypothesis, evidence and counterexamples with `research_note`, then retrieve them with `research_recall` to compare against new observations.
 
-[Research examples and tests](https://github.com/SiriZhao/alpha-mosaic/blob/v0.3.0-rc1/reports/ALPHA_MOSAIC_V0.3.0_DELIVERY.md) · [Evidence model](https://github.com/SiriZhao/alpha-mosaic/blob/v0.3.0-rc1/src/alphamosaic/reporting/external_evidence.py)
+[Architecture](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/ARCHITECTURE.md) · [Skill](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/skills/alphamosaic/SKILL.md) · [Scenario implementation](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/src/alphamosaic/core/agent_evidence.py)
 
 </details>
-
-[Source](https://github.com/SiriZhao/alpha-mosaic) · [Prerelease](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.3.0-rc1) · [Architecture for this version](https://github.com/SiriZhao/alpha-mosaic/blob/v0.3.0-rc1/ARCHITECTURE.md)
 
 ### 04 · RecallForge Skill
 
@@ -175,57 +181,53 @@ I often understood a worked example, then got stuck at the same step on a new pr
 
 ### 05 · C·Path
 
-**Learn C by Doing · An interactive C workspace in the browser** · `Live on GitHub Pages`
+**Learn C by Doing · A C workspace in the browser** · `v1.0.0 · GitHub Pages`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-dark.svg">
-  <img src="assets/projects/cpath-light.svg" alt="C·Path adds 13 and 29 to get 42. The workspace includes 48 original exercises and 240 local tests." width="100%">
+  <img src="assets/projects/cpath-light.svg" alt="C·Path has 12 chapters, 200 exercises and 1,323 local tests. The example adds 13 and 29 to get 42." width="100%">
 </picture>
 
-When I started learning C, I wanted the problem, my code and the result on one screen. In C·Path, you can choose an exercise, supply input, compile and run a program, and inspect standard output and compiler diagnostics. In the example below, `13 29` produces `42`. You can then run five local tests.
+When I learn C, I like to change one line, predict the output and run the program. I built C·Path around that habit. It now has **12 interactive chapters, 200 original exercises and 1,323 local tests**. From the first line of output to pointers and dynamic memory, you can edit, compile and run each chapter's examples in your browser.
+
+[Start the first exercise](https://sirizhao.github.io/c-path/#/practice/orig-hello-world) · [Dashboard](https://sirizhao.github.io/c-path/) · [Exercise bank](https://sirizhao.github.io/c-path/#/bank) · [Source](https://github.com/SiriZhao/c-path)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-practice-dark.png">
-  <img src="assets/projects/cpath-practice-light.png" alt="C·Path running a two-integer sum in the browser. The editor, standard input, output of 42 and local test status are visible." width="100%">
+  <img src="assets/projects/cpath-practice-light.png" alt="C·Path running the two-integer sum in CodeMirror. Local tests pass, and the program prints 42 for inputs 13 and 29." width="100%">
 </picture>
 
-**48 original exercises and 240 local tests.** Sandrun/xcc runs C programs in a sandbox using an iframe and a Web Worker. The runner reports compiler errors, timeouts, exit codes and output separately, which helps learners pinpoint what went wrong.
-
-[Start practicing](https://sirizhao.github.io/c-path/) · [Try adding two integers](https://sirizhao.github.io/c-path/#/practice/orig-sum-two-integers) · [Source](https://github.com/SiriZhao/c-path)
+Try [adding two integers](https://sirizhao.github.io/c-path/#/practice/orig-sum-two-integers). Enter `13 29` to get `42`, then run the five local tests. The CodeMirror editor sits beside the results. Compiler diagnostics point to the relevant line, and learners can compare actual and expected output character by character.
 
 <details>
-<summary>Learning path, browser runtime and both interface themes</summary>
+<summary>Compiling in the browser, practice trails and interface themes</summary>
 
-Exercises follow topics from expressions and loops to arrays, functions and pointers, with hints along the way. React 19, TypeScript and Vite power the responsive interface. The browser's localStorage keeps drafts, test progress and study history on the device.
+- **Compilation and execution.** An isolated iframe starts a Web Worker that compiles C with xcc-wasm. The runner can reuse compiled code for identical source. Each test gets a fresh WebAssembly instance, memory, standard streams and temporary filesystem.
+- **Practice and review.** React 19, TypeScript and Vite load lessons and the workspace on demand. On a phone, learners switch between the problem, code and results. Drafts and progress stay in the browser and can be backed up and restored as JSON.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-home-dark.png">
-  <img src="assets/projects/cpath-home-light.png" alt="The C·Path dashboard links to the learning path, question bank and practice workspace" width="100%">
+  <img src="assets/projects/cpath-home-light.png" alt="C·Path dashboard with chapters, topics, progress and recent exercises" width="100%">
 </picture>
 
-[Light theme](assets/projects/cpath-home-light.png) · [Dark theme](assets/projects/cpath-home-dark.png) · [Browser runtime](https://github.com/SiriZhao/c-path/blob/main/src/lib/runtime/browser-adapter.ts)
+[Six practice trails](https://github.com/SiriZhao/c-path/blob/main/docs/practice-trails.md) · [Runtime design](https://github.com/SiriZhao/c-path/blob/main/docs/runtime.md) · [Compiler worker](https://github.com/SiriZhao/c-path/blob/main/src/lib/runtime/worker.js) · [Light](assets/projects/cpath-home-light.png) · [Dark](assets/projects/cpath-home-dark.png)
 
 </details>
 
 ## Technical toolkit
 
-#### Programming and software systems
-
-- **Languages and CS fundamentals.** I use Python for algorithms and experiments, C to study pointers, memory and data structures, JavaScript and TypeScript for interactive interfaces, and SQL to query learning and research records.
-- **Application architecture.** CleanText combines React and Vite with a Tauri 2 Rust host that talks to a Python engine over IPC. RecallForge AI exposes a REST API through FastAPI and processes course material and study packs asynchronously.
-- **Documents and product design.** I work with Markdown ASTs, OOXML, DOCX, OMML and LaTeX to preserve document structure, and OCR to extract text from scans. Interface work includes multilingual typography, keyboard interaction, responsive layouts and theme design.
-
-#### AI and research computing
-
-- **Language models.** I build writing tools that call LLM APIs or run local GGUF models with llama.cpp. Structured output lets the application present suggestions for editing.
-- **Agent systems.** Agent Skills organize tasks, MCP connects tools, and Pydantic and JSON Schema define inputs and outputs. Isolated processes, event logs and SQLite support multi-agent orchestration and context recovery.
-- **Data and experiments.** I use NumPy and pandas for numerical analysis and time-series alignment, JSONL for frame-by-frame replay, and OpenBB, QuantStats and PyPortfolioOpt for data access, risk analysis and portfolio experiments.
-
-#### Intelligent devices and engineering practice
-
-- **Vision and algorithms.** I use OpenCV and YOLO detections to study data association, Kalman filtering and multi-model trajectory prediction. Replaying identical inputs lets me compare errors, prediction horizons and processing costs.
-- **Embedded systems and robotics.** My edge computing research spans the K230, CanMV and Jetson Orin NX. I study UART, USB, TCP and RTSP data paths. Offline simulations help me explore spatial mapping and path planning.
-- **Testing and delivery.** I use pytest, Vitest and Playwright for algorithm, interface and end-to-end tests, plus Ruff and Pyright for static checks. Git, shell scripts, PowerShell, Docker and GitHub Actions support Linux environments, cross-platform builds, regression tests and releases.
+| Area | Tools and how I use them |
+| --- | --- |
+| **Code** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>I study pointers and data structures in C and use Python for algorithms and experiments. |
+| **AI apps** | `LLM APIs` `llama.cpp` `GGUF`<br>CleanText shows edits from local and cloud models alongside the original text. |
+| **Agents** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>I structure research evidence in Alpha Mosaic and save learning progress in RecallForge. |
+| **Vision** | `OpenCV` `YOLO` `Kalman` `IMM`<br>I replay footage to compare tracking accuracy and trajectory errors across prediction horizons. |
+| **Edge** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `UART` `RTSP`<br>I align video and detections to measure capture, transport and inference latency. |
+| **Robotics** | `ROS 2 Jazzy` `Gazebo Harmonic` `SLAM Toolbox` `Nav2` `AMCL`<br>Our team simulates mapping, relocalization and obstacle avoidance. |
+| **Systems** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `WebAssembly`<br>Python sidecars and Web Workers keep desktop and browser interfaces responsive. |
+| **Docs** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>I preserve equations and tables across formats and extract course material from scans. |
+| **Data** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>I align time series, compute risk metrics and test assumptions on the same data. |
+| **DevOps** | `Git` `GitHub Actions` `Docker` `pytest` `Vitest` `Playwright` `Ruff` `Pyright`<br>Shell and PowerShell scripts connect static checks, regression tests and cross-platform builds. |
 
 ## Areas of interest
 

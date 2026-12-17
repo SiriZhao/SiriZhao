@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="428" viewBox="0 0 468 428" role="img" aria-labelledby="t d">
+<title id="t">Alpha Mosaic</title>
+<desc id="d">One Skill and ten MCP tools replay two scenarios on one snapshot. Simulated net returns across five matched windows at 5 and 10 basis points of slippage.</desc>
+<rect x="1" y="1" width="466" height="426" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="24" y="38" fill="#225C9F" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.5">ALPHA MOSAIC   /   SCENARIO REPLAY</text>
+<g transform="translate(84 61) scale(1)"><path d="M10 12L24 24L39 9M24 24L10 37M24 24L39 37 M5 7h10v10H5z M34 4h10v10H34z M5 32h10v10H5z M34 32h10v10H34z" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="108" y="142" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Agent Skill</text>
+<text x="108" y="178" fill="#455F75" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">10 MCP tools</text>
+<g transform="translate(327 61) scale(1)"><path d="M8 4H30L40 14V44H8Z M29 5V15H39 M15 34V28M23 34V21M31 34V25" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="351" y="142" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Snapshot</text>
+<text x="351" y="178" fill="#455F75" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">502 sessions</text>
+<path d="M190 123h71m-8-8 8 8-8 8" stroke="#225C9F" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="20" y="201" width="428" height="207" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<text x="39" y="233" fill="#455F75" font-size="17" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.2">SIMULATED NET RETURN</text>
+<text x="39" y="273" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">5 bp slippage</text>
+<text x="429" y="273" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+6.85%</text>
+<rect x="39" y="287" width="390" height="10" rx="5" fill="#C7D8DF" stroke="none"/>
+<rect x="39" y="287" width="333.9" height="10" rx="5" fill="#225C9F" stroke="none"/>
+<text x="39" y="342" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">10 bp slippage</text>
+<text x="429" y="342" fill="#096C70" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+6.42%</text>
+<rect x="39" y="356" width="390" height="10" rx="5" fill="#C7D8DF" stroke="none"/>
+<rect x="39" y="356" width="313.0" height="10" rx="5" fill="#096C70" stroke="none"/>
+</svg>

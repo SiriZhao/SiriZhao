@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="336" viewBox="0 0 900 336" role="img" aria-labelledby="t d">
 <title id="t">PestMotion   /   Vision  ·  Algorithm  ·  Robotics</title>
-<desc id="d">System concept. Visual observations feed tracking and prediction. Planning research uses trajectories.</desc>
+<desc id="d">System concept. Visual observations feed tracking and prediction. The robotics team studies mapping and navigation in simulation.</desc>
 <rect x="1" y="1" width="898" height="334" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
 <text x="24" y="38" fill="#455F75" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.8">PESTMOTION   /   RESEARCH MAP</text>
 <rect x="18" y="60" width="270" height="255" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
@@ -32,8 +32,8 @@
 <circle cx="175" cy="43" r="5" fill="#096C70" stroke="none" stroke-width="1"/>
 </g>
 <text x="450" y="224" fill="#096C70" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Algorithm</text>
-<text x="450" y="259" fill="#122C45" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Tracking  /  Forecasts</text>
-<text x="450" y="287" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Motion estimates</text>
+<text x="450" y="259" fill="#122C45" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Multi-scale forecasts</text>
+<text x="450" y="287" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Tracking  /  IMM</text>
 <path d="M293 132h17m-6-6 6 6-6 6" stroke="#455F75" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="612" y="60" width="270" height="255" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
 <g transform="translate(652 79)">
@@ -51,7 +51,7 @@
 <circle cx="148" cy="33" r="6" fill="#FFFFFF" stroke="#287551" stroke-width="3"/>
 </g>
 <text x="747" y="224" fill="#287551" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Robotics</text>
-<text x="747" y="259" fill="#122C45" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Planning interfaces</text>
-<text x="747" y="287" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Coverage simulation</text>
+<text x="747" y="259" fill="#122C45" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">ROS 2  /  Gazebo</text>
+<text x="747" y="287" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Mapping  /  Nav2</text>
 <path d="M590 132h17m-6-6 6 6-6 6" stroke="#455F75" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

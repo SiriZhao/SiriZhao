@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="200" viewBox="0 0 840 200" role="img" aria-labelledby="t d">
 <title id="t">C·Path</title>
-<desc id="d">Add two integers in the browser. 13 + 29 = 42.</desc>
+<desc id="d">12 chapters, 200 exercises and 1,323 local tests. Add two integers in the browser. 13 + 29 = 42.</desc>
 <rect x="1" y="1" width="838" height="198" rx="18" fill="#101F30" stroke="#334C61"/>
-<text x="32" y="52" fill="#90BFFF" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.4">C·PATH   /   BROWSER LAB</text>
+<text x="32" y="52" fill="#90BFFF" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.4">C·PATH   /   12 CHAPTERS</text>
 <text x="30" y="116" fill="#F3F7FB" font-size="46" font-family="Georgia, Times New Roman, serif" font-weight="600" text-anchor="start" letter-spacing="0">Learn C by Doing</text>
-<text x="33" y="158" fill="#B0C7D8" font-size="23" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">48 exercises   ·   240 local tests</text>
+<text x="33" y="158" fill="#B0C7D8" font-size="23" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">200 exercises   ·   1,323 local tests</text>
 <rect x="462" y="23" width="354" height="154" rx="13" fill="#192D41" stroke="#334C61"/>
 <text x="490" y="65" fill="#B0C7D8" font-size="21" font-family="Consolas, Menlo, monospace" font-weight="500" text-anchor="start" letter-spacing="0">stdin</text>
 <text x="490" y="106" fill="#90BFFF" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="600" text-anchor="start" letter-spacing="0">a + b</text>
