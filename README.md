@@ -269,14 +269,14 @@
 
 我欢迎应用 AI、软件系统、计算机视觉、嵌入式与机器人方向的科研合作和实习机会。对项目有想法，也可以直接提交 Issue、改进文档或贡献代码。
 
-## GitHub 活动
+## GitHub 贡献
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
-  <img src="assets/generated/activity-light.svg" alt="按最近推送日期排列的三个公开原创仓库，时间采用 UTC" width="100%">
+  <img src="assets/generated/activity-light.svg" alt="蓝色贪吃蛇沿着 Siri Zhao 过去一年的 GitHub 贡献日历移动，逐格收集青绿色的贡献方块" width="100%">
 </picture>
 
-[浏览公开仓库](https://github.com/SiriZhao?tab=repositories) · [活动图更新记录](https://github.com/SiriZhao/SiriZhao/actions/workflows/activity.yml)
+[浏览公开仓库](https://github.com/SiriZhao?tab=repositories)
 
 ## 联系与交流
 

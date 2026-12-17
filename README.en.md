@@ -269,14 +269,14 @@ I use specifications and examples to define expected behavior, then work with AI
 
 I'm open to research collaborations and internships in applied AI, software systems, computer vision, embedded computing and robotics. I also welcome issues, documentation improvements and code contributions on my projects.
 
-## GitHub activity
+## GitHub contributions
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
-  <img src="assets/generated/activity-light.svg" alt="The three most recently pushed public, non-fork repositories, with dates in UTC" width="100%">
+  <img src="assets/generated/activity-light.svg" alt="A blue snake collects teal squares across my GitHub contribution calendar for the past year" width="100%">
 </picture>
 
-[Public repositories](https://github.com/SiriZhao?tab=repositories) · [Activity updates](https://github.com/SiriZhao/SiriZhao/actions/workflows/activity.yml)
+[Explore my repositories](https://github.com/SiriZhao?tab=repositories)
 
 ## Connect
 

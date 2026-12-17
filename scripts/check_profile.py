@@ -30,7 +30,7 @@ SECTIONS = [
     ("技术与工具", "Technical toolkit"), ("探索方向", "Areas of interest"),
     ("学习与工程实践", "Learning and engineering"),
     ("其他项目", "Other projects"), ("开源与协作", "Open source and collaboration"),
-    ("GitHub 活动", "GitHub activity"), ("联系与交流", "Connect"),
+    ("GitHub 贡献", "GitHub contributions"), ("联系与交流", "Connect"),
 ]
 NETWORK = "--network" in sys.argv
 

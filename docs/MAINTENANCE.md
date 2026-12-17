@@ -34,8 +34,8 @@ Use the rendered heading IDs (including the `user-content-` prefix) in the Chine
 - **C·Path** · Check [the original exercise bank](https://github.com/SiriZhao/c-path/tree/main/src/data) and the [live workspace](https://sirizhao.github.io/c-path/). The four PNGs show the deployed dashboard and the two-integer sum exercise. In each theme, capture the program with input `13 29`, output `42` and the test result. Keep the banner example and counts in sync.
 - **Other work** · Check [RecallForge AI](https://github.com/SiriZhao/recallforge-ai) and [Meridian Alpha](https://github.com/SiriZhao/meridian-alpha) before revising their descriptions.
 
-## Activity
+## Contribution snake
 
-[Update profile activity](../.github/workflows/activity.yml) runs on Mondays and Thursdays at 04:23 UTC and supports manual dispatch. [render_activity.py](../scripts/render_activity.py) reads GitHub’s public repository metadata. It filters out forks, archived projects and this profile, then displays the three latest repository push dates in UTC. These are repository events, independent of the author of each push.
+[Update contribution snake](../.github/workflows/activity.yml) runs daily at 04:23 UTC and supports manual runs. [Platane/snk](https://github.com/Platane/snk) draws the owner's GitHub contribution calendar in two palettes. [render_activity.py](../scripts/render_activity.py) adds accessible titles and a static view for readers who prefer reduced motion. The workflow checks both READMEs and commits the SVG pair when it changes.
 
-Run `python scripts/render_activity.py` to refresh locally. The workflow validates both pages and commits changed activity SVGs. If a request fails, the previous published images remain available.
+Edit the two color palettes in the workflow together. To preview the calendar on a branch, run the workflow on that branch, pull the generated files and check both themes in a browser.
