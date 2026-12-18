@@ -15,34 +15,34 @@
 
 I'm **Siri Zhao**, an undergraduate at **Nanjing Agricultural University** (2025 cohort). I major in **Agronomy** and minor in **Computer Science and Technology**.
 
-How do you keep an equation editable when you export a set of notes to Word? If an AI agent changes one assumption in an experiment, how can you isolate its effect? By the time a robot processes a camera frame, how far has the subject moved?
+I wanted to keep editing the equations in my lab notes after exporting them to Word. While learning shortest paths, I wanted to see exactly when a distance changed. Those questions led me to build and open-source **CleanText Studio** and **CodeTrail**.
 
-These questions shape my open-source projects and undergraduate research. I build **AI applications and multi-agent systems** and study **computer vision, motion prediction and embedded computing** to understand how algorithms behave on real devices.
+My work in **applied AI and intelligent systems** spans software and robotics. In **Alpha Mosaic**, agents compare hypotheses against the same data. My undergraduate research project, **PestMotion**, combines computer vision and embedded computing to predict where a moving object will be by the time a robot processes a camera frame.
 
 ## Featured projects
 
-01 [**CleanText Studio**](#01--cleantext-studio) · Documents · v3.0.0<br>
+01 [**CleanText Studio**](#01--cleantext-studio) · Documents · v3.5.0<br>
 02 [**PestMotion**](#02--pestmotion) · Phase I integration complete<br>
-03 [**Alpha Mosaic**](#03--alpha-mosaic) · Quant research · v0.5.0<br>
+03 [**Alpha Mosaic**](#03--alpha-mosaic) · Quant research · v0.6.0<br>
 04 [**RecallForge Skill**](#04--recallforge-skill) · AI tutoring · v3.0.0<br>
-05 [**C·Path**](#05--cpath) · 12 chapters · 200 C exercises
+05 [**CodeTrail**](#05--codetrail) · Learn to code · v2.0.0
 
 ### 01 · CleanText Studio
 
-**A local-first workspace for documents and AI writing** · `v3.0.0 stable`
+**A local-first workspace for documents and AI writing** · `v3.5.0 stable`
 
-I built CleanText to turn material copied from web pages, PDFs and AI chats into documents I could keep editing. It repairs broken lines, restores headings and lists, and converts between Markdown, plain text and DOCX. A side-by-side preview makes it easy to check equations and tables against the source.
+A leaf covers 12,800 pixels in a photograph. At 40 pixels per centimetre, that works out to 8 cm². When I export these Markdown notes to Word, CleanText recovers a table with a missing separator row and turns the calculation into an editable equation.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-v3-cleanup-dark.png">
-  <img src="assets/projects/cleantext-v3-cleanup-light.png" alt="CleanText Studio v3.0.0 running in a browser with a Markdown field notebook and a rendered leaf area equation" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-35-conversion-dark.png">
+  <img src="assets/projects/cleantext-35-conversion-light.png" alt="CleanText Studio v3.5.0 Web shows the Markdown source alongside a restored four-row, three-column table and a leaf area calculation of 8 cm²." width="100%">
 </picture>
 
-The **deterministic document engine** organizes paragraphs, lists, tables and equations into a tree. On desktop, it converts supported LaTeX expressions into native Word equations. **AI writing tools** help with revisions, and the **Prompt Studio** helps writers design, test and reuse instructions. Desktop users can run models locally with llama.cpp or connect a cloud provider.
+**Desktop and Web** share a Rust table parser. You can queue up to 100 files and keep a separate draft for each. The document engine uses deterministic rules to preserve structure across Markdown, TXT and DOCX conversions. For revisions, I use **Prompt Studio** to refine writing instructions. On desktop, I can run them locally with llama.cpp or choose a cloud model.
 
-**One document core, four ways to use it.** Desktop handles long documents, Web runs in a browser, JingWen brings cleanup to WeChat, and Anna Edition integrates document processing into an AI workspace.
+I use **Desktop** for longer documents and **Web** for quick conversions in a browser. **JingWen** brings cleanup to WeChat, and **Anna Edition** integrates the same workflow into an AI workspace.
 
-[Download for Windows, macOS or Linux](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [Open the web app](https://sirizhao.github.io/CleanText-Studio/) · [Source](https://github.com/SiriZhao/CleanText-Studio)
+[Download for Windows, macOS or Linux](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Open the web app](https://sirizhao.github.io/CleanText-Studio/) · [Source](https://github.com/SiriZhao/CleanText-Studio)
 
 <details>
 <summary>Architecture and product design across Desktop, Web, WeChat and Anna</summary>
@@ -52,17 +52,17 @@ The **deterministic document engine** organizes paragraphs, lists, tables and eq
   <img src="assets/projects/cleantext-ecosystem-light.svg" alt="The CleanText family includes Desktop, Web, the JingWen WeChat Mini Program and Anna Edition" width="100%">
 </picture>
 
-- **Desktop and Web** share a React 19 interface in 12 languages, including right-to-left Arabic. The Tauri 2 Rust host manages a Python sidecar and exchanges tasks and results over JSON Lines. In the browser, TypeScript Web Workers handle parsing and conversion.
-- **Document conversion** maps a Markdown syntax tree to the document model. On DOCX import, supported OMML expressions become equation trees that retain structures such as subscripts and fractions. Desktop also manages Qwen3.5 models in GGUF format and supports cloud AI APIs.
+- **Cross-platform architecture.** Both apps share a React 19 interface in 12 languages. The Tauri 2 host communicates with a Python sidecar over JSON Lines. The desktop engine calls a native Rust library. A Web Worker loads the same scanner compiled to WebAssembly.
+- **Documents and automation.** Markdown syntax trees and Word equations in OMML feed into a document tree that preserves fractions, superscripts and subscripts. The `cts` CLI and the local `cts-mcp` server expose the conversion engine to scripts and agents.
 - **JingWen v2.0.0** supports local history and Word export. [WeChat code](assets/projects/cleantext-wechat-code.webp) · [Features](assets/projects/cleantext-wechat-features.webp) · [Version details](assets/projects/cleantext-wechat-about.webp)
 - **Anna Edition** uses Executa for file and model access. It imports, restructures and exports DOCX files. The app has been submitted for store review.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-architecture-dark.svg">
-  <img src="assets/projects/cleantext-architecture-light.svg" alt="React 19 and Tauri 2 connect to the Python sidecar. The engine handles document structure and connects writing tools to local models and cloud APIs." width="100%">
+  <img src="assets/projects/cleantext-architecture-light.svg" alt="The Python sidecar calls a native Rust table scanner. The Web Worker runs the same scanner compiled to WebAssembly." width="100%">
 </picture>
 
-[System architecture](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/ARCHITECTURE.md) · [Markdown adapter](https://github.com/SiriZhao/CleanText-Studio/blob/main/src/cleantext_studio/document/adapters/markdown.py) · [Equation conversion](https://github.com/SiriZhao/CleanText-Studio/blob/main/src/cleantext_studio/math/omml_converter.py)
+[Document engine](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/architecture/structure-core.md) · [CLI and MCP](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/AUTOMATION.md) · [Rust source](https://github.com/SiriZhao/CleanText-Studio/blob/main/engine/src/lib.rs)
 
 </details>
 
@@ -121,35 +121,35 @@ A **Kendryte K230 running CanMV** captures visual data. The host ingests YOLO de
 
 **From perception to planning.** The robotics workbench replays detections and short-term trajectories together. Object IDs, timestamps and image coordinates let us trace each prediction back to the observation that informed it.
 
-**Team simulations.** In ROS 2 Jazzy and Gazebo Harmonic, our team mapped the environment with SLAM Toolbox and navigated with Nav2. After reloading the map, the robot localized itself with AMCL and reached the goal again. Separate 2D grid experiments cover A* pathfinding, crop-row inspection and replanning around moving obstacles.
+**Team simulations.** In ROS 2 Jazzy and Gazebo Harmonic, our team fused wheel odometry and IMU readings with an extended Kalman filter, mapped the environment with SLAM Toolbox and navigated with Nav2. After reloading the map, the robot localized itself with AMCL and reached the goal again. Separate 2D grid experiments cover A* pathfinding, crop-row inspection and replanning around moving obstacles.
 
 **Next steps.** I want to map image coordinates into the robot's frame and combine camera, odometry and inertial data to study how predictions can guide planning. Our integration plans connect the perception computer, RoboMaster C board and chassis controls for autonomous inspection and multi-robot coordination.
 
 ### 03 · Alpha Mosaic
 
-**Quantitative research inside an AI agent** · `v0.5.0 released`
+**A quantitative research workspace for AI agents** · `v0.6.0 released`
 
-How much does a strategy change if every trade fills at a slightly worse price? I used Alpha Mosaic to run a controlled comparison. With the same prices and five out-of-sample windows, raising one-way slippage from 5 to 10 basis points changed the simulated compounded net return from **6.85%** to **6.42%**.
+What happens if a portfolio keeps a stock that slips just below the selection cutoff? I tested a rank buffer that gives eligible holdings a little more room. Turnover fell in **all 60 historical comparisons**. In **42 cases**, net returns rose. In **20 cases**, the strategy beat its benchmark (SPY) in a greater number of time windows.
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/projects/alpha-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-dark.svg">
-  <img src="assets/projects/alpha-architecture-light.svg" alt="One Agent Skill uses 10 MCP tools to compare simulated net returns under two slippage assumptions on the same snapshot." width="100%">
+  <img src="assets/projects/alpha-architecture-light.svg" alt="One Agent Skill and 10 MCP tools. In 60 historical comparisons, the rank buffer lowered turnover in 60, raised net returns in 42 and increased the number of wins against SPY in 20." width="100%">
 </picture>
 
-Codex, Claude Code and OpenCode share one **Agent Skill**. It connects to **10 local MCP tools** for price data, factor calculations, evidence retrieval and strategy replay. A saved snapshot gives collaborating agents a common set of observations to interpret and discuss.
+Codex, Claude Code and OpenCode share one **Agent Skill** and **10 local MCP tools**. Agents can retrieve evidence and replay competing hypotheses against a common snapshot. With v0.6.0, I can combine price trends with earnings from 10-K filings, freeze a model portfolio and follow it for the next 63 trading days.
 
-[Interactive demo](https://sirizhao.github.io/alpha-mosaic/) · [Research notebook](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/docs/research-walkthrough.md) · [Source](https://github.com/SiriZhao/alpha-mosaic) · [Download v0.5.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.5.0)
+[Compare strategies](https://sirizhao.github.io/alpha-mosaic/#selection) · [Selection study](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/docs/reference/selection-study.md) · [Source](https://github.com/SiriZhao/alpha-mosaic) · [Download v0.6.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.6.0)
 
 <details>
 <summary>Research architecture, scenario comparisons and multi-agent collaboration</summary>
 
 - **Orchestration.** The host coordinates research and review. The CLI and MCP share an `ApplicationService` that handles data alignment, risk calculations and strategy replay with deterministic code.
-- **Scenario comparisons.** The agent can retrieve individual records with `research_evidence`. In this study, `research_scenario` reuses a snapshot of 502 trading days to isolate the effects of fees or slippage in each window.
+- **Paired replays.** I keep the universe, start date and costs fixed and vary the rank buffer. In a separate [slippage study](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/docs/research-walkthrough.md), `research_scenario` replays 502 trading days to isolate how execution prices affect returns in each window.
 - **Research notes.** The agent can save a hypothesis, evidence and counterexamples with `research_note`, then retrieve them with `research_recall` to compare against new observations.
 
-[Architecture](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/ARCHITECTURE.md) · [Skill](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/skills/alphamosaic/SKILL.md) · [Scenario implementation](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/src/alphamosaic/core/agent_evidence.py)
+[Architecture](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/ARCHITECTURE.md) · [Skill](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/skills/alphamosaic/SKILL.md) · [Scenario implementation](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/src/alphamosaic/core/agent_evidence.py)
 
 </details>
 
@@ -179,38 +179,39 @@ I often understood a worked example, then got stuck at the same step on a new pr
 
 [Download](https://github.com/SiriZhao/recallforge-skill/releases/tag/v3.0.0) · [Source](https://github.com/SiriZhao/recallforge-skill) · [Evaluation methods](https://github.com/SiriZhao/recallforge-skill/blob/main/docs/teaching-evaluation.md)
 
-### 05 · C·Path
+### 05 · CodeTrail
 
-**Learn C by Doing · A C workspace in the browser** · `v1.0.0 · GitHub Pages`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-dark.svg">
-  <img src="assets/projects/cpath-light.svg" alt="C·Path has 12 chapters, 200 exercises and 1,323 local tests. The example adds 13 and 29 to get 42." width="100%">
-</picture>
-
-When I learn C, I like to change one line, predict the output and run the program. I built C·Path around that habit. It now has **12 interactive chapters, 200 original exercises and 1,323 local tests**. From the first line of output to pointers and dynamic memory, you can edit, compile and run each chapter's examples in your browser.
-
-[Start the first exercise](https://sirizhao.github.io/c-path/#/practice/orig-hello-world) · [Dashboard](https://sirizhao.github.io/c-path/) · [Exercise bank](https://sirizhao.github.io/c-path/#/bank) · [Source](https://github.com/SiriZhao/c-path)
+**A bilingual programming workspace in the browser** · `v2.0.0`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-practice-dark.png">
-  <img src="assets/projects/cpath-practice-light.png" alt="C·Path running the two-integer sum in CodeMirror. Local tests pass, and the program prints 42 for inputs 13 and 29." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
+  <img src="assets/projects/codetrail-light.svg" alt="CodeTrail shortest path example. Going from 0 to 1 costs 9 directly or 3 via node 2." width="100%">
 </picture>
 
-Try [adding two integers](https://sirizhao.github.io/c-path/#/practice/orig-sum-two-integers). Enter `13 29` to get `42`, then run the five local tests. The CodeMirror editor sits beside the results. Compiler diagnostics point to the relevant line, and learners can compare actual and expected output character by character.
+When I was learning C, I liked to change one line, predict the output and run the program. I built C·Path around that habit. It grew into **CodeTrail**, with **38 programming and query languages**, hands-on HTML and CSS, 500 chapters and 1,320 exercises. Eight study plans connect lessons, practice and small projects.
+
+[Open CodeTrail](https://sirizhao.github.io/code-trail/?lang=en) · [Trace a shortest path](https://sirizhao.github.io/code-trail/?lang=en#/courses/dsa-17) · [Try “Cheapest fare”](https://sirizhao.github.io/code-trail/?lang=en#/practice/dsa-dijkstra) · [Source](https://github.com/SiriZhao/code-trail)
+
+The direct trip from node 0 to node 1 costs 9. A connection via node 2 costs 1 + 2. In the shortest path lesson, select **Change inputs → Run trace** and drag the slider to see when the distance drops from 9 to 3. Try changing the fares to make the direct trip cheaper.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-en-dark.png">
+  <img src="assets/projects/codetrail-en-light.png" alt="Step 5 of the shortest path lesson. The Python program updates the distance to node 1 from 9 to 3 via node 2." width="100%">
+</picture>
 
 <details>
-<summary>Compiling in the browser, practice trails and interface themes</summary>
+<summary>Algorithm traces, browser runtimes and a Python project</summary>
 
-- **Compilation and execution.** An isolated iframe starts a Web Worker that compiles C with xcc-wasm. The runner can reuse compiled code for identical source. Each test gets a fresh WebAssembly instance, memory, standard streams and temporary filesystem.
-- **Practice and review.** React 19, TypeScript and Vite load lessons and the workspace on demand. On a phone, learners switch between the problem, code and results. Drafts and progress stay in the browser and can be backed up and restored as JSON.
+- **Follow the algorithm.** In 20 lessons, Python examples record the program state at each step. The 100 algorithm problems accept answers in 37 languages and include reference solutions in ten.
+- **Run the code.** React 19, TypeScript and Vite load lessons and runtimes on demand. Eight languages run in the browser using isolated Web Workers. C uses xcc-wasm, and Python runs on a WebAssembly build of CPython.
+- **Compare results.** The 804 programming and query exercises include 5,037 input/output cases, with 216 separate checks for web exercises. Each language keeps its own draft so you can compare implementations later.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-home-dark.png">
-  <img src="assets/projects/cpath-home-light.png" alt="C·Path dashboard with chapters, topics, progress and recent exercises" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-project-en-dark.png">
+  <img src="assets/projects/codetrail-project-en-light.png" alt="The Python name badge project with the exercise, code editor and results for six test cases." width="100%">
 </picture>
 
-[Six practice trails](https://github.com/SiriZhao/c-path/blob/main/docs/practice-trails.md) · [Runtime design](https://github.com/SiriZhao/c-path/blob/main/docs/runtime.md) · [Compiler worker](https://github.com/SiriZhao/c-path/blob/main/src/lib/runtime/worker.js) · [Light](assets/projects/cpath-home-light.png) · [Dark](assets/projects/cpath-home-dark.png)
+[Make a name badge](https://sirizhao.github.io/code-trail/?lang=en#/practice/project-python-badge) · [Architecture](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/architecture.md) · [Runtime](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/runtime.md) · [Download v2.0.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.0.0)
 
 </details>
 
@@ -218,15 +219,15 @@ Try [adding two integers](https://sirizhao.github.io/c-path/#/practice/orig-sum-
 
 | Area | Tools and how I use them |
 | --- | --- |
-| **Code** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>I study pointers and data structures in C and use Python for algorithms and experiments. |
+| **Code** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>In CodeTrail I trace algorithms step by step and compare implementations across languages. |
 | **AI apps** | `LLM APIs` `llama.cpp` `GGUF`<br>CleanText shows edits from local and cloud models alongside the original text. |
-| **Agents** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>I structure research evidence in Alpha Mosaic and save learning progress in RecallForge. |
+| **Agents** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>MCP tools replay research scenarios in Alpha Mosaic. Structured snapshots carry progress between RecallForge sessions. |
 | **Vision** | `OpenCV` `YOLO` `Kalman` `IMM`<br>I replay footage to compare tracking accuracy and trajectory errors across prediction horizons. |
 | **Edge** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `UART` `RTSP`<br>I align video and detections to measure capture, transport and inference latency. |
-| **Robotics** | `ROS 2 Jazzy` `Gazebo Harmonic` `SLAM Toolbox` `Nav2` `AMCL`<br>Our team simulates mapping, relocalization and obstacle avoidance. |
-| **Systems** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `WebAssembly`<br>Python sidecars and Web Workers keep desktop and browser interfaces responsive. |
+| **Robotics** | `ROS 2 Jazzy` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>Our team fuses odometry and inertial data in simulation to study mapping, relocalization and obstacle avoidance. |
+| **Systems** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `Web Workers` `WebAssembly`<br>CleanText compiles the same Rust scanner into a native desktop library and a browser module. |
 | **Docs** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>I preserve equations and tables across formats and extract course material from scans. |
-| **Data** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>I align time series, compute risk metrics and test assumptions on the same data. |
+| **Data** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>I align 10-K filings with prices by filing date to compare turnover, drawdown and net returns across selection rules. |
 | **DevOps** | `Git` `GitHub Actions` `Docker` `pytest` `Vitest` `Playwright` `Ruff` `Pyright`<br>Shell and PowerShell scripts connect static checks, regression tests and cross-platform builds. |
 
 ## Areas of interest

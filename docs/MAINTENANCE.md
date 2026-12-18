@@ -1,6 +1,6 @@
 # Maintaining Siri Zhao’s profile
 
-[简体中文](../README.md) and [English](../README.en.md) share the same project order, sections, images and links. [README.zh-CN.md](../README.zh-CN.md) preserves the original entry point.
+[简体中文](../README.md) and [English](../README.en.md) share the same project order, sections and examples. CodeTrail screenshots and lesson links follow the page language. [README.zh-CN.md](../README.zh-CN.md) preserves the original entry point.
 
 ## Editing
 
@@ -27,11 +27,11 @@ Use the rendered heading IDs (including the `user-content-` prefix) in the Chine
 
 ## Sources and media
 
-- **CleanText Studio** · [v3.0.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) and [architecture](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/ARCHITECTURE.md). The cleanup PNGs show the released Web ZIP in Chrome at 1280 × 800. Import a sample Markdown field notebook, run cleanup, and capture the source and rendered equation together in each theme. The three JingWen images are the original public v2.0.0 assets. Preserve the official WeChat code as supplied. Check Anna Edition’s distribution status separately from desktop releases.
+- **CleanText Studio** · [v3.5.0](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) and [architecture](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/architecture/structure-core.md). The conversion PNGs show the released Web ZIP in Chrome at 1280 × 848. Import Markdown containing a table with a missing separator row and a leaf area equation. Convert to DOCX with structure preserved and capture both themes. Keep the three original JingWen v2.0.0 images, including the official WeChat code. Check Anna Edition’s distribution separately.
 - **PestMotion** · Phase I on-device integration is the owner’s research milestone. The existing public Studio stills show frame 480 of a replay with a general-purpose COCO detector. The 12-second MP4 covers the same sequence as the former GIF. Use approved public materials for future updates.
-- **Alpha Mosaic** · Keep the [release](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.5.0), [architecture](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/ARCHITECTURE.md) and [case study](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/docs/research-walkthrough.md) on the same tag. The figure compares five out-of-sample windows at two slippage settings.
+- **Alpha Mosaic** · Keep the [release](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.6.0), [architecture](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/ARCHITECTURE.md) and [case study](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/docs/reference/selection-study.md) on the same tag. The bars count paired historical replays with lower turnover, higher net returns and more windows beating SPY after adding a rank buffer. Each count uses the same 60 pairs.
 - **RecallForge Skill** · Check the [release](https://github.com/SiriZhao/recallforge-skill/releases/tag/v3.0.0) and [evaluation design](https://github.com/SiriZhao/recallforge-skill/blob/main/docs/teaching-evaluation.md). Compatibility and teaching progress are summarized at the project level.
-- **C·Path** · Check [the original exercise bank](https://github.com/SiriZhao/c-path/tree/main/src/data) and the [live workspace](https://sirizhao.github.io/c-path/). The dashboard images come from [C·Path v1.0.0 screenshots](https://github.com/SiriZhao/c-path/tree/8a98528e90574dbbe97840415386a4e532382958/assets/screenshots/v1.0.0). Capture the two-integer sum exercise on Pages. In each theme, capture the program with input `13 29`, output `42` and the test result. Keep the banner example and counts in sync.
+- **CodeTrail** · Follow the [v2.0.0 examples](https://github.com/SiriZhao/code-trail/tree/v2.0.0/assets/screenshots/v2.0.0) on [GitHub Pages](https://sirizhao.github.io/code-trail/). Capture the shortest path lesson at step 5 with weights `9 1 2` and the Python name badge after running the six cases. Use both themes and languages. Keep the graph, course counts and links in sync.
 - **Other work** · Check [RecallForge AI](https://github.com/SiriZhao/recallforge-ai) and [Meridian Alpha](https://github.com/SiriZhao/meridian-alpha) before revising their descriptions.
 
 ## Contribution snake

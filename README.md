@@ -15,34 +15,34 @@
 
 我是 **Siri Zhao**，南京农业大学 **2025 级本科生**，主修**农学**，辅修**计算机科学与技术**。
 
-把一页笔记导出为 Word 时，公式怎样才能继续编辑？智能体改动一个实验参数，怎样看清它对结果的影响？把相机接到机器人上，从拍下画面到处理完这一帧，目标已经移动了多远？
+整理实验笔记时，我希望把公式带进 Word 后还能改。学最短路时，我想看清距离表里的数字是在哪一步变的。我把这些学习中的小问题做成了两个开源项目，**CleanText Studio** 和 **CodeTrail**。
 
-这些问题成了我做开源项目和科研实验的起点。目前，我一边开发**应用 AI 与多智能体系统**，一边研究**计算机视觉、运动预测与嵌入式计算**，探索软件里的算法如何在真实设备上工作。
+我正在探索**应用 AI 与智能系统**。在 **Alpha Mosaic** 里，多个智能体可以用同一份数据比较各自的假设。在本科科研项目 **PestMotion** 里，我把计算机视觉与嵌入式计算结合起来，研究机器人如何从有延迟的画面中预测目标的运动。
 
 ## 代表项目
 
-01 [**CleanText Studio**](#user-content-01--cleantext-studio) · 智能文档 · v3.0.0 稳定版<br>
+01 [**CleanText Studio**](#user-content-01--cleantext-studio) · 智能文档 · v3.5.0 稳定版<br>
 02 [**PestMotion**](#user-content-02--pestmotion) · 运动预测 · 一期实机联调完成<br>
-03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · 智能体量化研究 · v0.5.0<br>
+03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · 智能体量化研究 · v0.6.0<br>
 04 [**RecallForge Skill**](#user-content-04--recallforge-skill) · 跨平台学习 · v3.0.0<br>
-05 [**C·Path**](#user-content-05--cpath) · 12 章课程 · 200 道原创练习
+05 [**CodeTrail**](#user-content-05--codetrail) · 双语编程与算法 · v2.0.0
 
 ### 01 · CleanText Studio
 
-**本地优先的智能文档工作台** · `v3.0.0 稳定版`
+**本地优先的智能文档工作台** · `v3.5.0 稳定版`
 
-把网页、PDF 或 AI 对话中的内容整理成一份能继续修改的文档，是我做 CleanText 的起点。它能修复断行、恢复标题与列表层级，在 Markdown、TXT 和 DOCX 之间转换。原文与预览并排，表格和公式可以逐项核对。
+一片叶子在照片里占了 12,800 个像素，按每厘米 40 个像素换算，面积是 8 cm²。把这份 Markdown 笔记导出到 Word 时，CleanText 能补回表格里缺失的分隔线，把测量数据放回单元格，计算公式也能继续编辑。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-v3-cleanup-dark.png">
-  <img src="assets/projects/cleantext-v3-cleanup-light.png" alt="CleanText Studio v3.0.0 Web 工作台处理叶面积测量笔记，左侧为 Markdown，右侧为带公式的预览" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-35-conversion-dark.png">
+  <img src="assets/projects/cleantext-35-conversion-light.png" alt="CleanText Studio v3.5.0 Web 并排显示 Markdown 原文与转换预览，表格恢复为四行三列，叶面积计算结果为 8 cm²" width="100%">
 </picture>
 
-**文档引擎**按确定性规则把段落、列表、表格与公式组织成文档树。桌面端可以把支持的 LaTeX 表达式转换成 Word 原生公式。**AI 写作**负责润色与改写，**指令工坊**用来设计、测试和复用写作指令。桌面版支持 llama.cpp 本地推理和自选云端模型。
+**桌面端和 Web 端**共用一个 Rust 表格解析器，转换队列最多可放入 100 个文件，每份文档都有独立草稿。文档引擎按规则整理段落、列表、公式和表格，在 Markdown、TXT 与 DOCX 之间转换。写作时，我用**指令工坊**调试润色指令，在桌面端选择 llama.cpp 本地模型或云端 AI。
 
-**一个文档核心，四种使用场景。** Desktop 处理长文档，Web 打开即用，微信小程序「净文」方便手机端整理，Anna Edition 把文档处理接入 AI 工作空间。
+**Desktop** 适合整理长文，**Web** 方便在浏览器里快速转换文件。微信小程序「**净文**」把整理工具带到手机上，**Anna Edition** 则把它们接入 AI 工作空间。
 
-[下载 Windows、macOS 或 Linux 版](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.0.0) · [打开 Web 工作台](https://sirizhao.github.io/CleanText-Studio/) · [源码](https://github.com/SiriZhao/CleanText-Studio)
+[下载 Windows、macOS 或 Linux 版](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [打开 Web 工作台](https://sirizhao.github.io/CleanText-Studio/) · [源码](https://github.com/SiriZhao/CleanText-Studio)
 
 <details>
 <summary>架构与产品设计 · 桌面、浏览器、微信和 Anna</summary>
@@ -52,17 +52,17 @@
   <img src="assets/projects/cleantext-ecosystem-light.svg" alt="CleanText Studio 产品家族，涵盖桌面应用、Web、微信小程序净文与 Anna Edition" width="100%">
 </picture>
 
-- **Desktop 与 Web** 共享 React 19 界面，支持 12 种界面语言，包括从右向左排版的阿拉伯语。桌面端由 Tauri 2 的 Rust 宿主管理 Python sidecar，通过 JSON Lines 交换任务和结果。浏览器端把解析和转换移到 TypeScript Web Workers。
-- **结构转换** 将 Markdown 解析为语法树，再映射到文档结构。导入 DOCX 时，支持的 OMML 公式进入公式语法树，便于保留上下标和分式等结构。桌面端提供 Qwen3.5 的 GGUF 模型管理，也支持通过 API 接入云端 AI。
+- **跨平台架构** 两端共用支持 12 种语言的 React 19 界面。Tauri 2 宿主通过 JSON Lines 与 Python sidecar 通信。桌面引擎调用 Rust 原生库，浏览器里的 Web Worker 加载由同一份源码编译的 WebAssembly 模块。
+- **文档与自动化** Markdown 语法树和 Word 的 OMML 公式映射到文档树，保留分式与上下标等结构。命令行工具 `cts` 和本地 MCP 服务 `cts-mcp` 让脚本与智能体复用转换引擎。
 - **净文 v2.0.0** 支持本地历史记录与 Word 导出。[小程序码](assets/projects/cleantext-wechat-code.webp) · [功能一览](assets/projects/cleantext-wechat-features.webp) · [版本信息](assets/projects/cleantext-wechat-about.webp)
 - **Anna Edition** 通过 Executa 接入文件服务和模型能力，支持 DOCX 导入、结构整理与导出，已提交应用商店审核。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-architecture-dark.svg">
-  <img src="assets/projects/cleantext-architecture-light.svg" alt="桌面端的 React 19 与 Tauri 2 连接 Python sidecar，由文档引擎处理结构，写作功能连接本地模型或云端 API" width="100%">
+  <img src="assets/projects/cleantext-architecture-light.svg" alt="桌面端的 Python 引擎调用 Rust 原生表格扫描器，Web Worker 加载同一份 Rust 源码编译的 WebAssembly 模块" width="100%">
 </picture>
 
-[系统架构](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/ARCHITECTURE.md) · [Markdown 适配器](https://github.com/SiriZhao/CleanText-Studio/blob/main/src/cleantext_studio/document/adapters/markdown.py) · [公式转换](https://github.com/SiriZhao/CleanText-Studio/blob/main/src/cleantext_studio/math/omml_converter.py)
+[结构内核](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/architecture/structure-core.md) · [CLI 与 MCP](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/AUTOMATION.md) · [Rust 源码](https://github.com/SiriZhao/CleanText-Studio/blob/main/engine/src/lib.rs)
 
 </details>
 
@@ -121,35 +121,35 @@
 
 **从观测到规划** 在机器人工作台中回放视觉检测和短时预测轨迹，按目标编号、时间戳与图像坐标对齐。沿着每条预测轨迹，都可以追溯到相应的观测帧。
 
-**团队仿真** 在 ROS 2 Jazzy 与 Gazebo Harmonic 中，我们用 SLAM Toolbox 建图、用 Nav2 导航。重新载入地图后，机器人通过 AMCL 重新定位，再次抵达目标。二维栅格实验还覆盖了 A* 寻路、作物行间巡检和遇到动态障碍时的路径重规划。
+**团队仿真** 在 ROS 2 Jazzy 与 Gazebo Harmonic 中，我们用扩展 Kalman 滤波器融合轮速里程计与惯性测量数据，用 SLAM Toolbox 建图、用 Nav2 导航。重新载入地图后，机器人通过 AMCL 重新定位，再次抵达目标。二维栅格实验还覆盖了 A* 寻路、作物行间巡检和遇到动态障碍时的路径重规划。
 
 **下一步** 我想把图像坐标映射到车体坐标系，结合相机、里程计和惯性传感器研究运动预测如何辅助规划。团队协作还包括感知计算平台、RoboMaster C 板与底盘控制系统的接口联调，面向自主巡检和多机器人协同。
 
 ### 03 · Alpha Mosaic
 
-**面向 AI 智能体的量化研究工作台** · `v0.5.0 正式发布`
+**面向 AI 智能体的量化研究工作台** · `v0.6.0 正式发布`
 
-同一套策略，如果每笔交易的成交价都比预期差一点，结果会变多少？我用 Alpha Mosaic 把这个问题做成了一组可重复的对照实验。固定行情和五个样本外窗口，把单边滑点从 5 个基点调到 10 个基点，策略的模拟累计净收益率从 **6.85%** 变为 **6.42%**。
+如果一只股票的排名稍有下滑，等一等再换，会怎样？我在选股规则里加了一个排名缓冲区，让排名略低于入选线的持仓有机会保留到下一轮。在 **60 组历史配对实验**中，所有组合的换手率都下降了。**42 组**的净收益提高，**20 组**在更多观察窗口里跑赢了基准 SPY。
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/projects/alpha-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-dark.svg">
-  <img src="assets/projects/alpha-architecture-light.svg" alt="一个 Agent Skill 连接 10 个 MCP 工具，在同一份行情快照上比较两种滑点假设下的模拟净收益率" width="100%">
+  <img src="assets/projects/alpha-architecture-light.svg" alt="一个 Agent Skill 连接 10 个 MCP 工具。加入排名缓冲后，60 组历史对照中有 60 组换手降低、42 组净收益提高、20 组跑赢 SPY 的窗口数增加。" width="100%">
 </picture>
 
-Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill**。智能体通过 **10 个本地 MCP 工具** 获取行情、计算因子、查看证据和重跑实验。每次研究都保留数据快照，方便不同智能体从同一组观测出发，比较各自的解释。
+Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill**。智能体通过 **10 个本地 MCP 工具**读取行情和研究记录，在同一份数据快照上比较不同假设。v0.6.0 把价格走势和 10-K 年报中的盈利数据纳入选股研究，还可以固定一组持仓，跟踪接下来 63 个交易日的表现。
 
-[交互演示](https://sirizhao.github.io/alpha-mosaic/) · [研究案例](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/docs/research-walkthrough.md) · [源码](https://github.com/SiriZhao/alpha-mosaic) · [下载 v0.5.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.5.0)
+[交互对照](https://sirizhao.github.io/alpha-mosaic/#selection) · [选股实验](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/docs/reference/selection-study.md) · [源码](https://github.com/SiriZhao/alpha-mosaic) · [下载 v0.6.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.6.0)
 
 <details>
 <summary>研究架构 · 证据、情景对照与多智能体协作</summary>
 
 - **任务分工** 由宿主编排研究和复核任务。CLI 和 MCP 共用 `ApplicationService`，由确定性代码完成数据对齐、风险计算与策略回放。
-- **情景对照** 通过 `research_evidence` 按需调取原始记录，用 `research_scenario` 在同一份包含 502 个交易日的快照上调整手续费或滑点，逐个窗口分析差异。
+- **配对实验** 固定股票池、起点和成本，对比有无排名缓冲的两次回放。在另一组[滑点实验](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/docs/research-walkthrough.md)中，`research_scenario` 用同一份 502 个交易日的快照，逐个窗口计算成交价变化对收益的影响。
 - **研究笔记** 用 `research_note` 保存观点、依据和反例，下一次通过 `research_recall` 找回笔记，对照新的观察继续研究。
 
-[架构](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/ARCHITECTURE.md) · [Skill](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/skills/alphamosaic/SKILL.md) · [情景对照实现](https://github.com/SiriZhao/alpha-mosaic/blob/v0.5.0/src/alphamosaic/core/agent_evidence.py)
+[架构](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/ARCHITECTURE.md) · [Skill](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/skills/alphamosaic/SKILL.md) · [情景对照实现](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/src/alphamosaic/core/agent_evidence.py)
 
 </details>
 
@@ -179,38 +179,39 @@ Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill**。智能体通过 
 
 [安装包](https://github.com/SiriZhao/recallforge-skill/releases/tag/v3.0.0) · [源码](https://github.com/SiriZhao/recallforge-skill) · [教学评测方法](https://github.com/SiriZhao/recallforge-skill/blob/main/docs/teaching-evaluation.zh-CN.md)
 
-### 05 · C·Path
+### 05 · CodeTrail
 
-**Learn C by Doing · 浏览器里的 C 语言练习台** · `v1.0.0 · GitHub Pages`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-dark.svg">
-  <img src="assets/projects/cpath-light.svg" alt="C·Path 的 12 章课程、200 道原创练习和 1,323 组本地测试。两数求和示例将 13 与 29 相加得到 42。" width="100%">
-</picture>
-
-学 C 时，我喜欢先改一行代码，猜一猜输出，再运行看看。C·Path 把这个过程放进了 **12 章可运行课程、200 道原创练习和 1,323 组本地测试**。从第一条输出到指针和动态内存，每章的示例都能直接修改、编译和运行。
-
-[开始第一题](https://sirizhao.github.io/c-path/#/practice/orig-hello-world) · [学习台](https://sirizhao.github.io/c-path/) · [在线题库](https://sirizhao.github.io/c-path/#/bank) · [源码](https://github.com/SiriZhao/c-path)
+**码途 · 浏览器里的双语编程工作台** · `v2.0.0`
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-practice-dark.png">
-  <img src="assets/projects/cpath-practice-light.png" alt="C·Path 的 CodeMirror 编辑器中打开两数求和程序，五组测试通过，自定义输入 13 和 29 得到 42" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
+  <img src="assets/projects/codetrail-light.svg" alt="CodeTrail 码途的最短路示例，从 0 直达 1 的费用是 9，经过 2 中转的费用是 3。" width="100%">
 </picture>
 
-在[两个整数求和](https://sirizhao.github.io/c-path/#/practice/orig-sum-two-integers)中输入 `13 29`，得到 `42`，再提交五组本地测试。CodeMirror 编辑器和运行结果并排显示。编译错误会标出行号，输出差异可以逐字对照。
+我最初做 C·Path，是想在学 C 时随手改一行代码，猜一猜输出，再运行看看。现在它发展成了 **CodeTrail 码途**，有 **38 门编程与查询语言**、HTML 与 CSS 实作、500 章课程和 1,320 道练习。八套学习计划把课程、练习和小项目串在一起。
+
+[打开码途](https://sirizhao.github.io/code-trail/?lang=zh) · [推演最短路](https://sirizhao.github.io/code-trail/?lang=zh#/courses/dsa-17) · [练习「最省的车票」](https://sirizhao.github.io/code-trail/?lang=zh#/practice/dsa-dijkstra) · [源码](https://github.com/SiriZhao/code-trail)
+
+从 0 到 1，直达要花 9，经节点 2 中转只要 1 + 2。打开最短路课程，选「换组数据 → 生成推演」，拖动滑块就能看到距离表里的 9 在哪一步变成了 3。试着改一改票价，看看什么时候直达更便宜。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-zh-dark.png">
+  <img src="assets/projects/codetrail-zh-light.png" alt="带权图与最短路的第 5 步，Python 程序经过节点 2，将节点 1 的距离从 9 更新为 3。" width="100%">
+</picture>
 
 <details>
-<summary>浏览器编译、学习路线与深浅色界面</summary>
+<summary>算法推演、浏览器运行时与 Python 小项目</summary>
 
-- **编译与执行** xcc-wasm 在浏览器内编译 C 程序。隔离的 iframe 启动 Web Worker，代码相同时复用编译产物，每组测试重新创建 WebAssembly 实例、内存、标准流和临时文件系统。
-- **练习与复习** React 19、TypeScript 和 Vite 按需加载课程与工作区。手机端可在题目、代码和结果之间切换。草稿和进度保存在浏览器中，支持 JSON 备份与恢复。
+- **看算法运行** 20 章算法课用带观察点的 Python 程序记录每一步的状态。100 道算法题支持 37 种语言作答，提供 10 种语言的参考实现。
+- **写代码** React 19、TypeScript 和 Vite 按需加载课程与运行时。C 由 xcc-wasm 编译，Python 运行在 WebAssembly 版 CPython 上。隔离的 Web Worker 执行程序，C、C++、Python 等八种语言可以直接在浏览器中运行。
+- **对照结果** 804 道程序与查询题配有 5,037 组输入输出用例，网页练习另有 216 项检查。切换语言后，每种写法都有各自的草稿，可以回来比较。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cpath-home-dark.png">
-  <img src="assets/projects/cpath-home-light.png" alt="C·Path 学习台展示章节、知识点、学习进度和最近练习" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-project-zh-dark.png">
+  <img src="assets/projects/codetrail-project-zh-light.png" alt="Python 姓名牌练习中的题目、代码编辑器和六组测试结果。" width="100%">
 </picture>
 
-[六条专项路线](https://github.com/SiriZhao/c-path/blob/main/docs/practice-trails.md) · [运行器设计](https://github.com/SiriZhao/c-path/blob/main/docs/runtime.md) · [编译与执行源码](https://github.com/SiriZhao/c-path/blob/main/src/lib/runtime/worker.js) · [浅色](assets/projects/cpath-home-light.png) · [深色](assets/projects/cpath-home-dark.png)
+[做一张姓名牌](https://sirizhao.github.io/code-trail/?lang=zh#/practice/project-python-badge) · [系统设计](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/architecture.md) · [运行时](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/runtime.md) · [下载 v2.0.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.0.0)
 
 </details>
 
@@ -218,15 +219,15 @@ Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill**。智能体通过 
 
 | 方向 | 常用技术与项目实践 |
 | --- | --- |
-| **编程** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>用 C 学习指针和数据结构，用 Python 实现算法、分析实验数据。 |
+| **编程** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>在 CodeTrail 里把算法拆成可回放的步骤，比较不同语言的实现。 |
 | **应用 AI** | `LLM APIs` `llama.cpp` `GGUF`<br>CleanText 接入本地与云端模型，把修改建议和原文并排展示。 |
-| **智能体** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>用结构化输出整理 Alpha Mosaic 的研究证据，保存 RecallForge 的学习状态。 |
+| **智能体** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>用 MCP 工具重放 Alpha Mosaic 的研究场景，用结构化快照保存 RecallForge 的学习进度。 |
 | **视觉** | `OpenCV` `YOLO` `Kalman` `IMM`<br>用同一段视频比较多目标跟踪效果和不同预测时距下的轨迹误差。 |
 | **边缘** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `UART` `RTSP`<br>按时间戳对齐视频和检测帧，分析采集、传输与推理耗时。 |
-| **机器人** | `ROS 2 Jazzy` `Gazebo Harmonic` `SLAM Toolbox` `Nav2` `AMCL`<br>在团队仿真中研究建图、重定位与动态避障。 |
-| **软件** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `WebAssembly`<br>桌面端用 Python sidecar，浏览器用 Web Worker，让界面在处理任务时保持响应。 |
+| **机器人** | `ROS 2 Jazzy` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>在团队仿真中融合里程计和惯性数据，研究建图、重定位与动态避障。 |
+| **软件** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `Web Workers` `WebAssembly`<br>在 CleanText 里把同一份 Rust 代码编译成桌面原生库和浏览器模块。 |
 | **文档** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>转换文档时保留公式与表格结构，从扫描件中提取课程资料。 |
-| **数据** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>对齐时间序列，计算风险指标，用同一份数据比较不同假设。 |
+| **数据** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>把 10-K 年报按披露时间与行情对齐，比较选股规则对换手、回撤和净收益的影响。 |
 | **DevOps** | `Git` `GitHub Actions` `Docker` `pytest` `Vitest` `Playwright` `Ruff` `Pyright`<br>用 Shell 和 PowerShell 串联静态检查、回归测试与跨平台构建。 |
 
 ## 探索方向

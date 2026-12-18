@@ -1,24 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="258" viewBox="0 0 840 258" role="img" aria-labelledby="t d">
-<title id="t">CleanText Studio   /   Desktop v3.0.0</title>
-<desc id="d">React and Tauri connect to a Python sidecar for document and AI tasks.</desc>
+<title id="t">CleanText Studio   /   v3.5.0</title>
+<desc id="d">Desktop and Web share a Rust table scanner through a native library and WebAssembly.</desc>
 <rect x="1" y="1" width="838" height="256" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
-<text x="26" y="40" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.9">CLEANTEXT STUDIO   /   DESKTOP V3.0.0</text>
+<text x="26" y="40" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.9">CLEANTEXT STUDIO   /   V3.5.0</text>
 <path d="M731 33h81" stroke="#096C70" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="23" y="62" width="250" height="174" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
 <g transform="translate(128 78) scale(0.84)"><path d="M4 6h40v27H4zM24 34v8M14 42h20" stroke="#096C70" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="148" y="150" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Workspace</text>
-<text x="148" y="185" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">React 19</text>
-<text x="148" y="212" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Tauri 2 · Rust</text>
+<text x="148" y="150" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Desktop</text>
+<text x="148" y="185" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Tauri 2 · React 19</text>
+<text x="148" y="212" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Python sidecar</text>
 <rect x="295" y="62" width="250" height="174" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
 <g transform="translate(400 78) scale(0.84)"><path d="M3 14L24 4L45 14L24 24Z M3 24L24 34L45 24 M3 34L24 44L45 34" stroke="#096C70" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="420" y="150" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Python sidecar</text>
-<text x="420" y="185" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">JSON Lines</text>
-<text x="420" y="212" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Document structure</text>
-<path d="M277 147h14m-6-6 6 6-6 6" stroke="#096C70" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="420" y="150" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Table scanner</text>
+<text x="420" y="185" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Rust · cts-structure</text>
+<text x="420" y="212" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Native library · WASM</text>
 <rect x="567" y="62" width="250" height="174" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<g transform="translate(672 78) scale(0.84)"><path d="M10 10h28v28H10z M18 18h12v12H18z M18 4v6M30 4v6M18 38v6M30 38v6M4 18h6M4 30h6M38 18h6M38 30h6" stroke="#096C70" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="692" y="150" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">AI writing</text>
-<text x="692" y="185" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">llama.cpp · GGUF</text>
-<text x="692" y="212" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Cloud APIs</text>
-<path d="M549 147h14m-6-6 6 6-6 6" stroke="#096C70" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(672 78) scale(0.84)"><path d="M4 8h40v32H4z M4 17h40M10 12h1M16 12h1M22 12h1" stroke="#096C70" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="692" y="150" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Web</text>
+<text x="692" y="185" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">React 19 · Workers</text>
+<text x="692" y="212" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">KaTeX · DOCX</text>
 </svg>

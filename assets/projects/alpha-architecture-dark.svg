@@ -1,24 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="312" viewBox="0 0 840 312" role="img" aria-labelledby="t d">
 <title id="t">Alpha Mosaic</title>
-<desc id="d">One Skill and ten MCP tools replay two scenarios on one snapshot. Simulated net returns across five matched windows at 5 and 10 basis points of slippage.</desc>
-<rect x="1" y="1" width="838" height="298" rx="18" fill="#101F30" stroke="#334C61"/>
-<text x="24" y="38" fill="#90BFFF" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.5">ALPHA MOSAIC   /   SCENARIO REPLAY</text>
-<g transform="translate(84 96) scale(1)"><path d="M10 12L24 24L39 9M24 24L10 37M24 24L39 37 M5 7h10v10H5z M34 4h10v10H34z M5 32h10v10H5z M34 32h10v10H34z" stroke="#90BFFF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="108" y="177" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Agent Skill</text>
-<text x="108" y="213" fill="#B0C7D8" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">10 MCP tools</text>
-<g transform="translate(299 96) scale(1)"><path d="M8 4H30L40 14V44H8Z M29 5V15H39 M15 34V28M23 34V21M31 34V25" stroke="#90BFFF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="323" y="177" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Snapshot</text>
-<text x="323" y="213" fill="#B0C7D8" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">502 sessions</text>
-<path d="M183 158h64m-8-8 8 8-8 8" stroke="#90BFFF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M391 158h31m-8-8 8 8-8 8" stroke="#90BFFF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="432" y="60" width="388" height="207" rx="13" fill="#192D41" stroke="#334C61"/>
-<text x="451" y="92" fill="#B0C7D8" font-size="17" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.2">SIMULATED NET RETURN</text>
-<text x="451" y="132" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">5 bp slippage</text>
-<text x="801" y="132" fill="#90BFFF" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+6.85%</text>
-<rect x="451" y="146" width="350" height="10" rx="5" fill="#334C61" stroke="none"/>
-<rect x="451" y="146" width="299.7" height="10" rx="5" fill="#90BFFF" stroke="none"/>
-<text x="451" y="201" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">10 bp slippage</text>
-<text x="801" y="201" fill="#72D4CE" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+6.42%</text>
-<rect x="451" y="215" width="350" height="10" rx="5" fill="#334C61" stroke="none"/>
-<rect x="451" y="215" width="280.9" height="10" rx="5" fill="#72D4CE" stroke="none"/>
+<desc id="d">Of 60 paired historical comparisons, the rank buffer reduced turnover in 60, increased net return in 42 and beat SPY in more windows in 20.</desc>
+<rect x="1" y="1" width="838" height="310" rx="18" fill="#101F30" stroke="#334C61"/>
+<text x="24" y="38" fill="#90BFFF" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.5">ALPHA MOSAIC   /   STRATEGY REPLAY</text>
+<g transform="translate(84 102) scale(1)"><path d="M10 12L24 24L39 9M24 24L10 37M24 24L39 37 M5 7h10v10H5z M34 4h10v10H34z M5 32h10v10H5z M34 32h10v10H34z" stroke="#90BFFF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="108" y="183" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Agent Skill</text>
+<text x="108" y="219" fill="#B0C7D8" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">10 MCP tools</text>
+<g transform="translate(297 102) scale(1)"><path d="M8 4H30L40 14V44H8Z M29 5V15H39 M15 34V28M23 34V21M31 34V25" stroke="#90BFFF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="321" y="183" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Rank buffer</text>
+<text x="321" y="219" fill="#B0C7D8" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">60 pairs</text>
+<path d="M183 164h64m-8-8 8 8-8 8" stroke="#90BFFF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M395 164h22m-8-8 8 8-8 8" stroke="#90BFFF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="426" y="55" width="394" height="237" rx="13" fill="#192D41" stroke="#334C61"/>
+<text x="445" y="87" fill="#B0C7D8" font-size="17" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.2">HISTORICAL COMPARISONS</text>
+<text x="445" y="124" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Lower turnover</text>
+<text x="801" y="124" fill="#90BFFF" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">60 / 60</text>
+<rect x="445" y="137" width="356" height="10" rx="5" fill="#334C61" stroke="none"/>
+<rect x="445" y="137" width="356.0" height="10" rx="5" fill="#90BFFF" stroke="none"/>
+<text x="445" y="185" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Higher net return</text>
+<text x="801" y="185" fill="#72D4CE" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">42 / 60</text>
+<rect x="445" y="198" width="356" height="10" rx="5" fill="#334C61" stroke="none"/>
+<rect x="445" y="198" width="249.2" height="10" rx="5" fill="#72D4CE" stroke="none"/>
+<text x="445" y="246" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">More wins vs. SPY</text>
+<text x="801" y="246" fill="#99D9AF" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">20 / 60</text>
+<rect x="445" y="259" width="356" height="10" rx="5" fill="#334C61" stroke="none"/>
+<rect x="445" y="259" width="118.7" height="10" rx="5" fill="#99D9AF" stroke="none"/>
 </svg>
