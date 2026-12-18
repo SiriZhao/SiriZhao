@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 READMES = ["README.md", "README.en.md", "README.zh-CN.md"]
-PROJECTS = ["CleanText Studio", "PestMotion", "Alpha Mosaic", "RecallForge Skill", "CodeTrail"]
+PROJECTS = ["CleanText Studio", "PestMotion", "CodeTrail", "Alpha Mosaic", "RecallForge Skill"]
 SECTIONS = [
     ("关于我", "About me"), ("代表项目", "Featured projects"),
     ("技术与工具", "Technical toolkit"), ("探索方向", "Areas of interest"),

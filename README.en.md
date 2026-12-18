@@ -23,9 +23,9 @@ My work in **applied AI and intelligent systems** spans software and robotics. I
 
 01 [**CleanText Studio**](#01--cleantext-studio) · Documents · v3.5.0<br>
 02 [**PestMotion**](#02--pestmotion) · Phase I integration complete<br>
-03 [**Alpha Mosaic**](#03--alpha-mosaic) · Quant research · v0.6.0<br>
-04 [**RecallForge Skill**](#04--recallforge-skill) · AI tutoring · v3.0.0<br>
-05 [**CodeTrail**](#05--codetrail) · Learn to code · v2.0.0
+03 [**CodeTrail**](#03--codetrail) · Learn to code · v2.0.0<br>
+04 [**Alpha Mosaic**](#04--alpha-mosaic) · Quant research · v0.6.0<br>
+05 [**RecallForge Skill**](#05--recallforge-skill) · AI tutoring · v3.0.0
 
 ### 01 · CleanText Studio
 
@@ -125,7 +125,43 @@ A **Kendryte K230 running CanMV** captures visual data. The host ingests YOLO de
 
 **Next steps.** I want to map image coordinates into the robot's frame and combine camera, odometry and inertial data to study how predictions can guide planning. Our integration plans connect the perception computer, RoboMaster C board and chassis controls for autonomous inspection and multi-robot coordination.
 
-### 03 · Alpha Mosaic
+### 03 · CodeTrail
+
+**A bilingual programming workspace in the browser** · `v2.0.0`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
+  <img src="assets/projects/codetrail-light.svg" alt="CodeTrail shortest path example. Going from 0 to 1 costs 9 directly or 3 via node 2." width="100%">
+</picture>
+
+I like to predict what a program will print, change one line and see what happens. In **CodeTrail**, you can write code, run tests and step through algorithms in the browser. It covers **38 programming and query languages** alongside hands-on HTML and CSS projects. Eight study plans guide learners through a library of 500 chapters and 1,320 exercises.
+
+[Open CodeTrail](https://sirizhao.github.io/code-trail/?lang=en) · [Trace a shortest path](https://sirizhao.github.io/code-trail/?lang=en#/courses/dsa-17) · [Try “Cheapest fare”](https://sirizhao.github.io/code-trail/?lang=en#/practice/dsa-dijkstra) · [Source](https://github.com/SiriZhao/code-trail)
+
+The direct trip from node 0 to node 1 costs 9. A connection via node 2 costs 1 + 2. In the shortest path lesson, select **Change inputs → Run trace** and drag the slider to see when the distance drops from 9 to 3. Try changing the fares to make the direct trip cheaper.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-en-dark.png">
+  <img src="assets/projects/codetrail-en-light.png" alt="Step 5 of the shortest path lesson. The Python program updates the distance to node 1 from 9 to 3 via node 2." width="100%">
+</picture>
+
+<details>
+<summary>Algorithm traces, browser runtimes and a Python project</summary>
+
+- **Follow the algorithm.** In 20 lessons, Python examples record the program state at each step. The 100 algorithm problems accept answers in 37 languages and include reference solutions in ten.
+- **Run the code.** React 19, TypeScript and Vite load lessons and runtimes on demand. Eight languages run in the browser using isolated Web Workers. C uses xcc-wasm, and Python runs on a WebAssembly build of CPython.
+- **Compare results.** The 804 programming and query exercises include 5,037 input/output cases, with 216 separate checks for web exercises. Each language keeps its own draft so you can compare implementations later.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-project-en-dark.png">
+  <img src="assets/projects/codetrail-project-en-light.png" alt="The Python name badge project with the exercise, code editor and results for six test cases." width="100%">
+</picture>
+
+[Make a name badge](https://sirizhao.github.io/code-trail/?lang=en#/practice/project-python-badge) · [Architecture](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/architecture.md) · [Runtime](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/runtime.md) · [Download v2.0.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.0.0)
+
+</details>
+
+### 04 · Alpha Mosaic
 
 **A quantitative research workspace for AI agents** · `v0.6.0 released`
 
@@ -153,7 +189,7 @@ Codex, Claude Code and OpenCode share one **Agent Skill** and **10 local MCP too
 
 </details>
 
-### 04 · RecallForge Skill
+### 05 · RecallForge Skill
 
 **Interactive learning with Agent Skills** · `v3.0.0 released` · `Cross-platform compatibility validated`
 
@@ -178,42 +214,6 @@ I often understood a worked example, then got stuck at the same step on a new pr
 </details>
 
 [Download](https://github.com/SiriZhao/recallforge-skill/releases/tag/v3.0.0) · [Source](https://github.com/SiriZhao/recallforge-skill) · [Evaluation methods](https://github.com/SiriZhao/recallforge-skill/blob/main/docs/teaching-evaluation.md)
-
-### 05 · CodeTrail
-
-**A bilingual programming workspace in the browser** · `v2.0.0`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
-  <img src="assets/projects/codetrail-light.svg" alt="CodeTrail shortest path example. Going from 0 to 1 costs 9 directly or 3 via node 2." width="100%">
-</picture>
-
-When I was learning C, I liked to change one line, predict the output and run the program. I built C·Path around that habit. It grew into **CodeTrail**, with **38 programming and query languages**, hands-on HTML and CSS, 500 chapters and 1,320 exercises. Eight study plans connect lessons, practice and small projects.
-
-[Open CodeTrail](https://sirizhao.github.io/code-trail/?lang=en) · [Trace a shortest path](https://sirizhao.github.io/code-trail/?lang=en#/courses/dsa-17) · [Try “Cheapest fare”](https://sirizhao.github.io/code-trail/?lang=en#/practice/dsa-dijkstra) · [Source](https://github.com/SiriZhao/code-trail)
-
-The direct trip from node 0 to node 1 costs 9. A connection via node 2 costs 1 + 2. In the shortest path lesson, select **Change inputs → Run trace** and drag the slider to see when the distance drops from 9 to 3. Try changing the fares to make the direct trip cheaper.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-en-dark.png">
-  <img src="assets/projects/codetrail-en-light.png" alt="Step 5 of the shortest path lesson. The Python program updates the distance to node 1 from 9 to 3 via node 2." width="100%">
-</picture>
-
-<details>
-<summary>Algorithm traces, browser runtimes and a Python project</summary>
-
-- **Follow the algorithm.** In 20 lessons, Python examples record the program state at each step. The 100 algorithm problems accept answers in 37 languages and include reference solutions in ten.
-- **Run the code.** React 19, TypeScript and Vite load lessons and runtimes on demand. Eight languages run in the browser using isolated Web Workers. C uses xcc-wasm, and Python runs on a WebAssembly build of CPython.
-- **Compare results.** The 804 programming and query exercises include 5,037 input/output cases, with 216 separate checks for web exercises. Each language keeps its own draft so you can compare implementations later.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-project-en-dark.png">
-  <img src="assets/projects/codetrail-project-en-light.png" alt="The Python name badge project with the exercise, code editor and results for six test cases." width="100%">
-</picture>
-
-[Make a name badge](https://sirizhao.github.io/code-trail/?lang=en#/practice/project-python-badge) · [Architecture](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/architecture.md) · [Runtime](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/runtime.md) · [Download v2.0.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.0.0)
-
-</details>
 
 ## Technical toolkit
 
