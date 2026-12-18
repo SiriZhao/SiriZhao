@@ -23,9 +23,9 @@
 
 01 [**CleanText Studio**](#user-content-01--cleantext-studio) · 智能文档 · v3.5.0 稳定版<br>
 02 [**PestMotion**](#user-content-02--pestmotion) · 运动预测 · 一期实机联调完成<br>
-03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · 智能体量化研究 · v0.6.0<br>
-04 [**RecallForge Skill**](#user-content-04--recallforge-skill) · 跨平台学习 · v3.0.0<br>
-05 [**CodeTrail**](#user-content-05--codetrail) · 双语编程与算法 · v2.0.0
+03 [**CodeTrail**](#user-content-03--codetrail) · 双语编程与算法 · v2.0.0<br>
+04 [**Alpha Mosaic**](#user-content-04--alpha-mosaic) · 智能体量化研究 · v0.6.0<br>
+05 [**RecallForge Skill**](#user-content-05--recallforge-skill) · 跨平台学习 · v3.0.0
 
 ### 01 · CleanText Studio
 
@@ -125,7 +125,43 @@
 
 **下一步** 我想把图像坐标映射到车体坐标系，结合相机、里程计和惯性传感器研究运动预测如何辅助规划。团队协作还包括感知计算平台、RoboMaster C 板与底盘控制系统的接口联调，面向自主巡检和多机器人协同。
 
-### 03 · Alpha Mosaic
+### 03 · CodeTrail
+
+**码途 · 浏览器里的双语编程工作台** · `v2.0.0`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
+  <img src="assets/projects/codetrail-light.svg" alt="CodeTrail 码途的最短路示例，从 0 直达 1 的费用是 9，经过 2 中转的费用是 3。" width="100%">
+</picture>
+
+我喜欢先猜程序会输出什么，再改一行代码，看看结果怎么变。打开 **CodeTrail 码途**，就能在浏览器里写代码、跑测试、逐步推演算法。这里有 **38 门编程与查询语言**的课程和 HTML、CSS 实作，共 500 章、1,320 道练习，还可以按八套学习计划选课。
+
+[打开码途](https://sirizhao.github.io/code-trail/?lang=zh) · [推演最短路](https://sirizhao.github.io/code-trail/?lang=zh#/courses/dsa-17) · [练习「最省的车票」](https://sirizhao.github.io/code-trail/?lang=zh#/practice/dsa-dijkstra) · [源码](https://github.com/SiriZhao/code-trail)
+
+从 0 到 1，直达要花 9，经节点 2 中转只要 1 + 2。打开最短路课程，选「换组数据 → 生成推演」，拖动滑块就能看到距离表里的 9 在哪一步变成了 3。试着改一改票价，看看什么时候直达更便宜。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-zh-dark.png">
+  <img src="assets/projects/codetrail-zh-light.png" alt="带权图与最短路的第 5 步，Python 程序经过节点 2，将节点 1 的距离从 9 更新为 3。" width="100%">
+</picture>
+
+<details>
+<summary>算法推演、浏览器运行时与 Python 小项目</summary>
+
+- **看算法运行** 20 章算法课用带观察点的 Python 程序记录每一步的状态。100 道算法题支持 37 种语言作答，提供 10 种语言的参考实现。
+- **写代码** React 19、TypeScript 和 Vite 按需加载课程与运行时。C 由 xcc-wasm 编译，Python 运行在 WebAssembly 版 CPython 上。隔离的 Web Worker 执行程序，C、C++、Python 等八种语言可以直接在浏览器中运行。
+- **对照结果** 804 道程序与查询题配有 5,037 组输入输出用例，网页练习另有 216 项检查。切换语言后，每种写法都有各自的草稿，可以回来比较。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-project-zh-dark.png">
+  <img src="assets/projects/codetrail-project-zh-light.png" alt="Python 姓名牌练习中的题目、代码编辑器和六组测试结果。" width="100%">
+</picture>
+
+[做一张姓名牌](https://sirizhao.github.io/code-trail/?lang=zh#/practice/project-python-badge) · [系统设计](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/architecture.md) · [运行时](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/runtime.md) · [下载 v2.0.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.0.0)
+
+</details>
+
+### 04 · Alpha Mosaic
 
 **面向 AI 智能体的量化研究工作台** · `v0.6.0 正式发布`
 
@@ -153,7 +189,7 @@ Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill**。智能体通过 
 
 </details>
 
-### 04 · RecallForge Skill
+### 05 · RecallForge Skill
 
 **基于 Agent Skills 的交互式学习系统** · `v3.0.0 正式发布` · `多平台兼容性验证完成`
 
@@ -178,42 +214,6 @@ Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill**。智能体通过 
 </details>
 
 [安装包](https://github.com/SiriZhao/recallforge-skill/releases/tag/v3.0.0) · [源码](https://github.com/SiriZhao/recallforge-skill) · [教学评测方法](https://github.com/SiriZhao/recallforge-skill/blob/main/docs/teaching-evaluation.zh-CN.md)
-
-### 05 · CodeTrail
-
-**码途 · 浏览器里的双语编程工作台** · `v2.0.0`
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
-  <img src="assets/projects/codetrail-light.svg" alt="CodeTrail 码途的最短路示例，从 0 直达 1 的费用是 9，经过 2 中转的费用是 3。" width="100%">
-</picture>
-
-我最初做 C·Path，是想在学 C 时随手改一行代码，猜一猜输出，再运行看看。现在它发展成了 **CodeTrail 码途**，有 **38 门编程与查询语言**、HTML 与 CSS 实作、500 章课程和 1,320 道练习。八套学习计划把课程、练习和小项目串在一起。
-
-[打开码途](https://sirizhao.github.io/code-trail/?lang=zh) · [推演最短路](https://sirizhao.github.io/code-trail/?lang=zh#/courses/dsa-17) · [练习「最省的车票」](https://sirizhao.github.io/code-trail/?lang=zh#/practice/dsa-dijkstra) · [源码](https://github.com/SiriZhao/code-trail)
-
-从 0 到 1，直达要花 9，经节点 2 中转只要 1 + 2。打开最短路课程，选「换组数据 → 生成推演」，拖动滑块就能看到距离表里的 9 在哪一步变成了 3。试着改一改票价，看看什么时候直达更便宜。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-zh-dark.png">
-  <img src="assets/projects/codetrail-zh-light.png" alt="带权图与最短路的第 5 步，Python 程序经过节点 2，将节点 1 的距离从 9 更新为 3。" width="100%">
-</picture>
-
-<details>
-<summary>算法推演、浏览器运行时与 Python 小项目</summary>
-
-- **看算法运行** 20 章算法课用带观察点的 Python 程序记录每一步的状态。100 道算法题支持 37 种语言作答，提供 10 种语言的参考实现。
-- **写代码** React 19、TypeScript 和 Vite 按需加载课程与运行时。C 由 xcc-wasm 编译，Python 运行在 WebAssembly 版 CPython 上。隔离的 Web Worker 执行程序，C、C++、Python 等八种语言可以直接在浏览器中运行。
-- **对照结果** 804 道程序与查询题配有 5,037 组输入输出用例，网页练习另有 216 项检查。切换语言后，每种写法都有各自的草稿，可以回来比较。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-project-zh-dark.png">
-  <img src="assets/projects/codetrail-project-zh-light.png" alt="Python 姓名牌练习中的题目、代码编辑器和六组测试结果。" width="100%">
-</picture>
-
-[做一张姓名牌](https://sirizhao.github.io/code-trail/?lang=zh#/practice/project-python-badge) · [系统设计](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/architecture.md) · [运行时](https://github.com/SiriZhao/code-trail/blob/v2.0.0/docs/runtime.md) · [下载 v2.0.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.0.0)
-
-</details>
 
 ## 技术与工具
 
