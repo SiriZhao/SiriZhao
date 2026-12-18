@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 READMES = ["README.md", "README.en.md", "README.zh-CN.md"]
-PROJECTS = ["CleanText Studio", "PestMotion", "Alpha Mosaic", "RecallForge Skill", "C·Path"]
+PROJECTS = ["CleanText Studio", "PestMotion", "Alpha Mosaic", "RecallForge Skill", "CodeTrail"]
 SECTIONS = [
     ("关于我", "About me"), ("代表项目", "Featured projects"),
     ("技术与工具", "Technical toolkit"), ("探索方向", "Areas of interest"),
@@ -162,7 +162,13 @@ for name in READMES + ["docs/MAINTENANCE.md"]:
 # language parity (ignore the language-switch links themselves)
 switch = {"README.md", "README.en.md", "README.zh-CN.md"}
 def localized_links(name):
-    return {u.replace("teaching-evaluation.zh-CN.md", "teaching-evaluation.md") for u in all_ext[name]}
+    language = "zh" if name == READMES[0] else "en"
+    return {u.replace("teaching-evaluation.zh-CN.md", "teaching-evaluation.md")
+             .replace(f"/code-trail/?lang={language}", "/code-trail/") for u in all_ext[name]}
+
+
+def localized_asset(path, language):
+    return re.sub(rf"^(assets/projects/codetrail-(?:project-)?){language}-", r"\1", path)
 
 
 diff = localized_links(READMES[0]) ^ localized_links(READMES[1])
@@ -172,16 +178,17 @@ if versions[0] != versions[1]:
     failures.append("zh/en version labels or versioned links differ")
 if tool_rows[0] != tool_rows[1]:
     failures.append("zh/en toolkit names or row order differ")
-if images[0] != images[1]:
+if [localized_asset(p, "zh") for p in images[0]] != [localized_asset(p, "en") for p in images[1]]:
     failures.append("zh/en images differ in order or paths")
 zh_loc = all_local["README.md"] - switch
 en_loc = all_local["README.en.md"] - switch
-if zh_loc != en_loc:
+if {localized_asset(p, "zh") for p in zh_loc} != {localized_asset(p, "en") for p in en_loc}:
     failures.append(f"zh/en asset mismatch: only-zh={sorted(zh_loc - en_loc)} only-en={sorted(en_loc - zh_loc)}")
 
 assets = {p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*") if p.is_file()}
-if assets != zh_loc:
-    failures.append(f"Check unused assets and exact path case: {sorted(assets ^ zh_loc)}")
+referenced = zh_loc | en_loc
+if assets != referenced:
+    failures.append(f"Check unused assets and exact path case: {sorted(assets ^ referenced)}")
 
 # secret / private-path scan over committed text files
 secret_pat = re.compile(r"(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")

@@ -101,7 +101,6 @@ GLYPHS = {
     "recall": "M14 17a10 10 0 1 1 15 8q-5 3-5 8 M23 40h2",
     "feedback": "M5 6H43V35H24L14 43V35H5Z M15 20l6 6 12-12",
     "repeat": "M6 21A18 18 0 0 1 38 13L42 18M42 7v11H31M42 27A18 18 0 0 1 10 35L6 30M6 41V30H17",
-    "chip": "M10 10h28v28H10z M18 18h12v12H18z M18 4v6M30 4v6M18 38v6M30 38v6M4 18h6M4 30h6M38 18h6M38 30h6",
     "desktop": "M4 6h40v27H4zM24 34v8M14 42h20",
     "web": "M4 8h40v32H4z M4 17h40M10 12h1M16 12h1M22 12h1",
     "phone": "M12 4h24v40H12zM20 9h8M22 39h4",
@@ -114,8 +113,8 @@ def glyph(name, x, y, color, scale=1):
             path(GLYPHS[name], color, 2.65) + "</g>")
 
 
-def cards(p, title, desc, items, accent, *, flow=False):
-    """Parallel products or a left-to-right architecture."""
+def cards(p, title, desc, items, accent):
+    """Parallel product and architecture cards."""
     w = 840
     n = len(items)
     step = (w - 24) // n
@@ -130,8 +129,6 @@ def cards(p, title, desc, items, accent, *, flow=False):
                   label(cx, 150, heading, ink, 24, 650, "middle"),
                   label(cx, 185, line1, p["soft"], 20, 500, "middle"),
                   label(cx, 212, line2, p["soft"], 20, 500, "middle")])
-        if flow and i:
-            a.append(path(f"M{x-18} 147h14m-6-6 6 6-6 6", key, 2.4))
     return svg(title, desc, w, 258, a, p)
 
 
@@ -145,12 +142,12 @@ def ecosystem(p):
 
 
 def architecture(p):
-    return cards(p, "CleanText Studio   /   Desktop v3.0.0",
-                 "React and Tauri connect to a Python sidecar for document and AI tasks.", [
-        ("desktop", "Workspace", "React 19", "Tauri 2 · Rust"),
-        ("layers", "Python sidecar", "JSON Lines", "Document structure"),
-        ("chip", "AI writing", "llama.cpp · GGUF", "Cloud APIs"),
-    ], "teal", flow=True)
+    return cards(p, "CleanText Studio   /   v3.5.0",
+                 "Desktop and Web share a Rust table scanner through a native library and WebAssembly.", [
+        ("desktop", "Desktop", "Tauri 2 · React 19", "Python sidecar"),
+        ("layers", "Table scanner", "Rust · cts-structure", "Native library · WASM"),
+        ("web", "Web", "React 19 · Workers", "KaTeX · DOCX"),
+    ], "teal")
 
 
 def motion_sketch(index, p):
@@ -213,32 +210,33 @@ def pestmotion(p, narrow=False):
 
 
 def alpha(p, narrow=False):
-    """The two scenarios share a snapshot, test windows and a zero-based bar scale."""
-    w, h = (468, 428) if narrow else (840, 300)
+    """Paired historical replays in Alpha Mosaic v0.6.0, docs/reference/selection-study.md."""
+    w, h = (468, 460) if narrow else (840, 312)
     key = p["blue"]
-    a = [label(24, 38, "ALPHA MOSAIC   /   SCENARIO REPLAY", key, 18, 650, track=1.5)]
+    a = [label(24, 38, "ALPHA MOSAIC   /   STRATEGY REPLAY", key, 18, 650, track=1.5)]
     for x, symbol, name, caption in [(108, "network", "Agent Skill", "10 MCP tools"),
-                                     (351 if narrow else 323, "report", "Snapshot", "502 sessions")]:
-        y = 61 if narrow else 96
+                                     (351 if narrow else 321, "report", "Rank buffer", "60 pairs")]:
+        y = 61 if narrow else 102
         a.extend([glyph(symbol, x - 24, y, key),
                   label(x, y + 81, name, p["ink"], 26, 650, "middle"),
                   label(x, y + 117, caption, p["soft"], 22, 500, "middle")])
-    a.append(path("M190 123h71m-8-8 8 8-8 8" if narrow else "M183 158h64m-8-8 8 8-8 8", key))
-    left, top = (20, 201) if narrow else (432, 60)
+    a.append(path("M190 123h71m-8-8 8 8-8 8" if narrow else "M183 164h64m-8-8 8 8-8 8", key))
+    left, top = (20, 201) if narrow else (426, 55)
     if not narrow:
-        a.append(path("M391 158h31m-8-8 8 8-8 8", key))
+        a.append(path("M395 164h22m-8-8 8 8-8 8", key))
     width = w - left - 20
-    a.extend([rect(left, top, width, 207, p["panel"], p["line"]),
-              label(left + 19, top + 32, "SIMULATED NET RETURN", p["soft"], 17, 650, track=1.2)])
-    for i, (bps, value, accent) in enumerate([(5, 6.85, key), (10, 6.42, p["teal"])]):
-        y = top + 72 + 69 * i
-        a.extend([label(left + 19, y, f"{bps} bp slippage", p["ink"], 22, 500),
-                  label(w - 39, y, f"+{value:.2f}%", accent, 24, 650, "end", MONO),
-                  rect(left + 19, y + 14, width - 38, 10, p["line"], radius=5),
-                  rect(left + 19, y + 14, round((width - 38) * value / 8, 1), 10, accent, radius=5)])
-    return svg("Alpha Mosaic", "One Skill and ten MCP tools replay two scenarios on one snapshot. "
-               "Simulated net returns across five matched windows at 5 and 10 basis points of slippage.",
-               w, h, a, p)
+    a.extend([rect(left, top, width, 237, p["panel"], p["line"]),
+              label(left + 19, top + 32, "HISTORICAL COMPARISONS", p["soft"], 17, 650, track=1.2)])
+    results = [("Lower turnover", 60, key), ("Higher net return", 42, p["teal"]),
+               ("More wins vs. SPY", 20, p["leaf"])]
+    for i, (caption, count, accent) in enumerate(results):
+        y = top + 69 + 61 * i
+        a.extend([label(left + 19, y, caption, p["ink"], 22),
+                  label(w - 39, y, f"{count} / 60", accent, 22, 650, "end", MONO),
+                  rect(left + 19, y + 13, width - 38, 10, p["line"], radius=5),
+                  rect(left + 19, y + 13, round((width - 38) * count / 60, 1), 10, accent, radius=5)])
+    return svg("Alpha Mosaic", "Of 60 paired historical comparisons, the rank buffer reduced turnover "
+               "in 60, increased net return in 42 and beat SPY in more windows in 20.", w, h, a, p)
 
 
 def recall(p):
@@ -264,18 +262,22 @@ def recall(p):
                "Saved progress informs the next lesson.", 840, 298, a, p)
 
 
-def cpath(p):
-    a = [label(32, 52, "C·PATH   /   12 CHAPTERS", p["blue"], 18, 650, track=1.4),
-         label(30, 116, "Learn C by Doing", p["ink"], 46, 600, font=SERIF),
-         label(33, 158, "200 exercises   ·   1,323 local tests", p["soft"], 23),
-         rect(462, 23, 354, 154, p["panel"], p["line"]),
-         label(490, 65, "stdin", p["soft"], 21, font=MONO),
-         label(490, 106, "a + b", p["blue"], 24, 600, font=MONO),
-         label(490, 146, "stdout", p["soft"], 21, font=MONO),
-         label(782, 65, "13  29", p["ink"], 22, 600, "end", MONO),
-         path("M622 98H775m-8-8 8 8-8 8", p["blue"], 2),
-         label(782, 146, "42", p["leaf"], 26, 700, "end", MONO)]
-    return svg("C·Path", "12 chapters, 200 exercises and 1,323 local tests. Add two integers in the browser. 13 + 29 = 42.", 840, 200, a, p)
+def codetrail(p):
+    """Match the directed graph and weights from the interactive shortest path lesson."""
+    key, muted = p["teal"], p["soft"]
+    a = [label(32, 52, "38 LANGUAGES   /   8 STUDY PLANS", key, 18, 650, track=1.35),
+         label(30, 119, "CodeTrail", p["ink"], 58, 600, font=SERIF),
+         label(33, 161, "500 chapters   ·   1,320 exercises", muted, 23),
+         rect(438, 18, 382, 164, p["panel"], p["line"]),
+         path("M482 140H752m-9-7 9 7-9 7", muted, 2, extra='stroke-dasharray="6 6"'),
+         path("M482 140L608 65m-12-1 12 1-4 12 M629 53L755 128m-4-12 4 12-12 1", key, 4)]
+    for x, y, weight in [(553, 98, 1), (705, 98, 2), (629, 140, 9)]:
+        a.extend([dot(x, y, 16, p["panel"]),
+                  label(x, y + 7, str(weight), muted if weight == 9 else key, 22, 650, "middle", MONO)])
+    for node, (x, y) in enumerate([(482, 140), (776, 140), (629, 53)]):
+        a.extend([dot(x, y, 21, key), label(x, y + 7, str(node), p["panel"], 22, 650, "middle", MONO)])
+    return svg("CodeTrail", "The route from node 0 through node 2 to node 1 costs 3. "
+               "The direct edge costs 9.", 840, 200, a, p)
 
 
 def method(p, narrow=False):
@@ -307,7 +309,7 @@ FIGURES = {
     "projects/alpha-architecture": alpha,
     "projects/alpha-architecture-mobile": lambda p: alpha(p, narrow=True),
     "projects/recallforge-loop": recall,
-    "projects/cpath": cpath,
+    "projects/codetrail": codetrail,
 }
 
 
