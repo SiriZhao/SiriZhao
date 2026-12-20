@@ -7,7 +7,7 @@
   <img src="assets/profile/hero-light.svg" alt="Siri Zhao · 南京农业大学 2025 级本科生 · 应用 AI、软件与机器人" width="100%">
 </picture>
 
-<p align="center"><strong>本科生 · 持续学习者 · 跨学科探索者 · 开源贡献者</strong></p>
+<p align="center"><strong>本科生·持续学习者·跨学科探索者·开源贡献者</strong></p>
 
 <p align="center"><a href="#代表项目">项目</a> · <a href="#02--pestmotion">科研</a> · <a href="#技术与工具">技术栈</a> · <a href="#探索方向">兴趣</a> · <a href="#联系与交流">联系</a></p>
 
@@ -17,19 +17,19 @@
 
 我的开源项目大多源于学习中的小麻烦。整理实验笔记时，我想把公式带进 Word 里接着改，于是有了 **CleanText Studio**。学算法时，我想看看换一组输入会影响哪一步，就做了 **CodeTrail**。
 
-我的本科科研项目 **PestMotion** 把**计算机视觉、嵌入式计算和机器人**联系了起来。我想知道，从相机拍下画面到机器人做出反应，目标会移动到哪里。我也对多智能体协作感兴趣，尤其想看不同的智能体怎样用同一份数据检验各自的猜想。
+从相机拍下画面到机器人做出反应，目标已经移动了多远？在本科科研项目 **PestMotion** 里，我结合**计算机视觉和嵌入式计算**来研究这个问题。我也对多智能体协作感兴趣，尤其想看不同的智能体怎样用同一份数据检验各自的猜想。
 
 ## 代表项目
 
 01 [**CleanText Studio**](#01--cleantext-studio) · 智能文档 · v3.5.0<br>
-02 [**PestMotion**](#02--pestmotion) · 运动预测 · 一期实机联调完成<br>
+02 [**PestMotion**](#02--pestmotion) · 运动预测与机器人<br>
 03 [**CodeTrail**](#03--codetrail) · 编程与备考 · v2.1.0<br>
 04 [**Alpha Mosaic**](#04--alpha-mosaic) · 智能体量化研究 · v0.6.0<br>
 05 [**RecallForge Skill**](#05--recallforge-skill) · 交互式学习 · v3.0.0
 
 ### 01 · CleanText Studio
 
-**本地优先的文档整理与 AI 写作工具** · `v3.5.0 稳定版`
+**本地优先的智能文档工作台** · `v3.5.0 稳定版`
 
 照片里一片叶子占了 12,800 个像素，按每厘米 40 个像素换算，叶面积是 **8 cm²**。把这页 Markdown 笔记导出到 Word 时，CleanText 会补齐粘贴时漏掉的表格分隔线，还能把计算过程转成可编辑的公式。
 
@@ -129,7 +129,7 @@
 
 **码途 · 在浏览器里学编程、练算法、做模拟卷** · `v2.1.0`
 
-打开码途，既能写代码、看算法一步步运行，也能拿纸笔演算。课程涵盖 **38 门语言**、HTML 与 CSS 实作，以及数据结构与算法。新版还加入了 **166 套中英文模拟卷**，可以在线答题，也能打印出来做。
+打开码途，既能写代码、看算法一步步运行，也能拿纸笔演算。课程涵盖 **38 门语言**、HTML 与 CSS 实作，以及数据结构与算法。除了 **944 节课和 3,064 道练习**，新版还加入了 **166 套中英文模拟卷**，可以在线答题，也能打印出来做。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
@@ -164,7 +164,7 @@
   <img src="assets/projects/codetrail-zh-light.png" alt="推演到第 5 步，经节点 2 中转，到达节点 1 的费用从 9 降至 3。" width="100%">
 </picture>
 
-- **课程与练习** 码途收录了 944 节课、3,064 道练习和 12 套学习计划。其中 1,924 道编程和 SQL 题配有 14,122 组输入输出用例。实际输出和预期有出入时，编辑器会标出第一个不同的字符。
+- **课程与练习** 12 套学习计划把课程和练习串在一起。题库里的 1,924 道编程和 SQL 题配有 14,122 组输入输出用例。实际输出和预期有出入时，编辑器会标出第一个不同的字符。
 - **浏览器运行时** 前端用 React 19、TypeScript 和 Vite，按需加载编辑器和运行环境。八种语言能在浏览器里直接运行。C 代码用 xcc-wasm 编译，Python 使用 WebAssembly 版 CPython，程序在 Web Worker 中执行。
 
 <picture>

@@ -7,9 +7,9 @@
   <img src="assets/profile/hero-light.svg" alt="Siri Zhao · Nanjing Agricultural University, 2025 cohort · Applied AI, software and robotics" width="100%">
 </picture>
 
-<p align="center"><strong>Undergraduate · Lifelong&nbsp;learner · Interdisciplinary&nbsp;explorer · Open‑source&nbsp;contributor</strong></p>
+<p align="center"><strong>Undergraduate Lifelong&nbsp;learner Interdisciplinary&nbsp;explorer Open‑source&nbsp;contributor</strong></p>
 
-<p align="center"><a href="#user-content-featured-projects">Projects</a> · <a href="#user-content-02--pestmotion">Research</a> · <a href="#user-content-technical-toolkit">Toolkit</a> · <a href="#user-content-areas-of-interest">Interests</a> · <a href="#user-content-connect">Contact</a></p>
+<p align="center"><a href="#user-content-featured-projects">Projects</a>&nbsp;·&nbsp;<a href="#user-content-02--pestmotion">Research</a>&nbsp;·&nbsp;<a href="#user-content-technical-toolkit">Toolkit</a> <a href="#user-content-areas-of-interest">Interests</a>&nbsp;·&nbsp;<a href="#user-content-connect">Contact</a></p>
 
 ## About me
 
@@ -21,10 +21,10 @@ My undergraduate research brings together **computer vision, embedded computing 
 
 ## Featured projects
 
-01 [**CleanText Studio**](#user-content-01--cleantext-studio) · Document tools · v3.5.0<br>
-02 [**PestMotion**](#user-content-02--pestmotion) · Phase I hardware integration<br>
-03 [**CodeTrail**](#user-content-03--codetrail) · Programming and exam prep · v2.1.0<br>
-04 [**Alpha Mosaic**](#user-content-04--alpha-mosaic) · Quantitative research · v0.6.0<br>
+01 [**CleanText Studio**](#user-content-01--cleantext-studio) · Documents · v3.5.0<br>
+02 [**PestMotion**](#user-content-02--pestmotion) · Motion prediction<br>
+03 [**CodeTrail**](#user-content-03--codetrail) · Coding practice · v2.1.0<br>
+04 [**Alpha Mosaic**](#user-content-04--alpha-mosaic) · Quant research · v0.6.0<br>
 05 [**RecallForge Skill**](#user-content-05--recallforge-skill) · AI tutoring · v3.0.0
 
 ### 01 · CleanText Studio
@@ -129,7 +129,7 @@ In the robotics workbench, I can pick a predicted trajectory and replay the fram
 
 **Learn programming in English or Chinese, right in the browser** · `v2.1.0`
 
-CodeTrail lets you edit and run code, trace an algorithm or work through a problem on paper. It covers **38 languages**, HTML and CSS, and data structures and algorithms. The latest release includes **166 mock exams** you can take online or print.
+CodeTrail lets you edit and run code, trace an algorithm or work through a problem on paper. It covers **38 languages**, HTML and CSS, and data structures and algorithms. Choose from **944 lessons and 3,064 exercises**, or take one of **166 mock exams** online or on paper.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
@@ -164,7 +164,7 @@ In the [shortest path lesson](https://sirizhao.github.io/code-trail/?lang=en#/co
   <img src="assets/projects/codetrail-en-light.png" alt="Step 5 of the shortest path trace updates the cost of reaching node 1 from 9 to 3." width="100%">
 </picture>
 
-- **Practice.** Twelve study plans draw on 944 lessons and 3,064 exercises. The 1,924 programming and SQL problems come with 14,122 input/output cases. The editor points to the first character where the outputs differ.
+- **Practice.** Twelve study plans link lessons to practice problems. The 1,924 programming and SQL problems come with 14,122 input/output cases. The editor points to the first character where the outputs differ.
 - **Execution.** React 19, TypeScript and Vite load the editor and language runtimes on demand. Eight languages run directly in the browser. Web Workers run C via xcc-wasm and Python via a WebAssembly build of CPython.
 
 <picture>
