@@ -227,7 +227,7 @@ def alpha(p, narrow=False):
     width = w - left - 20
     a.extend([rect(left, top, width, 237, p["panel"], p["line"]),
               label(left + 19, top + 32, "HISTORICAL COMPARISONS", p["soft"], 17, 650, track=1.2)])
-    results = [("Lower turnover", 60, key), ("Higher net return", 42, p["teal"]),
+    results = [("Lower turnover", 60, key), ("Higher net CAGR", 42, p["teal"]),
                ("More wins vs. SPY", 20, p["leaf"])]
     for i, (caption, count, accent) in enumerate(results):
         y = top + 69 + 61 * i
@@ -236,7 +236,7 @@ def alpha(p, narrow=False):
                   rect(left + 19, y + 13, width - 38, 10, p["line"], radius=5),
                   rect(left + 19, y + 13, round((width - 38) * count / 60, 1), 10, accent, radius=5)])
     return svg("Alpha Mosaic", "Of 60 paired historical comparisons, the rank buffer reduced turnover "
-               "in 60, increased net return in 42 and beat SPY in more windows in 20.", w, h, a, p)
+               "in 60, increased net annualized return in 42 and beat SPY in more windows in 20.", w, h, a, p)
 
 
 def recall(p):
@@ -263,21 +263,25 @@ def recall(p):
 
 
 def codetrail(p):
-    """Match the directed graph and weights from the interactive shortest path lesson."""
-    key, muted = p["teal"], p["soft"]
-    a = [label(32, 52, "38 LANGUAGES   /   8 STUDY PLANS", key, 18, 650, track=1.35),
+    """Illustrate the three right shifts in the array insertion exercise."""
+    key = p["teal"]
+    a = [label(32, 52, "38 LANGUAGES   /   12 STUDY PLANS", key, 18, 650, track=1.25),
          label(30, 119, "CodeTrail", p["ink"], 58, 600, font=SERIF),
-         label(33, 161, "500 chapters   ·   1,320 exercises", muted, 23),
-         rect(438, 18, 382, 164, p["panel"], p["line"]),
-         path("M482 140H752m-9-7 9 7-9 7", muted, 2, extra='stroke-dasharray="6 6"'),
-         path("M482 140L608 65m-12-1 12 1-4 12 M629 53L755 128m-4-12 4 12-12 1", key, 4)]
-    for x, y, weight in [(553, 98, 1), (705, 98, 2), (629, 140, 9)]:
-        a.extend([dot(x, y, 16, p["panel"]),
-                  label(x, y + 7, str(weight), muted if weight == 9 else key, 22, 650, "middle", MONO)])
-    for node, (x, y) in enumerate([(482, 140), (776, 140), (629, 53)]):
-        a.extend([dot(x, y, 21, key), label(x, y + 7, str(node), p["panel"], 22, 650, "middle", MONO)])
-    return svg("CodeTrail", "The route from node 0 through node 2 to node 1 costs 3. "
-               "The direct edge costs 9.", 840, 200, a, p)
+         label(33, 161, "944 lessons   ·   3,064 exercises", p["soft"], 23),
+         rect(428, 18, 392, 164, p["panel"], p["line"])]
+    for row, values in enumerate(((3, 5, 8, 9, 12), (3, 5, 7, 8, 9, 12))):
+        y = 57 + 86 * row
+        for col, value in enumerate(values):
+            x = 474 + 60 * col
+            new = value == 7
+            ink = p["panel"] if new else p["blue"] if value > 7 else p["soft"]
+            a.extend([rect(x - 24, y - 22, 48, 44, key if new else p["bg"],
+                           key if new else p["line"], 8),
+                      label(x, y + 8, str(value), ink, 24, 650, "middle", MONO)])
+    for x in (594, 654, 714):
+        a.append(path(f"M{x} 86l55 28m-4-10 4 10-11 2", p["blue"], 2.5))
+    return svg("CodeTrail", "Insert 7 at index 2. The values 12, 9 and 8 each move one place "
+               "to the right.", 840, 200, a, p)
 
 
 def method(p, narrow=False):
