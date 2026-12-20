@@ -7,7 +7,7 @@ Checks:
   1. Every local asset / relative link referenced by the READMEs exists.
   2. Every referenced SVG parses as XML and contains no script/external refs.
   3. Internal #anchors resolve to GitHub-style heading slugs in the same file.
-  4. zh / en READMEs reference the same external URLs and local assets.
+  4. English and Chinese pages use matching links and illustrations for each locale.
   5. No obvious secrets or private-machine paths in committed text files.
 """
 
@@ -23,14 +23,17 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-READMES = ["README.md", "README.en.md", "README.zh-CN.md"]
+ENGLISH = "README.md"
+CHINESE = "README.zh-CN.md"
+LEGACY = "README.en.md"
+READMES = [ENGLISH, CHINESE, LEGACY]
 PROJECTS = ["CleanText Studio", "PestMotion", "CodeTrail", "Alpha Mosaic", "RecallForge Skill"]
 SECTIONS = [
-    ("关于我", "About me"), ("代表项目", "Featured projects"),
-    ("技术与工具", "Technical toolkit"), ("探索方向", "Areas of interest"),
-    ("学习与工程实践", "Learning and engineering"),
-    ("其他项目", "Other projects"), ("开源与协作", "Open source and collaboration"),
-    ("GitHub 贡献", "GitHub contributions"), ("联系与交流", "Connect"),
+    ("About me", "关于我"), ("Featured projects", "代表项目"),
+    ("Technical toolkit", "技术与工具"), ("Areas of interest", "探索方向"),
+    ("Learning and engineering", "学习与工程实践"),
+    ("Other projects", "其他项目"), ("Open source and collaboration", "开源与协作"),
+    ("GitHub contributions", "GitHub 贡献"), ("Connect", "联系与交流"),
 ]
 NETWORK = "--network" in sys.argv
 
@@ -77,11 +80,11 @@ def check_page(text: str, lang: int) -> list[str]:
     heads = re.findall(r"^## (.+)$", text, re.M)
     projects = re.findall(r"^### (.+)$", text, re.M)
     expected = [f"{i:02} · {project}" for i, project in enumerate(PROJECTS, 1)]
-    overview = re.findall(r"^\d\d \[\*\*(.+?)\*\*\]\(#(.*?)\)", text, re.M)
+    overview = re.findall(r"^(\d\d) \[\*\*(.+?)\*\*\]\(#(.*?)\)", text, re.M)
     if heads != [pair[lang] for pair in SECTIONS]:
         failures.append(f"{name}: section order or title changed: {heads}")
-    prefix = "user-content-" if lang == 0 else ""
-    if projects != expected or overview != [(p, prefix + slug(h)) for p, h in zip(PROJECTS, expected)]:
+    prefix = "user-content-" if name == ENGLISH else ""
+    if projects != expected or overview != [(h[:2], p, prefix + slug(h)) for p, h in zip(PROJECTS, expected)]:
         failures.append(f"{name}: project order/index mismatch: {projects}, {overview}")
     sections = dict(re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", text, re.M | re.S))
     toolkit = sections.get(SECTIONS[2][lang], "").strip().splitlines()
@@ -133,7 +136,7 @@ for name in READMES + ["docs/MAINTENANCE.md"]:
     headings = [slug(m.group(1)) for m in re.finditer(r"^#{1,6}\s+(.*)$", text, re.M)]
     for a in sorted(anchors):
         # The profile overview relies on the browser resolving GitHub's actual DOM IDs.
-        if name == "README.md" and not a.startswith("user-content-"):
+        if name == ENGLISH and not a.startswith("user-content-"):
             failures.append(f"{name}: use the full rendered id for #{a}")
         if a.removeprefix("user-content-") not in headings:
             failures.append(f"{name}: anchor #{a} has no matching heading")
@@ -160,15 +163,20 @@ for name in READMES + ["docs/MAINTENANCE.md"]:
                 failures.append(f"{name}: SVG {u} invalid XML: {e}")
 
 # language parity (ignore the language-switch links themselves)
-switch = {"README.md", "README.en.md", "README.zh-CN.md"}
+switch = set(READMES)
+if not {ENGLISH, CHINESE} <= all_local[LEGACY]:
+    failures.append(f"{LEGACY}: link to both profile pages")
+
+
 def localized_links(name):
-    language = "zh" if name == READMES[0] else "en"
+    language = "en" if name == ENGLISH else "zh"
     return {u.replace("teaching-evaluation.zh-CN.md", "teaching-evaluation.md")
+             .replace("/docs/exams.en.md", "/docs/exams.md")
              .replace(f"/code-trail/?lang={language}", "/code-trail/") for u in all_ext[name]}
 
 
 def localized_asset(path, language):
-    return re.sub(rf"^(assets/projects/codetrail-(?:project-)?){language}-", r"\1", path)
+    return re.sub(rf"^(assets/projects/codetrail-(?:project-|written-)?){language}-", r"\1", path)
 
 
 diff = localized_links(READMES[0]) ^ localized_links(READMES[1])
@@ -178,10 +186,10 @@ if versions[0] != versions[1]:
     failures.append("zh/en version labels or versioned links differ")
 if tool_rows[0] != tool_rows[1]:
     failures.append("zh/en toolkit names or row order differ")
-if [localized_asset(p, "zh") for p in images[0]] != [localized_asset(p, "en") for p in images[1]]:
+if [localized_asset(p, "en") for p in images[0]] != [localized_asset(p, "zh") for p in images[1]]:
     failures.append("zh/en images differ in order or paths")
-zh_loc = all_local["README.md"] - switch
-en_loc = all_local["README.en.md"] - switch
+zh_loc = all_local[CHINESE] - switch
+en_loc = all_local[ENGLISH] - switch
 if {localized_asset(p, "zh") for p in zh_loc} != {localized_asset(p, "en") for p in en_loc}:
     failures.append(f"zh/en asset mismatch: only-zh={sorted(zh_loc - en_loc)} only-en={sorted(en_loc - zh_loc)}")
 

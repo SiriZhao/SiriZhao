@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="312" viewBox="0 0 840 312" role="img" aria-labelledby="t d">
 <title id="t">Alpha Mosaic</title>
-<desc id="d">Of 60 paired historical comparisons, the rank buffer reduced turnover in 60, increased net return in 42 and beat SPY in more windows in 20.</desc>
+<desc id="d">Of 60 paired historical comparisons, the rank buffer reduced turnover in 60, increased net annualized return in 42 and beat SPY in more windows in 20.</desc>
 <rect x="1" y="1" width="838" height="310" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
 <text x="24" y="38" fill="#225C9F" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.5">ALPHA MOSAIC   /   STRATEGY REPLAY</text>
 <g transform="translate(84 102) scale(1)"><path d="M10 12L24 24L39 9M24 24L10 37M24 24L39 37 M5 7h10v10H5z M34 4h10v10H34z M5 32h10v10H5z M34 32h10v10H34z" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
@@ -17,7 +17,7 @@
 <text x="801" y="124" fill="#225C9F" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">60 / 60</text>
 <rect x="445" y="137" width="356" height="10" rx="5" fill="#C7D8DF" stroke="none"/>
 <rect x="445" y="137" width="356.0" height="10" rx="5" fill="#225C9F" stroke="none"/>
-<text x="445" y="185" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Higher net return</text>
+<text x="445" y="185" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Higher net CAGR</text>
 <text x="801" y="185" fill="#096C70" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">42 / 60</text>
 <rect x="445" y="198" width="356" height="10" rx="5" fill="#C7D8DF" stroke="none"/>
 <rect x="445" y="198" width="249.2" height="10" rx="5" fill="#096C70" stroke="none"/>

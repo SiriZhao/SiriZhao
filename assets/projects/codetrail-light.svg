@@ -1,23 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="200" viewBox="0 0 840 200" role="img" aria-labelledby="t d">
 <title id="t">CodeTrail</title>
-<desc id="d">The route from node 0 through node 2 to node 1 costs 3. The direct edge costs 9.</desc>
+<desc id="d">Insert 7 at index 2. The values 12, 9 and 8 each move one place to the right.</desc>
 <rect x="1" y="1" width="838" height="198" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
-<text x="32" y="52" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.35">38 LANGUAGES   /   8 STUDY PLANS</text>
+<text x="32" y="52" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.25">38 LANGUAGES   /   12 STUDY PLANS</text>
 <text x="30" y="119" fill="#122C45" font-size="58" font-family="Georgia, Times New Roman, serif" font-weight="600" text-anchor="start" letter-spacing="0">CodeTrail</text>
-<text x="33" y="161" fill="#455F75" font-size="23" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">500 chapters   ·   1,320 exercises</text>
-<rect x="438" y="18" width="382" height="164" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<path d="M482 140H752m-9-7 9 7-9 7" stroke="#455F75" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
-<path d="M482 140L608 65m-12-1 12 1-4 12 M629 53L755 128m-4-12 4 12-12 1" stroke="#096C70" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="553" cy="98" r="16" fill="#FFFFFF" stroke="none" stroke-width="1"/>
-<text x="553" y="105" fill="#096C70" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">1</text>
-<circle cx="705" cy="98" r="16" fill="#FFFFFF" stroke="none" stroke-width="1"/>
-<text x="705" y="105" fill="#096C70" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">2</text>
-<circle cx="629" cy="140" r="16" fill="#FFFFFF" stroke="none" stroke-width="1"/>
-<text x="629" y="147" fill="#455F75" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">9</text>
-<circle cx="482" cy="140" r="21" fill="#096C70" stroke="none" stroke-width="1"/>
-<text x="482" y="147" fill="#FFFFFF" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">0</text>
-<circle cx="776" cy="140" r="21" fill="#096C70" stroke="none" stroke-width="1"/>
-<text x="776" y="147" fill="#FFFFFF" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">1</text>
-<circle cx="629" cy="53" r="21" fill="#096C70" stroke="none" stroke-width="1"/>
-<text x="629" y="60" fill="#FFFFFF" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">2</text>
+<text x="33" y="161" fill="#455F75" font-size="23" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">944 lessons   ·   3,064 exercises</text>
+<rect x="428" y="18" width="392" height="164" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<rect x="450" y="35" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="474" y="65" fill="#455F75" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">3</text>
+<rect x="510" y="35" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="534" y="65" fill="#455F75" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">5</text>
+<rect x="570" y="35" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="594" y="65" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">8</text>
+<rect x="630" y="35" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="654" y="65" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">9</text>
+<rect x="690" y="35" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="714" y="65" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">12</text>
+<rect x="450" y="121" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="474" y="151" fill="#455F75" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">3</text>
+<rect x="510" y="121" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="534" y="151" fill="#455F75" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">5</text>
+<rect x="570" y="121" width="48" height="44" rx="8" fill="#096C70" stroke="#096C70"/>
+<text x="594" y="151" fill="#FFFFFF" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">7</text>
+<rect x="630" y="121" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="654" y="151" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">8</text>
+<rect x="690" y="121" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="714" y="151" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">9</text>
+<rect x="750" y="121" width="48" height="44" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="774" y="151" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">12</text>
+<path d="M594 86l55 28m-4-10 4 10-11 2" stroke="#225C9F" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M654 86l55 28m-4-10 4 10-11 2" stroke="#225C9F" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M714 86l55 28m-4-10 4 10-11 2" stroke="#225C9F" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
