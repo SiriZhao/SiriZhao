@@ -1,11 +1,13 @@
 <p align="right"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-<picture>
+<div>
+<a href="https://sirizhao.github.io/"><picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/hero-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/hero-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg">
-  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · Nanjing Agricultural University, 2025 cohort · Applied AI, software and robotics" width="100%">
-</picture>
+  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · Nanjing Agricultural University, 2025 cohort · AI Agent / Robotics / Software" width="100%">
+</picture></a>
+</div>
 
 <p align="center"><strong>Undergraduate Lifelong&nbsp;learner Interdisciplinary&nbsp;explorer Open‑source&nbsp;contributor</strong></p>
 

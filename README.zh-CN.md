@@ -1,11 +1,13 @@
 <p align="right"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
-<picture>
+<div>
+<a href="https://sirizhao.github.io/zh/"><picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/hero-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/hero-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg">
-  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · 南京农业大学 2025 级本科生 · 应用 AI、软件与机器人" width="100%">
-</picture>
+  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · 南京农业大学 2025 级本科生 · AI Agent / Robotics / Software" width="100%">
+</picture></a>
+</div>
 
 <p align="center"><strong>本科生·持续学习者·跨学科探索者·开源贡献者</strong></p>
 

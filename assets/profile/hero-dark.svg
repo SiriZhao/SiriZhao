@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="272" viewBox="0 0 960 272" role="img" aria-labelledby="t d">
 <title id="t">Siri Zhao</title>
-<desc id="d">Nanjing Agricultural University, 2025 cohort. Applied AI, software systems and robotics.</desc>
+<desc id="d">Nanjing Agricultural University, 2025 cohort. AI Agent, Robotics and Software.</desc>
 <rect x="1" y="1" width="958" height="270" rx="18" fill="#101F30" stroke="#334C61"/>
 <linearGradient id="signal" x1="0" x2="1"><stop stop-color="#72D4CE"/><stop offset="1" stop-color="#90BFFF"/></linearGradient>
 <g transform="translate(728 133) scale(1)">
@@ -171,6 +171,6 @@
 </g>
 <text x="44" y="43" fill="#72D4CE" font-size="17" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.7">NANJING AGRICULTURAL UNIVERSITY</text>
 <text x="40" y="151" fill="#F3F7FB" font-size="89" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="-4">Siri Zhao</text>
-<text x="44" y="204" fill="#90BFFF" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">Applied AI  /  Software  /  Robotics</text>
+<text x="44" y="204" fill="#90BFFF" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">AI Agent  /  Robotics  /  Software</text>
 <text x="44" y="242" fill="#B0C7D8" font-size="18" font-family="Consolas, Menlo, monospace" font-weight="500" text-anchor="start" letter-spacing="1">UNDERGRADUATE  ·  2025 COHORT</text>
 </svg>

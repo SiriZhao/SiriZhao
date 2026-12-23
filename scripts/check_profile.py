@@ -104,6 +104,11 @@ def check_page(text: str, lang: int) -> list[str]:
     if READMES[1 - lang] not in all_local[name]:
         failures.append(f"{name}: missing language switch")
     pictures = re.findall(r"<picture>(.*?)</picture>", text, re.S)
+    home = ("https://sirizhao.github.io/", "https://sirizhao.github.io/zh/")[lang]
+    # Use a block wrapper so GFM keeps the multiline picture inside its link.
+    if (not pictures or f'<div>\n<a href="{home}"><picture>{pictures[0]}</picture></a>\n</div>' not in text
+            or "AI Agent / Robotics / Software" not in pictures[0]):
+        failures.append(f"{name}: expected a linked, localized portfolio banner with the current keywords")
     if not pictures or len(pictures) != text.count("<img "):
         failures.append(f"{name}: expected paired pictures")
     for block in pictures:
@@ -171,6 +176,7 @@ if not {ENGLISH, CHINESE} <= all_local[LEGACY]:
 def localized_links(name):
     language = "en" if name == ENGLISH else "zh"
     return {u.replace("teaching-evaluation.zh-CN.md", "teaching-evaluation.md")
+             .replace("https://sirizhao.github.io/zh/", "https://sirizhao.github.io/")
              .replace("/docs/exams.en.md", "/docs/exams.md")
              .replace(f"/code-trail/?lang={language}", "/code-trail/") for u in all_ext[name]}
 

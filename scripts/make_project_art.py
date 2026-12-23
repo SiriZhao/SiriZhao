@@ -80,12 +80,12 @@ def hero(p, narrow=False):
                     p["teal"], 14 if narrow else 17, 650, track=.4 if narrow else 1.7),
               label(left - 4, 109 if narrow else 151, "Siri Zhao", p["ink"],
                     60 if narrow else 89, 700, track=-2.6 if narrow else -4),
-              label(left, 149 if narrow else 204, "Applied AI  /  Software  /  Robotics", p["blue"],
+              label(left, 149 if narrow else 204, "AI Agent  /  Robotics  /  Software", p["blue"],
                     17 if narrow else 27, 600),
               label(left, 181 if narrow else 242, "UNDERGRADUATE  ·  2025 COHORT",
                     p["soft"], 15 if narrow else 18, 500, font=MONO, track=1)])
     return svg("Siri Zhao", "Nanjing Agricultural University, 2025 cohort. "
-               "Applied AI, software systems and robotics.", w, h, a, p)
+               "AI Agent, Robotics and Software.", w, h, a, p)
 
 
 
