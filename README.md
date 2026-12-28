@@ -11,13 +11,13 @@
 
 <p align="center"><strong>Undergraduate Lifelong&nbsp;learner Interdisciplinary&nbsp;explorer Open‑source&nbsp;contributor</strong></p>
 
-<p align="center"><a href="#user-content-featured-projects">Projects</a>&nbsp;·&nbsp;<a href="#user-content-02--pestmotion">Research</a>&nbsp;·&nbsp;<a href="#user-content-technical-toolkit">Toolkit</a>&nbsp;·&nbsp;<a href="#user-content-open-source-contributions">Open source</a> <a href="#user-content-areas-of-interest">Interests</a>&nbsp;·&nbsp;<a href="#user-content-connect">Contact</a></p>
+<p align="center"><a href="#user-content-featured-projects">Projects</a>&nbsp;·&nbsp;<a href="#user-content-02--pestmotion">Research</a>&nbsp;·&nbsp;<a href="#user-content-technical-toolkit">Toolkit</a>&nbsp;·&nbsp;<a href="#user-content-open-source-contributions">Open source</a>&nbsp;·&nbsp;<a href="#user-content-areas-of-interest">Interests</a>&nbsp;·&nbsp;<a href="#user-content-connect">Contact</a></p>
 
 ## About me
 
 I'm **Siri Zhao**, an undergraduate at **Nanjing Agricultural University** (2025 cohort). I major in **Agronomy** and minor in **Computer Science and Technology**.
 
-I build tools I wish I had in class. I built **CleanText Studio** to keep the equations in my lab notes editable in Word. With **CodeTrail**, I can change the input to an algorithm and step through the result.
+I build tools I wish I had in class. **CleanText Studio** lets me keep editing the equations in my lab notes after I export them to Word. In **CodeTrail**, I can change the input to an algorithm and see exactly which step takes a different turn.
 
 My undergraduate research brings together **computer vision, embedded computing and robotics**. In **PestMotion**, I study how a robot can predict where a target will be by the time it can respond. I’m also interested in how AI agents can test competing ideas against the same evidence.
 
