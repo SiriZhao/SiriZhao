@@ -11,13 +11,13 @@
 
 <p align="center"><strong>本科生·持续学习者·跨学科探索者·开源贡献者</strong></p>
 
-<p align="center"><a href="#代表项目">项目</a> · <a href="#02--pestmotion">科研</a> · <a href="#技术与工具">技术栈</a> · <a href="#探索方向">兴趣</a> · <a href="#联系与交流">联系</a></p>
+<p align="center"><a href="#代表项目">项目</a> · <a href="#02--pestmotion">科研</a> · <a href="#技术与工具">技术栈</a> · <a href="#开源贡献">开源贡献</a> · <a href="#探索方向">兴趣</a> · <a href="#联系与交流">联系</a></p>
 
 ## 关于我
 
 我是 **Siri Zhao**，南京农业大学 **2025 级本科生**，主修**农学**，辅修**计算机科学与技术**。
 
-我的开源项目大多源于学习中的小麻烦。整理实验笔记时，我想把公式带进 Word 里接着改，于是有了 **CleanText Studio**。学算法时，我想看看换一组输入会影响哪一步，就做了 **CodeTrail**。
+我做的工具，大多是自己上课时想用的。整理实验笔记时，我想把公式带进 Word 里接着改，于是有了 **CleanText Studio**。学算法时，我想看看换一组输入会影响哪一步，就做了 **CodeTrail**。
 
 从相机拍下画面到机器人做出反应，目标已经移动了多远？在本科科研项目 **PestMotion** 里，我结合**计算机视觉和嵌入式计算**来研究这个问题。我也对多智能体协作感兴趣，尤其想看不同的智能体怎样用同一份数据检验各自的猜想。
 
@@ -25,8 +25,8 @@
 
 01 [**CleanText Studio**](#01--cleantext-studio) · 智能文档 · v3.5.0<br>
 02 [**PestMotion**](#02--pestmotion) · 运动预测与机器人<br>
-03 [**CodeTrail**](#03--codetrail) · 编程与备考 · v2.1.0<br>
-04 [**Alpha Mosaic**](#04--alpha-mosaic) · 智能体量化研究 · v0.6.0<br>
+03 [**CodeTrail**](#03--codetrail) · 编程与备考 · v2.2.0<br>
+04 [**Alpha Mosaic**](#04--alpha-mosaic) · 智能体量化研究 · v0.8.0<br>
 05 [**RecallForge Skill**](#05--recallforge-skill) · 交互式学习 · v3.0.0
 
 ### 01 · CleanText Studio
@@ -56,6 +56,7 @@
 
 - **桌面与浏览器** 两端共用一套支持 12 种语言的 React 19 界面。桌面端的 Tauri 2 宿主通过 JSON Lines 把任务发给 Python sidecar，由它调用 Rust 原生库。浏览器端则把同一套扫描器编译成 WebAssembly，放进 Web Worker 运行。
 - **结构转换与自动化** 引擎把 Markdown 语法树和 Word 的 OMML 公式映射到文档树中，保留分式、上下标等结构。脚本和智能体可以通过命令行工具 `cts` 或本地 MCP 服务 `cts-mcp` 调用这套引擎。
+- **正在打磨的细节** 导出到 Word 时，像 8 cm² 这样的测量值应该和前后的文字排在一起。这是我在 [v3.5.1](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/release/v3.5.1.zh-CN.md) 中着手改进的地方。
 - **净文 v2.0.0** 支持本地历史记录与 Word 导出。[小程序码](assets/projects/cleantext-wechat-code.webp) · [功能一览](assets/projects/cleantext-wechat-features.webp) · [版本信息](assets/projects/cleantext-wechat-about.webp)
 - **Anna Edition** 通过 Executa 接入文件服务和模型能力，支持 DOCX 导入、结构整理与导出，已提交应用商店审核。
 
@@ -64,7 +65,7 @@
   <img src="assets/projects/cleantext-architecture-light.svg" alt="桌面端的 Python 引擎调用 Rust 原生表格扫描器，Web Worker 加载同一份 Rust 源码编译的 WebAssembly 模块" width="100%">
 </picture>
 
-[结构内核](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/architecture/structure-core.md) · [CLI 与 MCP](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/AUTOMATION.md) · [Rust 源码](https://github.com/SiriZhao/CleanText-Studio/blob/main/engine/src/lib.rs)
+[结构内核](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/docs/architecture/structure-core.md) · [CLI 与 MCP](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/AUTOMATION.md) · [Rust 源码](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/engine/src/lib.rs)
 
 </details>
 
@@ -85,7 +86,7 @@
 
 我先把来自不同设备的检测结果按时间戳对齐，再判断相邻帧里的检测框对应哪条轨迹。检测框偶尔抖动时，Kalman 滤波器会结合历史轨迹和新观测，更新每个目标的位置和速度。
 
-转弯最能看出模型之间的差别。我把同一段录像分别交给匀速模型和交互多模型（IMM）估计器，分段比较直行、加速和转弯时的误差，再把预测时间拉长，看两种方法各自在什么时候更准。
+实时检测和录像回放现在共用同一套跟踪与预测流程。我常把目标转弯的片段单独拎出来，将预测位置和随后观测到的位置对齐，看看预测到多远时，匀速模型和交互多模型（IMM）估计器的误差开始拉开。
 
 <details>
 <summary>算法实验 · 身份关联、模型选择与预测校准</summary>
@@ -100,7 +101,7 @@
 
 #### Vision · 从相机到边缘计算平台
 
-第一阶段，我们把运行 CanMV 的 **Kendryte K230** 视觉端接到了主机工作台上。主机用 OpenCV 处理图像，接收 YOLO 检测结果。我正在研究 **NVIDIA Jetson Orin NX** 上的处理延迟，分别测量图像采集、传输和推理的耗时。
+第一阶段，我们把运行 CanMV 的 **Kendryte K230** 视觉端接到了主机工作台上。主机用 OpenCV 处理图像，接收 YOLO 检测结果。在 **NVIDIA Jetson Orin NX** 上，我沿着同一帧画面，分别记录采集、传输、解码和推理的耗时。遇到丢帧或断线重连，就能顺着时间戳找到延迟积在哪一段。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-studio-dark.png">
@@ -121,7 +122,7 @@
 
 #### Robotics · 建图、定位与导航
 
-在机器人工作台里，选中一条预测轨迹，就能按目标编号和时间戳回看对应的画面。我想进一步弄清，怎样把图像上的一串坐标变成规划模块能用的轨迹。
+在机器人工作台里，点选一条预测轨迹就能回看对应的画面。做软件在环实验时，我通过 ROS 2 和 DDS 回放不同预测时距下的轨迹，给部分消息加上延迟，再观察接收端怎样恢复到最新状态。
 
 **团队仿真** 在 ROS 2 Jazzy 和 Gazebo Harmonic 里，我们用扩展卡尔曼滤波器融合车轮里程计和惯性测量数据，用 SLAM Toolbox 建图。重新载入地图后，机器人通过 AMCL 找回自己的位置，再由 Nav2 引导到达目标。我们还在二维栅格里研究了 A* 寻路、作物行间巡检和动态避障。
 
@@ -129,9 +130,9 @@
 
 ### 03 · CodeTrail
 
-**码途 · 在浏览器里学编程、练算法、做模拟卷** · `v2.1.0`
+**码途 · 在浏览器里学编程、练算法、做模拟卷** · `v2.2.0`
 
-打开码途，既能写代码、看算法一步步运行，也能拿纸笔演算。课程涵盖 **38 门语言**、HTML 与 CSS 实作，以及数据结构与算法。除了 **944 节课和 3,064 道练习**，新版还加入了 **166 套中英文模拟卷**，可以在线答题，也能打印出来做。
+学算法时，我喜欢改几行代码，看看结果从哪一步开始变。码途把编辑器、运行结果和算法演示放在一起，现有 **41 个科目、944 节课、3,064 道练习和 166 套模拟卷**。这次还为中英文各写了 **18 篇图解**，配了一本可以打印的练习册。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
@@ -140,7 +141,7 @@
 
 把 `7` 插到顺序表 `[3, 5, 8, 9, 12]` 的下标 2 处，究竟要移动几个元素？下面这份答卷写对了最终顺序，却把表长当成了移动次数。码途逐步给分，点开就能看出那 3 分丢在了哪里。
 
-[打开码途](https://sirizhao.github.io/code-trail/?lang=zh) · [试做这道插入题](https://sirizhao.github.io/code-trail/?lang=zh#/exams/dsa?task=pen-dsa-insert) · [模拟卷目录](https://github.com/SiriZhao/code-trail/blob/v2.1.0/docs/exams.md) · [源码](https://github.com/SiriZhao/code-trail)
+[打开码途](https://sirizhao.github.io/code-trail/?lang=zh) · [试做这道插入题](https://sirizhao.github.io/code-trail/?lang=zh#/exams/dsa?task=pen-dsa-insert) · [编程图解](https://sirizhao.github.io/code-trail/guides/) · [项目仓库](https://github.com/SiriZhao/code-trail)
 
 <details>
 <summary>查看 7 分答卷与逐步解析</summary>
@@ -150,7 +151,7 @@
   <img src="assets/projects/codetrail-written-zh-light.png" alt="第一步得 3 分，最后的顺序得 4 分。第二步填了表长 5，实际需要移动 3 个元素。" width="100%">
 </picture>
 
-表里有 5 个数，前两个不用动。从后往前依次挪动 12、9 和 8，就腾出了放 7 的位置。这类可以逐步批改的纸笔题共有 **552 道**。
+表里有 5 个数，前两个不用动。从后往前依次挪动 12、9 和 8，就腾出了放 7 的位置。
 
 扫一下 A4 试卷上的二维码，浏览器就会用卷面语言打开同一套题。每套卷子单独保存草稿，交卷后，作答过但没拿满分的题会自动进入错题本。
 
@@ -166,7 +167,7 @@
   <img src="assets/projects/codetrail-zh-light.png" alt="推演到第 5 步，经节点 2 中转，到达节点 1 的费用从 9 降至 3。" width="100%">
 </picture>
 
-- **课程与练习** 12 套学习计划把课程和练习串在一起。题库里的 1,924 道编程和 SQL 题配有 14,122 组输入输出用例。实际输出和预期有出入时，编辑器会标出第一个不同的字符。
+- **课程与练习** 12 套学习计划把课程和练习串在一起。实际输出和预期有出入时，编辑器会标出第一个不同的字符。
 - **浏览器运行时** 前端用 React 19、TypeScript 和 Vite，按需加载编辑器和运行环境。八种语言能在浏览器里直接运行。C 代码用 xcc-wasm 编译，Python 使用 WebAssembly 版 CPython，程序在 Web Worker 中执行。
 
 <picture>
@@ -174,35 +175,35 @@
   <img src="assets/projects/codetrail-project-zh-light.png" alt="Python 姓名牌练习，代码编辑器旁显示六组测试的运行结果。" width="100%">
 </picture>
 
-[做一张姓名牌](https://sirizhao.github.io/code-trail/?lang=zh#/practice/project-python-badge) · [练习「最省的车票」](https://sirizhao.github.io/code-trail/?lang=zh#/practice/dsa-dijkstra) · [系统设计](https://github.com/SiriZhao/code-trail/blob/v2.1.0/docs/architecture.md) · [运行时](https://github.com/SiriZhao/code-trail/blob/v2.1.0/docs/runtime.md) · [下载 v2.1.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.1.0)
+[做一张姓名牌](https://sirizhao.github.io/code-trail/?lang=zh#/practice/project-python-badge) · [练习「最省的车票」](https://sirizhao.github.io/code-trail/?lang=zh#/practice/dsa-dijkstra) · [模拟卷目录](https://github.com/SiriZhao/code-trail/blob/showcase/subjects-zh.md) · [练习册 (PDF)](https://sirizhao.github.io/code-trail/worksheets/zh.pdf) · [下载 v2.2.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.2.0)
 
 </details>
 
 ### 04 · Alpha Mosaic
 
-**面向 AI 智能体的量化研究工作台** · `v0.6.0`
+**用智能体做量化研究** · `v0.8.0`
 
-一只股票从第十名掉到第十一名，值得为此换一次仓吗？我给排名留了一点余地，让原来持有、排名稍有回落的股票也有机会留下来。做了 **60 组历史对照**，加入排名缓冲后，每组换手率都降低了。其中 **42 组**的年化净收益率提高，**20 组**跑赢基准 SPY 的时间窗口更多了。
+一套策略能跑赢指数，有多少功劳算在一只股票头上？我重跑了 **2015 至 2025 年**的历史回测，第二次选股时把英伟达剔除，基准指数保持原样。与标普 500 全收益指数相比，策略的年化收益从**领先 0.56 个百分点**变成了**落后 0.28 个百分点**。
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/projects/alpha-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-dark.svg">
-  <img src="assets/projects/alpha-architecture-light.svg" alt="一个 Agent Skill 连接 10 个 MCP 工具。加入排名缓冲后，60 组历史对照中有 60 组换手降低、42 组年化净收益率提高、20 组跑赢 SPY 的窗口数增加。" width="100%">
+  <img src="assets/projects/alpha-architecture-light.svg" alt="6 个 Agent Skills 通过 3 个 MCP 服务调用研究、证据核验和实验工具，分别为 10、4 和 14 个。剔除英伟达后，策略相对指数的年化收益从领先 0.56 个百分点变为落后 0.28 个百分点。" width="100%">
 </picture>
 
-Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill** 和 **10 个本地 MCP 工具**。一个智能体提出选股规则，另一个就能用同一份数据重跑实验。工具可以把价格走势和 10-K 年报中的盈利数据结合起来，也能固定一组模拟持仓，跟踪接下来 63 个交易日的表现。
+我把研究流程整理成了 **6 个 Agent Skills**。一个智能体跑回测，另一个核对数据和交易成本，还可以让第三个换个假设再算一遍。它们通过 3 个本地 MCP 服务调用 **28 个工具**。
 
-[交互对照](https://sirizhao.github.io/alpha-mosaic/#selection) · [选股实验](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/docs/reference/selection-study.md) · [源码](https://github.com/SiriZhao/alpha-mosaic) · [下载 v0.6.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.6.0)
+[交互回测](https://sirizhao.github.io/alpha-mosaic/zh/#stress) · [实验方法与结果](https://github.com/SiriZhao/alpha-mosaic/blob/main/docs/reference/nvda-stress.md) · [源码](https://github.com/SiriZhao/alpha-mosaic) · [下载 v0.8.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.8.0)
 
 <details>
-<summary>智能体如何分工、复用数据、比较策略</summary>
+<summary>智能体怎样接着同一次实验往下做</summary>
 
-- **研究分工** 宿主把提出假设和复查结果分给不同的智能体。CLI 和 MCP 共用 `ApplicationService`，由同一套程序对齐数据、计算风险、重放策略。
-- **配对实验** 固定股票池、起点和成本，对比有无排名缓冲的两次回放。在另一组[滑点实验](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/docs/research-walkthrough.md)中，`research_scenario` 用同一份 502 个交易日的快照，逐个窗口计算成交价变化对收益的影响。
-- **研究笔记** 用 `research_note` 保存观点、依据和反例，下一次通过 `research_recall` 找回笔记，对照新的观察继续研究。
+- **发起研究** 在 Codex、Claude Code 或 OpenCode 中跑完一次研究，就能把 `run_id` 交给另一个智能体。命令行和 MCP 服务共用 `ApplicationService`，按同一套规则计算持仓、成交和费用。
+- **核对证据** 对照两次运行的数据指纹、信息截止日、代码版本和成本假设。英伟达这组实验覆盖 2,766 个交易日，单边交易成本设为 15 个基点。
+- **设计实验** 智能体登记数据集，保存实验方案，再交给本地队列运行。从报告里的结果可以一路查回当初的方案。
 
-[架构](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/ARCHITECTURE.md) · [Skill](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/skills/alphamosaic/SKILL.md) · [情景对照实现](https://github.com/SiriZhao/alpha-mosaic/blob/v0.6.0/src/alphamosaic/core/agent_evidence.py)
+[智能体工作流与 MCP 工具](https://github.com/SiriZhao/alpha-mosaic/blob/v0.8.0/docs/agent-suite.md)
 
 </details>
 
@@ -240,11 +241,12 @@ Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill** 和 **10 个本地
 | **应用 AI** | `LLM APIs` `llama.cpp` `GGUF`<br>在 CleanText 里用本地或云端模型润色文章，对照原文逐处看改动。 |
 | **智能体** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>让 Alpha Mosaic 的智能体共享研究快照，用结构化记录帮 RecallForge 跨会话续学。 |
 | **视觉** | `OpenCV` `YOLO` `Kalman` `IMM`<br>回放同一段录像，找出跟踪器丢失目标的时刻，比较不同预测时距下的轨迹误差。 |
-| **边缘** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `UART` `RTSP` `GStreamer`<br>对齐视频帧与检测结果，分段测量采集、传输和推理耗时。 |
-| **机器人** | `ROS 2 Jazzy` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>在团队仿真中融合里程计和惯性数据，研究定位与导航。 |
+| **边缘** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `UART` `RTSP` `GStreamer`<br>对齐视频帧与检测结果，分段测量采集、传输、解码和推理耗时。 |
+| **机器人** | `ROS 2 Jazzy` `DDS` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>在团队仿真中融合里程计和惯性数据，研究定位与导航。 |
 | **软件** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `Web Workers` `WebAssembly`<br>把同一份 Rust 解析器代码编译成桌面原生库和浏览器模块，供 CleanText 两端共用。 |
 | **文档** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>在 Markdown 和 Word 之间转换笔记，保留表格结构和可编辑公式。 |
 | **数据** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>按披露时间把 10-K 年报和行情对齐，比较不同策略的换手率、回撤和收益。 |
+| **代码保护** | `JavaScript` `SHA-256`<br>码途发布时会混淆内部标识符，核对处理前后的评分结果，并为下载包提供校验值。我也在学习离线应用中的代码加密与密钥管理。 |
 | **DevOps** | `Git` `GitHub Actions` `Docker` `pytest` `Vitest` `Playwright` `Ruff` `Pyright`<br>用 Shell 和 PowerShell 脚本串起回归测试、浏览器检查和跨平台构建。 |
 
 ## 探索方向
@@ -285,7 +287,15 @@ Codex、Claude Code 和 OpenCode 共用一个 **Agent Skill** 和 **10 个本地
 - [**RecallForge AI**](https://github.com/SiriZhao/recallforge-ai) · 把 PDF、课件和扫描件整理成模拟题和 Anki 卡片，复习时能找回原文所在的页码或幻灯片。[v0.6.0](https://github.com/SiriZhao/recallforge-ai/releases/tag/v0.6.0)
 - [**Meridian Alpha**](https://github.com/SiriZhao/meridian-alpha) · 用 SQLite 保存模拟组合的账本，回看某次决策时，也能查到当天的行情与风险检查结果。
 
-## 开源与协作
+## 开源贡献
+
+**CC Switch · 千问 Token Plan 额度查询** · [PR #11056](https://github.com/farion1231/cc-switch/pull/11056)
+
+[有位用户提到](https://github.com/farion1231/cc-switch/issues/7484)，想在 CC Switch 里直接看千问套餐还剩多少额度。我提交的改动把剩余额度、重置倒计时和刷新按钮放到了供应商卡片上。
+
+如果第一次查询还没结束，用户就把密钥从 A 换成 B，又换回 A，卡片该显示哪次的结果？我给每次切换都标上版本号，让卡片能分清两次查询 A 的结果，显示最新的额度。
+
+## 交流与合作
 
 我期待参与应用 AI、软件系统、计算机视觉、嵌入式和机器人方向的科研合作与实习。如果你用过这里的项目，也欢迎聊聊你拿它做了什么，哪里还可以改进。
 

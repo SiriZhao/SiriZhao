@@ -1,27 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="460" viewBox="0 0 468 460" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="574" viewBox="0 0 468 574" role="img" aria-labelledby="t d">
 <title id="t">Alpha Mosaic</title>
-<desc id="d">Of 60 paired historical comparisons, the rank buffer reduced turnover in 60, increased net annualized return in 42 and beat SPY in more windows in 20.</desc>
-<rect x="1" y="1" width="466" height="458" rx="18" fill="#101F30" stroke="#334C61"/>
-<text x="24" y="38" fill="#90BFFF" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.5">ALPHA MOSAIC   /   STRATEGY REPLAY</text>
-<g transform="translate(84 61) scale(1)"><path d="M10 12L24 24L39 9M24 24L10 37M24 24L39 37 M5 7h10v10H5z M34 4h10v10H34z M5 32h10v10H5z M34 32h10v10H34z" stroke="#90BFFF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="108" y="142" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Agent Skill</text>
-<text x="108" y="178" fill="#B0C7D8" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">10 MCP tools</text>
-<g transform="translate(327 61) scale(1)"><path d="M8 4H30L40 14V44H8Z M29 5V15H39 M15 34V28M23 34V21M31 34V25" stroke="#90BFFF" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="351" y="142" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Rank buffer</text>
-<text x="351" y="178" fill="#B0C7D8" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">60 pairs</text>
-<path d="M190 123h71m-8-8 8 8-8 8" stroke="#90BFFF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="20" y="201" width="428" height="237" rx="13" fill="#192D41" stroke="#334C61"/>
-<text x="39" y="233" fill="#B0C7D8" font-size="17" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.2">HISTORICAL COMPARISONS</text>
-<text x="39" y="270" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Lower turnover</text>
-<text x="429" y="270" fill="#90BFFF" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">60 / 60</text>
-<rect x="39" y="283" width="390" height="10" rx="5" fill="#334C61" stroke="none"/>
-<rect x="39" y="283" width="390.0" height="10" rx="5" fill="#90BFFF" stroke="none"/>
-<text x="39" y="331" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Higher net CAGR</text>
-<text x="429" y="331" fill="#72D4CE" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">42 / 60</text>
-<rect x="39" y="344" width="390" height="10" rx="5" fill="#334C61" stroke="none"/>
-<rect x="39" y="344" width="273.0" height="10" rx="5" fill="#72D4CE" stroke="none"/>
-<text x="39" y="392" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">More wins vs. SPY</text>
-<text x="429" y="392" fill="#99D9AF" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">20 / 60</text>
-<rect x="39" y="405" width="390" height="10" rx="5" fill="#334C61" stroke="none"/>
-<rect x="39" y="405" width="130.0" height="10" rx="5" fill="#99D9AF" stroke="none"/>
+<desc id="d">Six Skills use 28 tools across three local MCP servers (Research 10, Evidence 4, Lab 14). In the 2015–2025 backtest at 15 bp per side, the net CAGR gap versus SPTR was +0.56 percentage points at baseline and −0.28 after excluding NVDA.</desc>
+<rect x="1" y="1" width="466" height="572" rx="18" fill="#101F30" stroke="#334C61"/>
+<text x="24" y="38" fill="#90BFFF" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.5">ALPHA MOSAIC   /   AGENT RESEARCH</text>
+<rect x="22" y="58" width="424" height="242" rx="13" fill="#192D41" stroke="#334C61"/>
+<text x="44" y="99" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">6 Skills</text>
+<path d="M148 90h40m-8-8 8 8-8 8" stroke="#90BFFF" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="210" y="99" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">3 MCP servers</text>
+<text x="44" y="131" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Local servers</text>
+<text x="424" y="131" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">28 tools</text>
+<path d="M44 146h380" stroke="#334C61" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="44" y="179" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Research</text>
+<text x="424" y="179" fill="#90BFFF" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">10</text>
+<rect x="164" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="179" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="194" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="209" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="224" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="239" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="254" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="269" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="284" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<rect x="299" y="163" width="11" height="18" rx="3" fill="#90BFFF" stroke="none"/>
+<text x="44" y="223" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Evidence</text>
+<text x="424" y="223" fill="#72D4CE" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">4</text>
+<rect x="164" y="207" width="11" height="18" rx="3" fill="#72D4CE" stroke="none"/>
+<rect x="179" y="207" width="11" height="18" rx="3" fill="#72D4CE" stroke="none"/>
+<rect x="194" y="207" width="11" height="18" rx="3" fill="#72D4CE" stroke="none"/>
+<rect x="209" y="207" width="11" height="18" rx="3" fill="#72D4CE" stroke="none"/>
+<text x="44" y="267" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Lab</text>
+<text x="424" y="267" fill="#99D9AF" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">14</text>
+<rect x="164" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="179" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="194" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="209" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="224" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="239" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="254" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="269" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="284" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="299" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="314" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="329" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="344" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="359" y="251" width="11" height="18" rx="3" fill="#99D9AF" stroke="none"/>
+<rect x="22" y="313" width="424" height="242" rx="13" fill="#192D41" stroke="#334C61"/>
+<text x="44" y="354" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Net CAGR vs. SPTR</text>
+<text x="44" y="386" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Backtest  ·  2015–2025  ·  15 bp per side</text>
+<path d="M44 401h380" stroke="#334C61" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="44" y="436" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Baseline</text>
+<text x="424" y="436" fill="#72D4CE" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+0.56 pp</text>
+<path d="M44 457h380" stroke="#334C61" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="188" y="450" width="210" height="14" rx="5" fill="#72D4CE" stroke="none"/>
+<path d="M188 446v22" stroke="#F3F7FB" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="44" y="502" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Excluding NVDA</text>
+<text x="424" y="502" fill="#F0C581" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">−0.28 pp</text>
+<path d="M44 523h380" stroke="#334C61" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="83" y="516" width="105" height="14" rx="5" fill="#F0C581" stroke="none"/>
+<path d="M188 512v22" stroke="#F3F7FB" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

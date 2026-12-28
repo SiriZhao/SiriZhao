@@ -210,33 +210,47 @@ def pestmotion(p, narrow=False):
 
 
 def alpha(p, narrow=False):
-    """Paired historical replays in Alpha Mosaic v0.6.0, docs/reference/selection-study.md."""
-    w, h = (468, 460) if narrow else (840, 312)
-    key = p["blue"]
-    a = [label(24, 38, "ALPHA MOSAIC   /   STRATEGY REPLAY", key, 18, 650, track=1.5)]
-    for x, symbol, name, caption in [(108, "network", "Agent Skill", "10 MCP tools"),
-                                     (351 if narrow else 321, "report", "Rank buffer", "60 pairs")]:
-        y = 61 if narrow else 102
-        a.extend([glyph(symbol, x - 24, y, key),
-                  label(x, y + 81, name, p["ink"], 26, 650, "middle"),
-                  label(x, y + 117, caption, p["soft"], 22, 500, "middle")])
-    a.append(path("M190 123h71m-8-8 8 8-8 8" if narrow else "M183 164h64m-8-8 8 8-8 8", key))
-    left, top = (20, 201) if narrow else (426, 55)
-    if not narrow:
-        a.append(path("M395 164h22m-8-8 8 8-8 8", key))
-    width = w - left - 20
-    a.extend([rect(left, top, width, 237, p["panel"], p["line"]),
-              label(left + 19, top + 32, "HISTORICAL COMPARISONS", p["soft"], 17, 650, track=1.2)])
-    results = [("Lower turnover", 60, key), ("Higher net CAGR", 42, p["teal"]),
-               ("More wins vs. SPY", 20, p["leaf"])]
-    for i, (caption, count, accent) in enumerate(results):
-        y = top + 69 + 61 * i
-        a.extend([label(left + 19, y, caption, p["ink"], 22),
-                  label(w - 39, y, f"{count} / 60", accent, 22, 650, "end", MONO),
-                  rect(left + 19, y + 13, width - 38, 10, p["line"], radius=5),
-                  rect(left + 19, y + 13, round((width - 38) * count / 60, 1), 10, accent, radius=5)])
-    return svg("Alpha Mosaic", "Of 60 paired historical comparisons, the rank buffer reduced turnover "
-               "in 60, increased net annualized return in 42 and beat SPY in more windows in 20.", w, h, a, p)
+    """Native connector and paired backtests from docs/agent-suite.md and docs/reference/nvda-stress.csv."""
+    w, h = (468, 574) if narrow else (900, 320)
+    ink, soft, key = p["ink"], p["soft"], p["blue"]
+    a = [label(24, 38, "ALPHA MOSAIC   /   AGENT RESEARCH", key, 18, 650, track=1.5)]
+    # A tile represents one tool on the corresponding local MCP server.
+    x = 22 if narrow else 18
+    groups = [("Research", 10, key), ("Evidence", 4, p["teal"]), ("Lab", 14, p["leaf"])]
+    a.extend([rect(x, 58, 424, 242, p["panel"], p["line"]),
+              label(x + 22, 99, "6 Skills", ink, 26, 650),
+              path(f"M{x+126} 90h40m-8-8 8 8-8 8", key, 2.5),
+              label(x + 188, 99, "3 MCP servers", ink, 26, 650),
+              label(x + 22, 131, "Local servers", soft, 20),
+              label(x + 402, 131, "28 tools", soft, 20, 600, "end"),
+              path(f"M{x+22} 146h380", p["line"], 1.5)])
+    for i, (name, n, accent) in enumerate(groups):
+        y = 179 + 44 * i
+        a.extend([label(x + 22, y, name, ink, 22, 550),
+                  label(x + 402, y, str(n), accent, 23, 650, "end", MONO)])
+        for j in range(n):
+            a.append(rect(x + 142 + 15 * j, y - 16, 11, 18, accent, radius=3))
+
+    # The two bars share a zero baseline. Both runs use the same one-way costs.
+    x, y = (22, 313) if narrow else (458, 58)
+    a.extend([rect(x, y, 424, 242, p["panel"], p["line"]),
+              label(x + 22, y + 41, "Net CAGR vs. SPTR", ink, 26, 650),
+              label(x + 22, y + 73, "Backtest  ·  2015–2025  ·  15 bp per side", soft, 20),
+              path(f"M{x+22} {y+88}h380", p["line"], 1.5)])
+    zero = x + 166
+    for i, (name, gap, accent) in enumerate([("Baseline", 0.56, p["teal"]),
+                                              ("Excluding NVDA", -0.28, p["gold"])]):
+        baseline = y + 123 + 66 * i
+        length = round(abs(gap) * 375)
+        a.extend([label(x + 22, baseline, name, ink, 22, 550),
+                  label(x + 402, baseline, f"{gap:+.2f} pp".replace("-", "−"), accent, 23, 650, "end", MONO),
+                  path(f"M{x+22} {baseline+21}h380", p["line"], 1.5),
+                  rect(zero if gap > 0 else zero - length, baseline + 14, length, 14, accent, radius=5),
+                  path(f"M{zero} {baseline+10}v22", ink, 2)])
+    return svg("Alpha Mosaic", "Six Skills use 28 tools across three local MCP servers "
+               "(Research 10, Evidence 4, Lab 14). "
+               "In the 2015–2025 backtest at 15 bp per side, the net CAGR gap versus SPTR "
+               "was +0.56 percentage points at baseline and −0.28 after excluding NVDA.", w, h, a, p)
 
 
 def recall(p):
