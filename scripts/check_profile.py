@@ -32,7 +32,8 @@ SECTIONS = [
     ("About me", "关于我"), ("Featured projects", "代表项目"),
     ("Technical toolkit", "技术与工具"), ("Areas of interest", "探索方向"),
     ("Learning and engineering", "学习与工程实践"),
-    ("Other projects", "其他项目"), ("Open source and collaboration", "开源与协作"),
+    ("Other projects", "其他项目"), ("Open source contributions", "开源贡献"),
+    ("Collaboration", "交流与合作"),
     ("GitHub contributions", "GitHub 贡献"), ("Connect", "联系与交流"),
 ]
 NETWORK = "--network" in sys.argv
@@ -90,10 +91,13 @@ def check_page(text: str, lang: int) -> list[str]:
     toolkit = sections.get(SECTIONS[2][lang], "").strip().splitlines()
     rows = [re.findall(r"`([^`]+)`", row.partition("<br>")[0]) for row in toolkit[2:]]
     tool_rows.append(rows)
-    if (len(toolkit) != 12 or toolkit[1] != "| --- | --- |" or not all(rows)
+    if (len(toolkit) != 13 or toolkit[1] != "| --- | --- |" or not all(rows)
             or any(line.count("|") != 3 or not line.startswith("| **") or "<br>" not in line
                    for line in toolkit[2:])):
-        failures.append(f"{name}: expected a two-column toolkit with ten areas")
+        failures.append(f"{name}: expected a two-column toolkit with eleven areas")
+    contributions = sections.get(SECTIONS[6][lang], "")
+    if not re.search(r"https://github\.com/[\w.-]+/[\w.-]+/pull/\d+", contributions):
+        failures.append(f"{name}: missing contribution PR")
     interests = sections.get(SECTIONS[3][lang], "")
     if len(re.findall(r"^- \*\*.+?\*\*", interests, re.M)) != 9:
         failures.append(f"{name}: expected nine areas of interest")
@@ -177,7 +181,11 @@ def localized_links(name):
     language = "en" if name == ENGLISH else "zh"
     return {u.replace("teaching-evaluation.zh-CN.md", "teaching-evaluation.md")
              .replace("https://sirizhao.github.io/zh/", "https://sirizhao.github.io/")
-             .replace("/docs/exams.en.md", "/docs/exams.md")
+             .replace("/code-trail/guides/en/", "/code-trail/guides/")
+             .replace("/alpha-mosaic/zh/", "/alpha-mosaic/")
+             .replace(f"/subjects-{language}.md", "/subjects.md")
+             .replace(f"/worksheets/{language}.pdf", "/worksheets/workbook.pdf")
+             .replace(".zh-CN.md", ".en.md")
              .replace(f"/code-trail/?lang={language}", "/code-trail/") for u in all_ext[name]}
 
 
