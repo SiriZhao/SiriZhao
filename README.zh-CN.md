@@ -17,13 +17,13 @@
 
 我是 **Siri Zhao**，南京农业大学 **2025 级本科生**，主修**农学**，辅修**计算机科学与技术**。
 
-最近我花时间最多的项目是 **PestMotion**。我们在做一台能沿着作物行巡检的农业机器人。我想让它在枝叶间跟住一只移动的昆虫，哪怕虫子突然转向，或是被一片叶子挡住。
+最近我花时间最多的项目是 **PestMotion**，一台能在大豆田里自动巡检、用激光杀虫的机器人。我给它写跟踪和预测算法，研究害虫突然起跳或躲到叶片背后时，机器人怎么跟住它。
 
 我也喜欢给自己做工具。比如，把实验笔记转成 Word 后，我还想接着改里面的公式，于是写了 **CleanText Studio**。学算法时，我想把程序倒回去几步，看清哪个变量先变了。这就成了 **CodeTrail** 里可以拖动的进度条。
 
 ## 代表项目
 
-01 [**PestMotion**](#01--pestmotion) · 农业机器人 · [跳跃回放](https://sirizhao.github.io/zh/#jump)<br>
+01 [**PestMotion**](#01--pestmotion) · 大豆除虫机器人 · [跳跃回放](https://sirizhao.github.io/zh/#jump)<br>
 02 [**CleanText Studio**](#02--cleantext-studio) · 文档转换 · v3.5.0<br>
 03 [**Alpha Mosaic**](#03--alpha-mosaic) · 智能体研究 · v0.8.0<br>
 04 [**CodeTrail**](#04--codetrail) · 编程练习 · v2.2.0<br>
@@ -31,9 +31,9 @@
 
 ### 01 · PestMotion
 
-**智能农业机器人 · 本科科研**<br>第一阶段实机联调完成
+**智能大豆除虫机器人 · 本科科研**<br>第一阶段实机联调完成
 
-拍到一只虫子时，相机会记下它所在的位置。等画面传到主机、模型跑完、机器人准备动作时，它可能已经跳到了别处。我研究的是这段时间里，虫子会往哪儿走、能走多远。
+我们以 **RoboMaster 步兵战车**为基础，开发了这台智能大豆除虫机器人。自动巡检时，相机拍到的害虫可能还停在叶片上。等画面传到主机、模型处理完，它已经跳到了半空。用激光杀虫时，这一小段时间就很关键。
 
 <div>
 <a href="https://sirizhao.github.io/zh/#jump"><picture>
@@ -52,7 +52,7 @@
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-zh-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-zh-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-zh-light.svg" alt="两路相机把画面传给 Jetson，主机跟踪并预测目标位置。我在仿真里测试机器人巡检路线。" width="100%">
+  <img src="assets/profile/pestmotion-architecture-zh-light.svg" alt="基于 RoboMaster 步兵战车的智能大豆除虫机器人，具备自动巡检和激光杀虫能力。图中展示双路视觉、运动预测和机器人仿真。" width="100%">
 </picture>
 
 #### 算法 · 认准目标，预测下一步
@@ -268,7 +268,7 @@ Alpha Mosaic 让几个智能体接力做这件事。一个跑回测，一个核�
 - **计算机视觉与智能感知**　目标短暂消失后，怎样把新画面接回原来的轨迹。
 - **嵌入式系统与边缘智能**　相机和 Jetson 怎么分配计算任务，能让机器人更早拿到结果。
 - **机器人与智能装备**　把感知、预测和底盘动作放在同一条时间线上，找出机器人反应慢在哪一步。
-- **智慧农业与精准农业**　根据作物行距和叶片遮挡情况，选出更合适的巡检路线和观察角度。
+- **智慧农业与精准农业**　大豆长得越来越密，叶片相互遮挡，机器人怎样才能更早发现害虫？
 
 #### 做软件时我关心的事
 
@@ -320,6 +320,6 @@ Alpha Mosaic 让几个智能体接力做这件事。一个跑回测，一个核�
 
 我在寻找**具身智能、智能驾驶和 AI Agent** 方向的科研合作与实习。我想继续做机器人感知与控制、目标跟踪和轨迹预测，也对边缘设备上的模型部署和多智能体协作感兴趣。
 
-如果你在做机器人仿真、农业巡检，或是给智能体开发工具，欢迎来聊聊你最近在试什么。[我的简历和联系方式](https://sirizhao.github.io/zh/#resume)
+如果你也在做机器人仿真、智能植保，或是给智能体开发工具，欢迎来聊聊你最近在试什么。[我的简历和联系方式](https://sirizhao.github.io/zh/#resume)
 
 <p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">CleanText 讨论</a> · <a href="#关于我">回到开头 ↑</a></p>
