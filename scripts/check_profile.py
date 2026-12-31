@@ -115,6 +115,9 @@ def check_page(text: str, lang: int) -> list[str]:
         failures.append(f"{name}: missing language switch")
     pictures = re.findall(r"<picture>(.*?)</picture>", text, re.S)
     home = ("https://sirizhao.github.io/", "https://sirizhao.github.io/zh/")[lang]
+    for view in ("research", "identity", "route", "jump"):
+        if f"]({home}#{view})" not in research:
+            failures.append(f"{name}: missing localized demonstration link for {view}")
     # Use a block wrapper so GFM keeps the multiline picture inside its link.
     if (not pictures or f'<div>\n<a href="{home}"><picture>{pictures[0]}</picture></a>\n</div>' not in text
             or ("Robotics / AI Agents / Software", "机器人 / AI 智能体 / 软件开发")[lang] not in pictures[0]):
