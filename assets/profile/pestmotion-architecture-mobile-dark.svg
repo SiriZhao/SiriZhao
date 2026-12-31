@@ -1,57 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="528" viewBox="0 0 468 528" role="img" aria-labelledby="t d">
-<title id="t">PestMotion   /   Vision  ·  Algorithm  ·  Robotics</title>
-<desc id="d">System concept. Visual observations feed tracking and prediction. The robotics team studies mapping and navigation in simulation.</desc>
-<rect x="1" y="1" width="466" height="526" rx="18" fill="#101F30" stroke="#334C61"/>
-<text x="24" y="38" fill="#B0C7D8" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.8">PESTMOTION   /   RESEARCH MAP</text>
-<rect x="14" y="58" width="440" height="141" rx="13" fill="#192D41" stroke="#334C61"/>
-<g transform="translate(18 78)">
-<rect x="13" y="4" width="161" height="96" rx="8" fill="#101F30" stroke="#334C61"/>
-<path d="M25 27V16h12 M150 16h12v11 M25 77v11h12 M150 88h12V77" stroke="#90BFFF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M13 51h161M92 4v96" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="41" y="29" width="35" height="35" rx="2" fill="none" stroke="#90BFFF"/>
-<circle cx="58.5" cy="46.5" r="3.5" fill="#90BFFF" stroke="none" stroke-width="1"/>
-<rect x="88" y="62" width="24" height="24" rx="2" fill="none" stroke="#90BFFF"/>
-<circle cx="100.0" cy="74.0" r="3.5" fill="#90BFFF" stroke="none" stroke-width="1"/>
-<rect x="130" y="22" width="19" height="19" rx="2" fill="none" stroke="#90BFFF"/>
-<circle cx="139.5" cy="31.5" r="3.5" fill="#90BFFF" stroke="none" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="548" viewBox="0 0 468 548" role="img" aria-labelledby="t d">
+<title id="t">PestMotion   /   Agricultural robotics</title>
+<desc id="d">Two cameras supply full frames and crops. Motion forecasts span 50, 100 and 250 ms. A separate robot simulation explores routes between crop rows.</desc>
+<rect x="1" y="1" width="466" height="546" rx="18" fill="#101F30" stroke="#334C61"/>
+<text x="22" y="37" fill="#B0C7D8" font-size="16" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.1">PESTMOTION   /   AGRICULTURAL ROBOTICS</text>
+<rect x="14" y="56" width="440" height="151" rx="13" fill="#192D41" stroke="#334C61"/>
+<g transform="translate(23 76)">
+<rect x="4" y="8" width="130" height="89" rx="8" fill="#101F30" stroke="#334C61"/>
+<path d="M18 83Q18 22 101 26Q90 83 18 83Z" stroke="#99D9AF" stroke-width="1.5" fill="#99D9AF" opacity="0.14" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M12 89Q59 45 101 26M35 69L34 48M43 63L71 65M57 54L59 36" stroke="#99D9AF" stroke-width="1.6" fill="none" opacity="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M14 30V18H26M112 18h12v12M14 75v12h12" stroke="#90BFFF" stroke-width="2.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="59" y="37" width="26" height="26" rx="2" fill="none" stroke="#90BFFF"/>
+<circle cx="72" cy="50" r="3.5" fill="#72D4CE" stroke="none" stroke-width="1"/>
+<path d="M85 37L147 15" stroke="#90BFFF" stroke-width="1.5" fill="none" opacity="0.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M85 63L147 97" stroke="#90BFFF" stroke-width="1.5" fill="none" opacity="0.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="146" cy="56" r="39" fill="#192D41" stroke="#90BFFF" stroke-width="2.4"/>
+<path d="M115 70Q142 42 167 34M128 59L129 36M143 49L166 56" stroke="#99D9AF" stroke-width="2" fill="none" opacity="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M125 46v-9h9M158 37h9v9M125 66v9h9M158 75h9v-9" stroke="#72D4CE" stroke-width="2.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M134 50L157 62M134 62L157 50M138 43L154 69" stroke="#72D4CE" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="146" cy="56" r="8" fill="#72D4CE" stroke="#192D41" stroke-width="1.6"/>
+<circle cx="140" cy="47" r="4" fill="#72D4CE" stroke="none" stroke-width="1"/>
 </g>
-<text x="216" y="107" fill="#90BFFF" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Vision</text>
-<text x="216" y="142" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">K230  /  Jetson</text>
-<text x="216" y="170" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Detection frames</text>
-<rect x="14" y="215" width="440" height="141" rx="13" fill="#192D41" stroke="#334C61"/>
-<g transform="translate(18 235)">
-<path d="M8 93H180 M8 14V93" stroke="#334C61" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M86 53Q134 11 177 9Q155 44 168 77Q119 36 86 53Z" stroke="#72D4CE" stroke-width="1" fill="#72D4CE" opacity="0.13" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M8 83C31 82 64 69 86 53" stroke="#72D4CE" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M86 53Q125 27 175 43" stroke="#72D4CE" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
-<path d="M86 53L150 8" stroke="#B0C7D8" stroke-width="1.5" fill="none" opacity="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
-<circle cx="15" cy="82" r="4" fill="#192D41" stroke="#72D4CE" stroke-width="2.5"/>
-<circle cx="37" cy="77" r="4" fill="#192D41" stroke="#72D4CE" stroke-width="2.5"/>
-<circle cx="60" cy="70" r="4" fill="#192D41" stroke="#72D4CE" stroke-width="2.5"/>
-<circle cx="86" cy="53" r="4" fill="#192D41" stroke="#72D4CE" stroke-width="2.5"/>
-<circle cx="175" cy="43" r="5" fill="#72D4CE" stroke="none" stroke-width="1"/>
+<text x="223" y="109" fill="#90BFFF" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Vision</text>
+<text x="223" y="144" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Dual 1080p feeds</text>
+<text x="223" y="172" fill="#B0C7D8" font-size="19" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">K230 · Jetson Orin NX</text>
+<rect x="14" y="218" width="440" height="151" rx="13" fill="#192D41" stroke="#334C61"/>
+<g transform="translate(23 238)">
+<path d="M6 94H182 M6 9V94" stroke="#334C61" stroke-width="1.6" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M76 59Q121 6 173 12Q156 33 168 68Q128 34 76 59Z" stroke="#72D4CE" stroke-width="1" fill="#72D4CE" opacity="0.15" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M7 82C32 88 49 74 76 59" stroke="#72D4CE" stroke-width="3.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M76 59Q117 21 169 39" stroke="#72D4CE" stroke-width="3" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M76 59L157 7" stroke="#B0C7D8" stroke-width="1.5" fill="none" opacity="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<circle cx="12" cy="83" r="4" fill="#192D41" stroke="#72D4CE" stroke-width="2.4"/>
+<circle cx="33" cy="81" r="4" fill="#192D41" stroke="#72D4CE" stroke-width="2.4"/>
+<circle cx="54" cy="72" r="4" fill="#192D41" stroke="#72D4CE" stroke-width="2.4"/>
+<circle cx="76" cy="59" r="4" fill="#192D41" stroke="#72D4CE" stroke-width="2.4"/>
+<circle cx="93" cy="46" r="5.5" fill="#72D4CE" stroke="#192D41" stroke-width="1.7"/>
+<circle cx="111" cy="38" r="5.5" fill="#72D4CE" stroke="#192D41" stroke-width="1.7"/>
+<circle cx="169" cy="39" r="5.5" fill="#72D4CE" stroke="#192D41" stroke-width="1.7"/>
+<path d="M7 12Q40 20 69 46" stroke="#90BFFF" stroke-width="2.1" fill="none" opacity="0.75" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="8" cy="12" r="4" fill="#192D41" stroke="#90BFFF" stroke-width="2"/>
+<circle cx="36" cy="23" r="4" fill="#192D41" stroke="#90BFFF" stroke-width="2"/>
+<circle cx="57" cy="36" r="4" fill="#192D41" stroke="#90BFFF" stroke-width="2"/>
 </g>
-<text x="216" y="264" fill="#72D4CE" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Algorithm</text>
-<text x="216" y="299" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Multi-scale forecasts</text>
-<text x="216" y="327" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Tracking  /  IMM</text>
-<path d="M99 201v12m-5-5 5 5 5-5" stroke="#B0C7D8" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="14" y="372" width="440" height="141" rx="13" fill="#192D41" stroke="#334C61"/>
-<g transform="translate(18 392)">
-<path d="M20 88L57 15H177L140 88Z" stroke="#334C61" stroke-width="1.5" fill="#101F30" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M40 88l37-73" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M60 88l37-73" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M80 88l37-73" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M100 88l37-73" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M120 88l37-73" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M29 70h120" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M38 52h120" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M47 34h120" stroke="#334C61" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M40 88L68 33H88L69 70H89L108 33H128L109 70H129L148 33" stroke="#99D9AF" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="40" cy="88" r="5" fill="#99D9AF" stroke="none" stroke-width="1"/>
-<circle cx="148" cy="33" r="6" fill="#192D41" stroke="#99D9AF" stroke-width="3"/>
+<text x="223" y="271" fill="#72D4CE" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Algorithm</text>
+<text x="223" y="306" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Tracking &amp; prediction</text>
+<text x="223" y="334" fill="#B0C7D8" font-size="19" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">50 · 100 · 250 ms</text>
+<rect x="14" y="380" width="440" height="151" rx="13" fill="#192D41" stroke="#334C61"/>
+<g transform="translate(23 400)">
+<path d="M18 6V101" stroke="#334C61" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 14q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 36q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 58q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 80q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 102q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M62 6V101" stroke="#334C61" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M62 14q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M62 36q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M62 58q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M62 80q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M62 102q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M106 6V101" stroke="#334C61" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M106 14q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M106 36q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M106 58q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M106 80q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M106 102q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150 6V101" stroke="#334C61" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150 14q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150 36q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150 58q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150 80q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150 102q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#99D9AF" stroke-width="1.3" fill="#99D9AF" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M40 98V24Q40 4 62 4T84 24V98" stroke="#99D9AF" stroke-width="3.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M84 98Q84 111 106 111T128 95V15" stroke="#99D9AF" stroke-width="2" fill="none" opacity="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<circle cx="40" cy="98" r="4" fill="#99D9AF" stroke="none" stroke-width="1"/>
+<circle cx="128" cy="15" r="5" fill="#192D41" stroke="#99D9AF" stroke-width="2.5"/>
+<path d="M84 60L118 42Q128 60 118 78Z" stroke="#72D4CE" stroke-width="1" fill="#72D4CE" opacity="0.23" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="71" y="43" width="26" height="34" rx="6" fill="#192D41" stroke="#99D9AF"/>
+<path d="M71 49v8m0 7v8M97 49v8m0 7v8" stroke="#99D9AF" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M79 57l5 8 5-8" stroke="#99D9AF" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="106" cy="60" r="4.5" fill="#72D4CE" stroke="#192D41" stroke-width="2"/>
 </g>
-<text x="216" y="421" fill="#99D9AF" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Robotics</text>
-<text x="216" y="456" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">ROS 2  /  Gazebo</text>
-<text x="216" y="484" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Mapping  /  Nav2</text>
-<path d="M99 358v12m-5-5 5 5 5-5" stroke="#B0C7D8" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="223" y="433" fill="#99D9AF" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Robotics</text>
+<text x="223" y="468" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Crop-row simulation</text>
+<text x="223" y="496" fill="#B0C7D8" font-size="19" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">ROS 2 · Gazebo</text>
 </svg>

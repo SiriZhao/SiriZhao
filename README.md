@@ -1,4 +1,4 @@
-<p align="right"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="right"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="https://sirizhao.github.io/">Portfolio ↗</a></p>
 
 <div>
 <a href="https://sirizhao.github.io/"><picture>
@@ -19,12 +19,12 @@ I'm **Siri Zhao**, an undergraduate at **Nanjing Agricultural University** (2025
 
 I build tools I wish I had in class. **CleanText Studio** lets me keep editing the equations in my lab notes after I export them to Word. In **CodeTrail**, I can change the input to an algorithm and see exactly which step takes a different turn.
 
-My undergraduate research brings together **computer vision, embedded computing and robotics**. In **PestMotion**, I study how a robot can predict where a target will be by the time it can respond. I’m also interested in how AI agents can test competing ideas against the same evidence.
+In **PestMotion**, my undergraduate research project, I study how agricultural robots follow small, moving targets among leaves. That work brings together **computer vision, embedded systems and robotics**. I’m also interested in how AI agents can test competing ideas against the same evidence.
 
 ## Featured projects
 
 01 [**CleanText Studio**](#user-content-01--cleantext-studio) · Documents · v3.5.0<br>
-02 [**PestMotion**](#user-content-02--pestmotion) · Motion prediction<br>
+02 [**PestMotion**](#user-content-02--pestmotion) · Agricultural robotics · [Tracking demo](https://sirizhao.github.io/#identity)<br>
 03 [**CodeTrail**](#user-content-03--codetrail) · Coding practice · v2.2.0<br>
 04 [**Alpha Mosaic**](#user-content-04--alpha-mosaic) · Quant research · v0.8.0<br>
 05 [**RecallForge Skill**](#user-content-05--recallforge-skill) · AI tutoring · v3.0.0
@@ -71,62 +71,70 @@ I use **Desktop** for longer documents and **Web** for quick conversions. **Jing
 
 ### 02 · PestMotion
 
-**Undergraduate research in motion prediction and robotics** · `Phase I on-device integration complete`
+**Undergraduate research in agricultural robotics** · `Phase I on-device integration complete`
 
-A camera tells a robot where a target was. While the image travels from the camera to the processor, the target can turn, stop or slip out of view. In PestMotion, I study **how far ahead an agricultural robot can reliably predict motion**.
+Two insects disappear behind a leaf. A moment later, one emerges on each side. **Did they pass each other or turn back?** A robot inspecting a crop row needs to keep track of which insect is which, then estimate where to look when the next frame arrives.
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion estimates motion from visual detections. The team studies mapping and navigation in ROS 2 and Gazebo." width="100%">
+  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion research spans dual-camera detection, short-term motion forecasts and simulated robot navigation between crop rows." width="100%">
 </picture>
 
-#### Algorithm · Tracking a moving target
+#### Algorithm · Keeping a target’s identity through a turn
 
-I put detections from different sources on a common timeline, then match each detection to a track. A Kalman filter updates the position and velocity of each target, smoothing out small jumps in the detection boxes.
+I replay pairs of simulated trajectories and vary the gap between the targets, the sampling rate and the jitter in their detected positions. The same two dots can tell different stories. I use **IDF1** to measure how consistently the tracker keeps the right identity, then step through a close encounter to find the frame where the labels change.
 
-Live detections and recordings now go through the same tracker and predictors. I can replay a turn, line up each forecast with the observation that came in later and see how far ahead a constant-velocity model holds up against an interacting multiple model (IMM) estimator.
+I integrated multi-scale prediction into the workbench on **Jetson Orin NX**. I can now replay a sequence of detections and compare each forecast with what the camera saw a few frames later.
 
-<details>
-<summary>Tracking identities, selecting models and calibrating predictions</summary>
+[Try both paths behind the leaf](https://sirizhao.github.io/#identity) · [Explore the prediction horizon](https://sirizhao.github.io/#research)
 
-- **Keeping track of identities.** I use Mahalanobis distance to narrow down the plausible matches, then assign detections across all tracks at once. When an object reappears, I can check whether it kept its original ID.
-- **Motion models.** I compare constant velocity (CV), constant acceleration (CA) and a simplified turning model (CTRV-lite). The IMM estimator blends these motion hypotheses. An adaptive selector switches predictors as motion changes.
-- **Shadow evaluation.** Several predictors run side by side on the same observations. As new frames arrive, I compare each prediction with the position observed at that time and check how often the target falls inside the predicted interval.
-- **Multi-scale prediction.** I align irregular observations by timestamp. For each track and prediction horizon, recent errors determine the weight of each time scale. I compare the result with the constant-velocity baseline.
-- **Next experiment.** I plan to vary turn rate and transmission delay independently to separate errors caused by the motion model from errors caused by an older frame.
+**When does the forecast turn downward?**
 
-</details>
-
-#### Vision · From camera to edge computer
-
-In Phase I, we connected a **Kendryte K230 running CanMV** to the host workbench. The host processes images with OpenCV and receives YOLO detections. On the **NVIDIA Jetson Orin NX**, I follow the same frame through capture, transmission, decoding and inference. Those timestamps help me spot where delays build up after a dropped frame or a reconnect.
-
-<picture>
+<div>
+<a href="https://sirizhao.github.io/#jump"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-studio-dark.png">
-  <img src="assets/profile/pestmotion-studio-light.png" alt="PestMotion Studio replay at frame 480 with four tracked objects, motion predictions and timing measurements" width="100%">
-</picture>
+  <img src="assets/profile/pestmotion-studio-light.png" alt="An insect descends past the top of its arc. A blue trail traces its flight and three orange dots mark forecasts. The chart plots vertical position over time." width="100%">
+</picture></a>
+</div>
 
-[Watch the 12-second replay](assets/profile/pestmotion-workbench.mp4) · Follow four tracks alongside the predictions and timing data. This clip uses a general-purpose COCO detector.
+[Watch the jump and landing · 15 s](https://sirizhao.github.io/#jump) · [MP4](assets/profile/pestmotion-workbench.mp4)
+
+The blue line traces the jump. Orange dots mark the model’s forecasts 50, 100 and 250 ms ahead. On the quarter-speed replay, compare the blue line with the open circles on the chart. Each circle marks a prediction made 100 ms earlier.
 
 <details>
-<summary>Edge computing, data transport and performance diagnostics</summary>
+<summary>How I match detections and compare predictors</summary>
 
-- **Transport.** UART carries structured observations. USB, TCP and RTSP support different capture and streaming setups. Frame numbers, dimensions and timestamps help align detections with video. JSONL records support replay.
-- **Vision experiments.** I compare full-frame and cropped detections on recorded video, merge duplicate boxes and use successive observations to confirm an object before passing its image coordinates to the tracker.
-- **Deployment research.** I'm studying how to split work between on-device perception, GPU inference with CUDA and TensorRT, and host tracking under ARM64 Linux.
-- **Keeping frames current.** If the camera outruns the tracker, old frames can pile up. In my Linux capture tests, a GStreamer buffer keeps the newest frame. I track the age of the frame at prediction time alongside throughput.
+- **Association.** I use Mahalanobis distance to find plausible matches, assign detections across all tracks together and update position and velocity with a Kalman filter.
+- **Motion models.** I compare constant velocity (CV), constant acceleration (CA) and a simplified turning model (CTRV-lite). An interacting multiple model (IMM) estimator blends these hypotheses. An adaptive selector can switch predictors as the motion changes.
+- **Multi-scale prediction.** A short history picks up a sudden turn. A longer one smooths out jitter. The predictor adjusts the weights for each target and forecast horizon using recent errors.
+- **Shadow evaluation.** I run predictors side by side on the same observations, then check position error and how often later observations fall inside each prediction interval.
 
 </details>
 
-#### Robotics · Mapping and navigation
+#### Vision · Two cameras, four views
 
-In the robotics workbench I can trace a predicted path back to the frames that produced it. In software-in-the-loop experiments, I replay trajectories over ROS 2 and DDS, delay some updates and watch how the receiving node catches up as fresh predictions arrive.
+The full frame shows where an insect is on a plant. A closer crop makes small targets easier to spot. In our latest hardware tests, the **Kendryte K230** streamed two **1080p** feeds to the Jetson. For each frame, we ran detection on the full image and one crop, merged overlapping boxes and updated the track once.
 
-**Team simulations.** Using ROS 2 Jazzy and Gazebo Harmonic, we combined wheel odometry and IMU readings with an extended Kalman filter. We built a map with SLAM Toolbox, reloaded it, then used AMCL to locate the robot and Nav2 to guide it back to its goal. Separate grid simulations covered A* pathfinding, crop-row inspection and replanning around moving obstacles.
+The Windows workbench shows both feeds side by side. I can trace a box back to its source frame and use the timestamps to see where delays build up between image capture and inference.
 
-**Next steps.** I want to map observations into the robot’s coordinate frame and study how a planner can use motion forecasts. Our team plans to connect the perception computer, RoboMaster C board and chassis controller, with autonomous inspection and coordination between robots in mind.
+<details>
+<summary>From the K230 to the Jetson and back to a recorded frame</summary>
+
+- **Capture and transport.** The K230 runs CanMV and sends H.264 video over USB. I also work with UART for structured observations and TCP and RTSP for network streams.
+- **Edge inference.** The Jetson decodes each feed with NVDEC. TensorRT and CUDA Graphs run the full image and crop as a pair. I keep the tracking state separate for each camera and use OpenCV to inspect frames and YOLO detections.
+- **Replay.** I keep the original timestamps when exporting video and match the frames to JSONL records. That lets me revisit a delayed detection or compare what the two cameras saw during a turn.
+
+</details>
+
+#### Robotics · When should the robot look again?
+
+Suppose a robot predicts a target’s position 100 ms ahead. If the message takes 60 ms to reach the planner, it has 40 ms to act. In **ROS 2 and DDS** replay experiments, I pause one of two simulated streams, then compare send and receive times as the streams recover. I’m looking for gaps followed by a burst of old observations.
+
+**In simulation**, our team combined wheel odometry and IMU readings with an extended Kalman filter in Gazebo. We built a map with SLAM Toolbox, localized the robot with AMCL and used Nav2 to return to a goal. In grid simulations we used A* to study crop-row inspection and replanning around moving obstacles.
+
+**Next**, I want to map a target’s position from the image into the robot’s coordinate frame. For a crop inspection robot, I’d like to compare two choices when a leaf blocks the view — wait for the target to reappear or move to a better viewpoint. Our team plans to integrate the perception computer, RoboMaster C board and chassis controller.
 
 ### 03 · CodeTrail
 
@@ -240,9 +248,9 @@ In a [biology lesson on photosynthesis](https://github.com/SiriZhao/recallforge-
 | **Code** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>I use Python to record algorithm traces and compare solutions across languages in CodeTrail. |
 | **AI apps** | `LLM APIs` `llama.cpp` `GGUF`<br>I run writing prompts in CleanText with local and cloud models and compare the edits with the original. |
 | **Agents** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>Agents share a research snapshot in Alpha Mosaic. RecallForge saves a learner’s progress between sessions. |
-| **Vision** | `OpenCV` `YOLO` `Kalman` `IMM`<br>I replay the same footage to see where trackers lose an object and how prediction errors grow over time. |
-| **Edge** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `UART` `RTSP` `GStreamer`<br>I match detections to video frames and measure the delay through capture, transmission, decoding and inference. |
-| **Robotics** | `ROS 2 Jazzy` `DDS` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>Our team combines odometry and IMU data to study localization and navigation in simulation. |
+| **Vision** | `OpenCV` `YOLO` `Kalman` `IMM` `IDF1`<br>I replay close encounters and measure both identity continuity and forecast error. |
+| **Edge** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `NVDEC` `TensorRT` `CUDA Graphs`<br>I trace two video streams from capture through hardware decoding and detection. |
+| **Robotics** | `ROS 2 Jazzy` `DDS` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>I test message timing in replay. Our team studies localization and crop-row navigation in simulation. |
 | **Systems** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `Web Workers` `WebAssembly`<br>I compile one Rust parser for both the desktop and browser editions of CleanText. |
 | **Docs** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>I preserve table structure and editable equations when moving notes between Markdown and Word. |
 | **Data** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>I align 10-K filings with market prices by filing date and compare turnover, drawdowns and returns. |
@@ -291,7 +299,7 @@ I write down what the software should do before I build it. I use AI tools to fi
 
 **CC Switch · Qwen Token Plan** · [PR #11056](https://github.com/farion1231/cc-switch/pull/11056)
 
-A [user asked](https://github.com/farion1231/cc-switch/issues/7484) to see how much of their plan was left without leaving CC Switch. I submitted a change that puts the remaining quota, time until reset and a refresh button on the provider card.
+I use CC Switch to manage several AI providers. Every time I wanted to check my Qwen allowance, I had to open a separate dashboard. I picked up a [community request](https://github.com/farion1231/cc-switch/issues/7484) to put the remaining quota and reset countdown on the provider card. The card and system tray now share a single quota query.
 
 What if you switch from key A to B and back to A before the first request finishes? I gave each change a revision number so the card can tell the two replies for A apart and show the latest one.
 
