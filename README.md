@@ -88,6 +88,8 @@ The full frame tells us where to look on the plant. A close crop makes a tiny in
 
 I built the simulation in Gazebo. I fuse wheel odometry and IMU readings with an extended Kalman filter, build the map with SLAM Toolbox, localize with AMCL and use Nav2 to revisit a goal. On a separate grid map, I use A* to test how the route changes when a moving obstacle blocks a row.
 
+[Block a lane on the sample map](https://sirizhao.github.io/#route) and see how many extra steps the robot takes to reach the same spot.
+
 Timing matters here. If a prediction looks 100 milliseconds ahead and reaches the planner after 60 milliseconds, the robot has 40 milliseconds left to act. I replay two simulated streams over ROS 2 and DDS, pause one receiver, then check which messages reach it when it resumes.
 
 Next I’ll map image coordinates to the robot’s frame and work with my teammates on the RoboMaster C board and chassis controls. I’d like to test how far the robot needs to move sideways to see a target again after a leaf blocks the camera.
