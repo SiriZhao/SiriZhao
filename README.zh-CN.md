@@ -9,7 +9,7 @@
 </picture></a>
 </div>
 
-<p align="center"><strong>本科生 · 持续学习者 · 跨学科探索者 · 开源贡献者</strong></p>
+<p align="center"><strong>本科生·持续学习者·跨学科探索者·开源贡献者</strong></p>
 
 <p align="center"><a href="#代表项目">项目</a> · <a href="#01--pestmotion">科研</a> · <a href="#技术与工具">技术栈</a> · <a href="#开源贡献">开源贡献</a> · <a href="#探索方向">兴趣</a> · <a href="#交流与合作">联系</a></p>
 
@@ -23,15 +23,15 @@
 
 ## 代表项目
 
-01 [**PestMotion**](#01--pestmotion) · 农业机器人、目标跟踪与运动预测 · [看 15 秒回放](https://sirizhao.github.io/zh/#jump)<br>
-02 [**CleanText Studio**](#02--cleantext-studio) · 文档转换与 AI 写作 · v3.5.0<br>
-03 [**Alpha Mosaic**](#03--alpha-mosaic) · 多智能体量化研究 · v0.8.0<br>
-04 [**CodeTrail**](#04--codetrail) · 写代码、学算法、做模拟卷 · v2.2.0<br>
-05 [**RecallForge Skill**](#05--recallforge-skill) · AI 辅导与复习 · v3.0.0
+01 [**PestMotion**](#01--pestmotion) · 农业机器人 · [跳跃回放](https://sirizhao.github.io/zh/#jump)<br>
+02 [**CleanText Studio**](#02--cleantext-studio) · 文档转换 · v3.5.0<br>
+03 [**Alpha Mosaic**](#03--alpha-mosaic) · 智能体研究 · v0.8.0<br>
+04 [**CodeTrail**](#04--codetrail) · 编程练习 · v2.2.0<br>
+05 [**RecallForge Skill**](#05--recallforge-skill) · AI 辅导 · v3.0.0
 
 ### 01 · PestMotion
 
-**智能农业机器人 · 本科科研**　`第一阶段实机联调完成`
+**智能农业机器人 · 本科科研**<br>第一阶段实机联调完成
 
 拍到一只虫子时，相机会记下它所在的位置。等画面传到主机、模型跑完、机器人准备动作时，它可能已经跳到了别处。我研究的是这段时间里，虫子会往哪儿走、能走多远。
 
@@ -44,7 +44,7 @@
 
 [看起跳和落地](https://sirizhao.github.io/zh/#jump) · [下载中文回放（MP4）](assets/profile/pestmotion-workbench-zh.mp4) · [试着调整预测时长](https://sirizhao.github.io/zh/#research)
 
-蓝线是虫子走过的轨迹，橙点是模型预测的 50、100 和 250 毫秒后的位置。第二遍是四分之一速慢放。留意虫子开始下落的那几帧，每个空心圆都标出了 100 毫秒前预测的位置。看它离同一时刻的蓝线有多远，就知道当时差了多少。
+蓝线是虫子走过的轨迹，橙点是模型预测的 50、100 和 250 毫秒后的位置。第二遍是四分之一速慢放。留意虫子开始下落的那几帧，每个空心圆标出 100 毫秒前预测的位置。它和同一时刻的蓝线相隔越近，预测就越准。
 
 我负责 **NVIDIA Jetson Orin NX 主机**和**机器人仿真**。在主机上，我接入两路视频、部署模型、开发跟踪和预测算法，再和队友一起做实机联调。队友主要负责 YOLO 视觉、机械设计与制造，以及 RoboMaster 开发。接下来我也会参与 RoboMaster 的开发和联调。
 
@@ -316,8 +316,8 @@ Alpha Mosaic 让几个智能体接力做这件事。一个跑回测，一个核�
 
 ## 交流与合作
 
-我在寻找**具身智能、智能驾驶和 AI Agent** 方向的科研合作与实习。机器人感知与控制、目标跟踪与轨迹预测、边缘设备上的模型部署，以及多个智能体如何协作，都是我想继续深入做的事。
+我在寻找**具身智能、智能驾驶和 AI Agent** 方向的科研合作与实习。我想继续做机器人感知与控制、目标跟踪和轨迹预测，也对边缘设备上的模型部署和多智能体协作感兴趣。
 
-如果你也在做机器人仿真、农业巡检，或是给智能体开发工具，很想听听你最近在试什么。可以通过[简历里的联系方式](https://sirizhao.github.io/zh/#resume)找到我。
+如果你在做机器人仿真、农业巡检，或是给智能体开发工具，欢迎来聊聊你最近在试什么。[我的简历和联系方式](https://sirizhao.github.io/zh/#resume)
 
 <p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">CleanText 讨论</a> · <a href="#关于我">回到开头 ↑</a></p>

@@ -11,7 +11,7 @@
 
 <p align="center"><strong>Undergraduate Lifelong&nbsp;learner Interdisciplinary&nbsp;explorer Open‑source&nbsp;contributor</strong></p>
 
-<p align="center"><a href="#user-content-featured-projects">Projects</a>&nbsp;·&nbsp;<a href="#user-content-01--pestmotion">Research</a>&nbsp;·&nbsp;<a href="#user-content-technical-toolkit">Toolkit</a>&nbsp;·&nbsp;<a href="#user-content-open-source-contributions">Open source</a>&nbsp;·&nbsp;<a href="#user-content-areas-of-interest">Interests</a>&nbsp;·&nbsp;<a href="#user-content-get-in-touch">Contact</a></p>
+<p align="center"><a href="#user-content-featured-projects">Projects</a>&nbsp;·&nbsp;<a href="#user-content-01--pestmotion">Research</a>&nbsp;·&nbsp;<a href="#user-content-technical-toolkit">Toolkit</a>&nbsp;·&nbsp;<a href="#user-content-open-source-contributions">Open&nbsp;source</a>&nbsp;·&nbsp;<a href="#user-content-areas-of-interest">Interests</a>&nbsp;·&nbsp;<a href="#user-content-get-in-touch">Contact</a></p>
 
 ## About me
 
@@ -23,15 +23,15 @@ A few of my open-source projects started in class. I wrote **CleanText Studio** 
 
 ## Featured projects
 
-01 [**PestMotion**](#user-content-01--pestmotion) · Agricultural robotics and motion prediction · [Watch the jump](https://sirizhao.github.io/#jump)<br>
-02 [**CleanText Studio**](#user-content-02--cleantext-studio) · Document conversion and AI writing tools · v3.5.0<br>
-03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · AI agents for quantitative research · v0.8.0<br>
-04 [**CodeTrail**](#user-content-04--codetrail) · Programming practice and algorithm visualizations · v2.2.0<br>
-05 [**RecallForge Skill**](#user-content-05--recallforge-skill) · AI tutoring and spaced review · v3.0.0
+01 [**PestMotion**](#user-content-01--pestmotion) · Agricultural robotics · [Jump replay](https://sirizhao.github.io/#jump)<br>
+02 [**CleanText Studio**](#user-content-02--cleantext-studio) · Document tools · v3.5.0<br>
+03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · AI agents for research · v0.8.0<br>
+04 [**CodeTrail**](#user-content-04--codetrail) · Programming practice · v2.2.0<br>
+05 [**RecallForge Skill**](#user-content-05--recallforge-skill) · AI tutoring · v3.0.0
 
 ### 01 · PestMotion
 
-**Undergraduate research in agricultural robotics** · `Phase I on-device integration complete`
+**Undergraduate research in agricultural robotics**<br>Phase I on-device integration complete
 
 By the time the robot has processed a frame, the insect it spotted may already be in the air. I’m trying to predict where it will be by the time the robot can react.
 
