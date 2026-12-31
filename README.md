@@ -5,235 +5,237 @@
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/hero-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/hero-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg">
-  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · Nanjing Agricultural University, 2025 cohort · AI Agent / Robotics / Software" width="100%">
+  <img src="assets/profile/hero-light.svg" alt="Siri Zhao · Nanjing Agricultural University, 2025 cohort · Robotics / AI Agents / Software" width="100%">
 </picture></a>
 </div>
 
 <p align="center"><strong>Undergraduate Lifelong&nbsp;learner Interdisciplinary&nbsp;explorer Open‑source&nbsp;contributor</strong></p>
 
-<p align="center"><a href="#user-content-featured-projects">Projects</a>&nbsp;·&nbsp;<a href="#user-content-02--pestmotion">Research</a>&nbsp;·&nbsp;<a href="#user-content-technical-toolkit">Toolkit</a>&nbsp;·&nbsp;<a href="#user-content-open-source-contributions">Open source</a>&nbsp;·&nbsp;<a href="#user-content-areas-of-interest">Interests</a>&nbsp;·&nbsp;<a href="#user-content-connect">Contact</a></p>
+<p align="center"><a href="#user-content-featured-projects">Projects</a>&nbsp;·&nbsp;<a href="#user-content-01--pestmotion">Research</a>&nbsp;·&nbsp;<a href="#user-content-technical-toolkit">Toolkit</a>&nbsp;·&nbsp;<a href="#user-content-open-source-contributions">Open source</a>&nbsp;·&nbsp;<a href="#user-content-areas-of-interest">Interests</a>&nbsp;·&nbsp;<a href="#user-content-get-in-touch">Contact</a></p>
 
 ## About me
 
-I'm **Siri Zhao**, an undergraduate at **Nanjing Agricultural University** (2025 cohort). I major in **Agronomy** and minor in **Computer Science and Technology**.
+I’m **Siri Zhao**, an undergraduate at **Nanjing Agricultural University** (2025 cohort). I major in **Agronomy** and minor in **Computer Science and Technology**.
 
-I build tools I wish I had in class. **CleanText Studio** lets me keep editing the equations in my lab notes after I export them to Word. In **CodeTrail**, I can change the input to an algorithm and see exactly which step takes a different turn.
+I spend much of my time on **PestMotion**, our agricultural robot. I study how it can follow an insect as it moves through the leaves, turns suddenly or slips out of view.
 
-In **PestMotion**, my undergraduate research project, I study how agricultural robots follow small, moving targets among leaves. That work brings together **computer vision, embedded systems and robotics**. I’m also interested in how AI agents can test competing ideas against the same evidence.
+A few of my open-source projects started in class. I wrote **CleanText Studio** so I could keep editing the equations in my lab notes after exporting them to Word. I built **CodeTrail** because I wanted to rewind a program and see exactly when a variable changed.
 
 ## Featured projects
 
-01 [**CleanText Studio**](#user-content-01--cleantext-studio) · Documents · v3.5.0<br>
-02 [**PestMotion**](#user-content-02--pestmotion) · Agricultural robotics · [Tracking demo](https://sirizhao.github.io/#identity)<br>
-03 [**CodeTrail**](#user-content-03--codetrail) · Coding practice · v2.2.0<br>
-04 [**Alpha Mosaic**](#user-content-04--alpha-mosaic) · Quant research · v0.8.0<br>
-05 [**RecallForge Skill**](#user-content-05--recallforge-skill) · AI tutoring · v3.0.0
+01 [**PestMotion**](#user-content-01--pestmotion) · Agricultural robotics and motion prediction · [Watch the jump](https://sirizhao.github.io/#jump)<br>
+02 [**CleanText Studio**](#user-content-02--cleantext-studio) · Document conversion and AI writing tools · v3.5.0<br>
+03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · AI agents for quantitative research · v0.8.0<br>
+04 [**CodeTrail**](#user-content-04--codetrail) · Programming practice and algorithm visualizations · v2.2.0<br>
+05 [**RecallForge Skill**](#user-content-05--recallforge-skill) · AI tutoring and spaced review · v3.0.0
 
-### 01 · CleanText Studio
-
-**A local-first editor for documents and AI-assisted writing** · `v3.5.0 stable`
-
-A leaf covers 12,800 pixels in a photo taken at 40 pixels per centimeter. That gives me a leaf area of **8 cm²**. When I move these notes from Markdown to Word, CleanText reconstructs the table from the rows I pasted and turns the calculation into an equation I can edit.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-35-conversion-dark.png">
-  <img src="assets/projects/cleantext-35-conversion-light.png" alt="CleanText Studio v3.5.0 Web shows the Markdown source alongside a restored four-row, three-column table and a leaf area calculation of 8 cm²." width="100%">
-</picture>
-
-The **desktop and web apps** share a Rust table parser. Both convert Markdown, plain text and DOCX files, with a separate draft for each of up to 100 files in the queue. I use **Prompt Studio** to try out editing instructions and save the ones I like. On desktop, I can run a local model with llama.cpp or connect to a cloud provider.
-
-I use **Desktop** for longer documents and **Web** for quick conversions. **JingWen** brings the editor to WeChat, and **Anna Edition** lets people work with documents inside an AI workspace.
-
-[Download for Windows, macOS or Linux](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Open the web app](https://sirizhao.github.io/CleanText-Studio/) · [Source](https://github.com/SiriZhao/CleanText-Studio)
-
-<details>
-<summary>How the four editions handle documents</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-ecosystem-dark.svg">
-  <img src="assets/projects/cleantext-ecosystem-light.svg" alt="The CleanText family includes Desktop, Web, the JingWen WeChat Mini Program and Anna Edition" width="100%">
-</picture>
-
-- **Desktop and Web.** Both use the same React 19 interface in 12 languages. On desktop, a Tauri 2 host sends jobs to a Python sidecar over JSON Lines. Python calls the native Rust scanner. In the browser, a Web Worker runs the same scanner compiled to WebAssembly.
-- **Conversion and automation.** The engine maps Markdown and Word’s OMML equations into a document tree, keeping fractions, superscripts and subscripts intact. Scripts and agents can use the same engine through the `cts` command line or the local `cts-mcp` server.
-- **In development.** For [v3.5.1](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/release/v3.5.1.en.md), I’m working on Word export so measurements such as 8 cm² stay in the sentence where I wrote them.
-- **JingWen v2.0.0** supports local history and Word export. [WeChat code](assets/projects/cleantext-wechat-code.webp) · [Features](assets/projects/cleantext-wechat-features.webp) · [Version details](assets/projects/cleantext-wechat-about.webp)
-- **Anna Edition** uses Executa for file and model access. It imports, restructures and exports DOCX files. The app has been submitted for store review.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-architecture-dark.svg">
-  <img src="assets/projects/cleantext-architecture-light.svg" alt="The Python sidecar calls a native Rust table scanner. The Web Worker runs the same scanner compiled to WebAssembly." width="100%">
-</picture>
-
-[Document engine](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/docs/architecture/structure-core.md) · [CLI and MCP](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/AUTOMATION.md) · [Rust source](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/engine/src/lib.rs)
-
-</details>
-
-### 02 · PestMotion
+### 01 · PestMotion
 
 **Undergraduate research in agricultural robotics** · `Phase I on-device integration complete`
 
-Two insects disappear behind a leaf. A moment later, one emerges on each side. **Did they pass each other or turn back?** A robot inspecting a crop row needs to keep track of which insect is which, then estimate where to look when the next frame arrives.
+By the time the robot has processed a frame, the insect it spotted may already be in the air. I’m trying to predict where it will be by the time the robot can react.
+
+<div>
+<a href="https://sirizhao.github.io/#jump"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-studio-dark.png">
+  <img src="assets/profile/pestmotion-studio-light.png" alt="The insect has started to fall. Three orange points predict its path. The plot shows vertical position over time." width="100%">
+</picture></a>
+</div>
+
+[Watch the jump and landing · 15 s](https://sirizhao.github.io/#jump) · [Download MP4](assets/profile/pestmotion-workbench.mp4) · [Try a different forecast horizon](https://sirizhao.github.io/#research)
+
+The blue line follows the insect. The orange dots predict its position 50, 100 and 250 milliseconds ahead. On the second pass, the video slows to quarter speed. Watch the hollow circles as the insect starts to fall. Each marks a prediction made 100 milliseconds earlier, so you can see how close it came to the actual path.
+
+I’m responsible for the robot’s **NVIDIA Jetson Orin NX** and for **robot simulation**. On the Jetson, I bring in both camera feeds, deploy the models and develop the tracking and prediction algorithms. My teammates focus on the YOLO vision model, mechanical design and fabrication, and the RoboMaster hardware and software. I’ll be joining them on the RoboMaster work next.
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion research spans dual-camera detection, short-term motion forecasts and simulated robot navigation between crop rows." width="100%">
+  <img src="assets/profile/pestmotion-architecture-light.svg" alt="Two cameras feed a Jetson, which tracks targets and forecasts motion. I test routes in simulation." width="100%">
 </picture>
 
-#### Algorithm · Keeping a target’s identity through a turn
+#### Algorithm · Tracking an insect through a turn
 
-I replay pairs of simulated trajectories and vary the gap between the targets, the sampling rate and the jitter in their detected positions. The same two dots can tell different stories. I use **IDF1** to measure how consistently the tracker keeps the right identity, then step through a close encounter to find the frame where the labels change.
+Two insects disappear behind a leaf. When one emerges on each side, did they pass each other or turn back? [Both paths fit the same observations.](https://sirizhao.github.io/#identity)
 
-I integrated multi-scale prediction into the workbench on **Jetson Orin NX**. I can now replay a sequence of detections and compare each forecast with what the camera saw a few frames later.
-
-[Try both paths behind the leaf](https://sirizhao.github.io/#identity) · [Explore the prediction horizon](https://sirizhao.github.io/#research)
-
-**When does the forecast turn downward?**
-
-<div>
-<a href="https://sirizhao.github.io/#jump"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-studio-dark.png">
-  <img src="assets/profile/pestmotion-studio-light.png" alt="An insect descends past the top of its arc. A blue trail traces its flight and three orange dots mark forecasts. The chart plots vertical position over time." width="100%">
-</picture></a>
-</div>
-
-[Watch the jump and landing · 15 s](https://sirizhao.github.io/#jump) · [MP4](assets/profile/pestmotion-workbench.mp4)
-
-The blue line traces the jump. Orange dots mark the model’s forecasts 50, 100 and 250 ms ahead. On the quarter-speed replay, compare the blue line with the open circles on the chart. Each circle marks a prediction made 100 ms earlier.
+In simulation, I vary the distance between the tracks, the sampling rate and the jitter in the detections. I use IDF1 to measure how well the tracker keeps the identities straight. When the IDs swap, I step back a few frames to find the first mismatch.
 
 <details>
-<summary>How I match detections and compare predictors</summary>
+<summary>How I match detections and compare forecasts</summary>
 
-- **Association.** I use Mahalanobis distance to find plausible matches, assign detections across all tracks together and update position and velocity with a Kalman filter.
-- **Motion models.** I compare constant velocity (CV), constant acceleration (CA) and a simplified turning model (CTRV-lite). An interacting multiple model (IMM) estimator blends these hypotheses. An adaptive selector can switch predictors as the motion changes.
-- **Multi-scale prediction.** A short history picks up a sudden turn. A longer one smooths out jitter. The predictor adjusts the weights for each target and forecast horizon using recent errors.
-- **Shadow evaluation.** I run predictors side by side on the same observations, then check position error and how often later observations fall inside each prediction interval.
+- I use Mahalanobis distance to rule out unlikely matches, solve the assignment across all tracks, then update position and velocity with a Kalman filter.
+- I compare constant velocity (CV), constant acceleration (CA) and a simplified turn model (CTRV-lite). An interacting multiple model (IMM) filter blends their estimates. A separate selector can switch predictors as the target’s motion changes.
+- A short track history picks up a turn quickly. A longer one smooths out jitter. My multiscale predictor weights the two using recent errors for each target and forecast horizon.
+- I run several predictors on the same observations in parallel. For each one, I measure position error and count how often the observed position falls inside the predicted interval.
 
 </details>
 
-#### Vision · Two cameras, four views
+#### Vision · Two cameras on one Jetson
 
-The full frame shows where an insect is on a plant. A closer crop makes small targets easier to spot. In our latest hardware tests, the **Kendryte K230** streamed two **1080p** feeds to the Jetson. For each frame, we ran detection on the full image and one crop, merged overlapping boxes and updated the track once.
-
-The Windows workbench shows both feeds side by side. I can trace a box back to its source frame and use the timestamps to see where delays build up between image capture and inference.
+The full frame tells us where to look on the plant. A close crop makes a tiny insect easier to spot. During on-device testing, a K230 sent two 1080p feeds to the Jetson. I run inference on each frame and its crop together, merge duplicate boxes, then update the tracks for that camera.
 
 <details>
-<summary>From the K230 to the Jetson and back to a recorded frame</summary>
+<summary>From the camera to the replay window</summary>
 
-- **Capture and transport.** The K230 runs CanMV and sends H.264 video over USB. I also work with UART for structured observations and TCP and RTSP for network streams.
-- **Edge inference.** The Jetson decodes each feed with NVDEC. TensorRT and CUDA Graphs run the full image and crop as a pair. I keep the tracking state separate for each camera and use OpenCV to inspect frames and YOLO detections.
-- **Replay.** I keep the original timestamps when exporting video and match the frames to JSONL records. That lets me revisit a delayed detection or compare what the two cameras saw during a turn.
+- The Kendryte K230 runs CanMV and sends H.264 video over USB. The host can also read detections over UART and take network video over TCP or RTSP.
+- On the Jetson, I use NVDEC to decode both streams and TensorRT with CUDA Graphs to run the team’s YOLO model.
+- The Windows workbench plays both recordings side by side. I match the video frames to their JSONL records by timestamp, inspect the boxes in OpenCV and measure time spent on capture, transport, decoding and inference.
 
 </details>
 
-#### Robotics · When should the robot look again?
+#### Robotics · Testing a route between crop rows
 
-Suppose a robot predicts a target’s position 100 ms ahead. If the message takes 60 ms to reach the planner, it has 40 ms to act. In **ROS 2 and DDS** replay experiments, I pause one of two simulated streams, then compare send and receive times as the streams recover. I’m looking for gaps followed by a burst of old observations.
+I built the simulation in Gazebo. I fuse wheel odometry and IMU readings with an extended Kalman filter, build the map with SLAM Toolbox, localize with AMCL and use Nav2 to revisit a goal. On a separate grid map, I use A* to test how the route changes when a moving obstacle blocks a row.
 
-**In simulation**, our team combined wheel odometry and IMU readings with an extended Kalman filter in Gazebo. We built a map with SLAM Toolbox, localized the robot with AMCL and used Nav2 to return to a goal. In grid simulations we used A* to study crop-row inspection and replanning around moving obstacles.
+Timing matters here. If a prediction looks 100 milliseconds ahead and reaches the planner after 60 milliseconds, the robot has 40 milliseconds left to act. I replay two simulated streams over ROS 2 and DDS, pause one receiver, then check which messages reach it when it resumes.
 
-**Next**, I want to map a target’s position from the image into the robot’s coordinate frame. For a crop inspection robot, I’d like to compare two choices when a leaf blocks the view — wait for the target to reappear or move to a better viewpoint. Our team plans to integrate the perception computer, RoboMaster C board and chassis controller.
+Next I’ll map image coordinates to the robot’s frame and work with my teammates on the RoboMaster C board and chassis controls. I’d like to test how far the robot needs to move sideways to see a target again after a leaf blocks the camera.
 
-### 03 · CodeTrail
+### 02 · CleanText Studio
 
-**Learn programming in English or Chinese, right in the browser** · `v2.2.0`
+**Document conversion and AI-assisted writing** · `v3.5.0 stable`
 
-I built CodeTrail so I could change a few lines, run the program and see exactly where the result changed. It now covers **41 subjects**, with **944 lessons, 3,064 exercises and 166 mock exams**. The latest edition adds **18 illustrated guides** in each language and a printable workbook.
+I take lab notes in Markdown and hand in reports as Word files. I used to spend time rebuilding tables and retyping equations. CleanText can restore a missing table separator and export a fraction I can still edit in Word.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
-  <img src="assets/projects/codetrail-light.svg" alt="Inserting 7 at index 2 moves 12, 9 and 8 one place to the right." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-35-conversion-dark.png">
+  <img src="assets/projects/cleantext-35-conversion-light.png" alt="CleanText converts a Markdown lab note to DOCX. The preview shows a table and a leaf area of 8 cm²." width="100%">
 </picture>
 
-Try inserting `7` at index 2 in `[3, 5, 8, 9, 12]`. How many elements need to move? CodeTrail grades the steps separately. In the example below, the final list is right, but counting all five elements costs three points.
+The desktop and web apps convert Markdown, TXT and DOCX locally. I can queue up to 100 files, keep a separate draft for each one and save editing instructions in Prompt Studio. The desktop app runs local models through llama.cpp and connects to cloud AI services.
 
-[Open CodeTrail](https://sirizhao.github.io/code-trail/?lang=en) · [Try the insertion problem](https://sirizhao.github.io/code-trail/?lang=en#/exams/dsa?task=pen-dsa-insert) · [Illustrated guides](https://sirizhao.github.io/code-trail/guides/en/) · [Project repository](https://github.com/SiriZhao/code-trail)
+[Download for Windows, macOS or Linux](https://github.com/SiriZhao/CleanText-Studio/releases/tag/v3.5.0) · [Open the web app](https://sirizhao.github.io/CleanText-Studio/) · [Source](https://github.com/SiriZhao/CleanText-Studio)
 
 <details>
-<summary>See the 7/10 solution and how the printable exams work</summary>
+<summary>Desktop, web, WeChat and Anna Edition</summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-written-en-dark.png">
-  <img src="assets/projects/codetrail-written-en-light.png" alt="The first move earns three points and the final list earns four. The answer gives the length of the list instead of the three values that shift." width="100%">
+  <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/cleantext-ecosystem-mobile-dark.svg">
+  <source media="(max-width: 620px)" srcset="assets/projects/cleantext-ecosystem-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-ecosystem-dark.svg">
+  <img src="assets/projects/cleantext-ecosystem-light.svg" alt="Desktop and web apps, the JingWen WeChat mini program and Anna Edition." width="100%">
 </picture>
 
-The list has five elements, but the first two stay put. Moving 12, 9 and 8 in that order makes room for 7.
+- **JingWen v2.0.0**, the WeChat mini program, keeps a local history and exports Word files. [WeChat code](assets/projects/cleantext-wechat-code.webp) · [Features](assets/projects/cleantext-wechat-features.webp) · [Version](assets/projects/cleantext-wechat-about.webp)
+- **Anna Edition** uses Executa for file and model access. It imports, edits and exports DOCX files. I’ve submitted it for store review.
 
-Scan the QR code on a printed A4 paper to open the same exam in the same language. The browser saves drafts for each exam separately and adds missed questions to your review list.
+<picture>
+  <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/cleantext-architecture-mobile-dark.svg">
+  <source media="(max-width: 620px)" srcset="assets/projects/cleantext-architecture-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/cleantext-architecture-dark.svg">
+  <img src="assets/projects/cleantext-architecture-light.svg" alt="Desktop and browser share a Rust parser through a native library and WebAssembly." width="100%">
+</picture>
+
+Desktop and web share a React 19 interface in 12 languages. On desktop, Tauri 2 sends jobs over JSON Lines to a Python sidecar that calls a native Rust library. In the browser, a Web Worker runs the same Rust table parser compiled to WebAssembly.
+
+The engine maps Markdown syntax trees and Word’s OMML equations into a common document model. I also expose it through the `cts` command line and the `cts-mcp` server. For [v3.5.1](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/release/v3.5.1.en.md), I’m working on keeping measurements like 8 cm² in the sentence where they belong.
+
+[Document engine](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/docs/architecture/structure-core.md) · [CLI and MCP](https://github.com/SiriZhao/CleanText-Studio/blob/main/docs/AUTOMATION.md) · [Rust source](https://github.com/SiriZhao/CleanText-Studio/blob/v3.5.0/engine/src/lib.rs)
 
 </details>
 
-<details>
-<summary>Trace a shortest path, then run a Python project</summary>
+### 03 · Alpha Mosaic
 
-In the [shortest path lesson](https://sirizhao.github.io/code-trail/?lang=en#/courses/dsa-17), the direct route costs 9. Going via node 2 costs 1 + 2. Python records the algorithm’s state as it runs. Drag the slider to see when the distance drops to 3, or change the weights and run a new trace.
+**AI agents for quantitative research** · `v0.8.0`
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-en-dark.png">
-  <img src="assets/projects/codetrail-en-light.png" alt="Step 5 of the shortest path trace updates the cost of reaching node 1 from 9 to 3." width="100%">
-</picture>
+I wanted to know how much of a strategy’s lead over the index came from a single stock. I ran the same backtest twice over 2015–2025. On the second run, I took NVIDIA out of the selection pool and left the benchmark unchanged.
 
-- **Practice.** Twelve study plans link lessons to practice problems. The editor points to the first character where the outputs differ.
-- **Execution.** React 19, TypeScript and Vite load the editor and language runtimes on demand. Eight languages run directly in the browser. Web Workers run C via xcc-wasm and Python via a WebAssembly build of CPython.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-project-en-dark.png">
-  <img src="assets/projects/codetrail-project-en-light.png" alt="A Python script formats a name badge. Six test cases run beside the editor." width="100%">
-</picture>
-
-[Make a name badge](https://sirizhao.github.io/code-trail/?lang=en#/practice/project-python-badge) · [Try “Cheapest fare”](https://sirizhao.github.io/code-trail/?lang=en#/practice/dsa-dijkstra) · [Exam catalog](https://github.com/SiriZhao/code-trail/blob/showcase/subjects-en.md) · [Workbook (PDF)](https://sirizhao.github.io/code-trail/worksheets/en.pdf) · [Download v2.2.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.2.0)
-
-</details>
-
-### 04 · Alpha Mosaic
-
-**A workspace for AI agents to test investment ideas** · `v0.8.0`
-
-How much of a strategy’s lead came from one stock? I replayed **2015–2025** with NVIDIA in the selection pool, then ran the same rule with NVIDIA excluded from direct picks. The benchmark stayed the same. The strategy went from **0.56 percentage points ahead** of the S&P 500 Total Return Index per year to **0.28 points behind**.
+The strategy went from **0.56 percentage points ahead** of the S&P 500 Total Return Index to **0.28 points behind** it, measured by annualized net return.
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/projects/alpha-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/alpha-architecture-dark.svg">
-  <img src="assets/projects/alpha-architecture-light.svg" alt="Six Agent Skills use three MCP servers with 10 research tools, 4 evidence tools and 14 experiment tools. Excluding NVIDIA shifts annualized performance relative to the index from +0.56 to −0.28 percentage points." width="100%">
+  <img src="assets/projects/alpha-architecture-light.svg" alt="Six skills, three MCP servers and 28 tools. The difference in annualized returns versus the index changes from +0.56 to −0.28 percentage points when NVIDIA is excluded." width="100%">
 </picture>
 
-**Six Agent Skills** guide the work. One agent can run a study, another can check the data and costs behind it, and a third can try a different assumption. Three local MCP servers give them **28 tools** to do that.
+I built Alpha Mosaic so several AI agents could work on the same experiment. One runs the backtest, another checks the data and costs, and a third can test a different explanation. They can pick up each other’s work using a single run ID.
 
 [Explore the backtest](https://sirizhao.github.io/alpha-mosaic/#stress) · [Methods and results](https://github.com/SiriZhao/alpha-mosaic/blob/main/docs/reference/nvda-stress.md) · [Source](https://github.com/SiriZhao/alpha-mosaic) · [Download v0.8.0](https://github.com/SiriZhao/alpha-mosaic/releases/tag/v0.8.0)
 
 <details>
-<summary>How agents reproduce a study</summary>
+<summary>Reproducing the comparison</summary>
 
-- **Research.** Codex, Claude Code and OpenCode can launch a job and pass its `run_id` to another agent. The CLI and MCP servers use the same `ApplicationService` to calculate positions, trades and costs.
-- **Evidence.** A reviewer can compare the input fingerprints, cutoff dates, code versions and cost assumptions of two runs. The NVIDIA experiment spans 2,766 trading days and models costs of 15 basis points per side.
-- **Experiments.** An agent registers a dataset, saves a plan and runs it in a local queue. The resulting report ties the numbers back to the plan.
+- Both runs cover 2,766 trading days and assume 15 basis points of trading costs per side.
+- Six Agent Skills guide the work. Three local MCP servers provide 28 tools. The CLI and the MCP servers use the same `ApplicationService` to calculate positions, trades and fees.
+- In Codex, Claude Code or OpenCode, a `run_id` leads back to the data, cutoff date, code version and cost assumptions. I can edit the experiment plan and queue another run locally.
 
 [Agent workflows and MCP tools](https://github.com/SiriZhao/alpha-mosaic/blob/v0.8.0/docs/agent-suite.md)
 
 </details>
 
-### 05 · RecallForge Skill
+### 04 · CodeTrail
 
-**An interactive tutor built with Agent Skills** · `v3.0.0` · `Cross-platform compatibility validated`
+**A bilingual programming workspace in the browser** · `v2.2.0`
 
-I can follow a worked example and still struggle with a new problem the next morning. I built RecallForge Skill to bring those tricky steps back into practice. It maps out a course, teaches one topic at a time and asks original questions that prompt active recall.
+When I’m learning an algorithm, I like to change one input and replay the program. CodeTrail puts the code, output and intermediate values side by side. For written exercises it shows where you earned or lost points.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/recallforge-loop-dark.svg">
-  <img src="assets/projects/recallforge-loop-light.svg" alt="A topic map guides lessons, active recall, scored feedback and rolling retests. The saved state carries progress into the next session." width="100%">
+  <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/codetrail-mobile-dark.svg">
+  <source media="(max-width: 620px)" srcset="assets/projects/codetrail-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-dark.svg">
+  <img src="assets/projects/codetrail-light.svg" alt="Insert 7 between 5 and 8 by moving 12, 9 and 8 one place to the right." width="100%">
 </picture>
 
-In a [biology lesson on photosynthesis](https://github.com/SiriZhao/recallforge-skill/blob/main/evaluation/scenarios/biology-01.json), the tutor explains how the two stages differ, poses a new question and waits for an answer. It can give partial credit, point to the first misstep and revisit that concept in a later session.
+To insert 7 between 5 and 8, move 12, 9 and 8 one place to the right, in that order. You can get the final array right and still lose three points for writing down the length of the list instead of the number of moves.
+
+[Open CodeTrail](https://sirizhao.github.io/code-trail/?lang=en) · [Try the insertion problem](https://sirizhao.github.io/code-trail/?lang=en#/exams/dsa?task=pen-dsa-insert) · [Illustrated guides](https://sirizhao.github.io/code-trail/guides/en/) · [Project repository](https://github.com/SiriZhao/code-trail)
 
 <details>
-<summary>Learning state, host integration and evaluation methods</summary>
+<summary>See how a 7 out of 10 answer is graded</summary>
 
-- Host adapters translate responses from native controls or text into a common set of learning events. A JSON Schema defines progress snapshots. Event replay checks scoring and session recovery.
-- Learners set their own pace. A saved snapshot carries their mistakes, progress and review schedule into a new session. Teaching rules can vary by subject while the scoring and review cycle stays consistent.
-- I adapted the tutor for multiple models and evaluated its teaching across **12 original scenarios and 15 criteria**. The evaluation covers scoring, session recovery, explanations and exercise design.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-written-en-dark.png">
+  <img src="assets/projects/codetrail-written-en-light.png" alt="A 7 out of 10 answer. The student counted five entries instead of three moves." width="100%">
+</picture>
+
+CodeTrail has 41 subjects, 944 lessons, 3,064 exercises and 166 mock exams. Each language has 18 illustrated guides and a printable workbook. Scan the QR code on a paper exam to reopen the same questions in the same language. Each exam keeps its own draft and adds missed questions to a review list.
+
+</details>
+
+<details>
+<summary>Step through a shortest path or make a name badge in Python</summary>
+
+In the [shortest path lesson](https://sirizhao.github.io/code-trail/?lang=en#/courses/dsa-17), the direct route from 0 to 1 costs 9. Going through node 2 costs 1 + 2. Drag the slider to find the line that changes the distance from 9 to 3.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-en-dark.png">
+  <img src="assets/projects/codetrail-en-light.png" alt="At step 5, the cost of reaching node 1 falls from 9 to 3 via node 2." width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/codetrail-project-en-dark.png">
+  <img src="assets/projects/codetrail-project-en-light.png" alt="A Python program prints a name badge. Six test results appear beside the editor." width="100%">
+</picture>
+
+I built the workspace with React 19, TypeScript and Vite. Twelve study plans pair lessons with exercises. Eight languages run in the browser, including C via xcc-wasm and Python via CPython compiled to WebAssembly. Programs run in Web Workers. When the output differs from the expected result, the editor highlights the first mismatch.
+
+[Make a name badge](https://sirizhao.github.io/code-trail/?lang=en#/practice/project-python-badge) · [Try “Cheapest fare”](https://sirizhao.github.io/code-trail/?lang=en#/practice/dsa-dijkstra) · [Exam catalog](https://github.com/SiriZhao/code-trail/blob/showcase/subjects-en.md) · [Workbook (PDF)](https://sirizhao.github.io/code-trail/worksheets/en.pdf) · [Download v2.2.0](https://github.com/SiriZhao/code-trail/releases/tag/v2.2.0)
+
+</details>
+
+### 05 · RecallForge Skill
+
+**An AI tutor for practice and review** · `v3.0.0` · `Cross-platform compatibility validated`
+
+I can follow every step of a worked example and still draw a blank when I close the book. I built RecallForge to give me a chance to work through a new problem before it explains the answer.
+
+In a [lesson on photosynthesis](https://github.com/SiriZhao/recallforge-skill/blob/main/evaluation/scenarios/biology-01.json), it maps out the topics in my notes, explains the two stages and poses an original question. It grades my answer step by step. A few lessons later, the same concept comes back in a different question.
+
+<picture>
+  <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/projects/recallforge-loop-mobile-dark.svg">
+  <source media="(max-width: 620px)" srcset="assets/projects/recallforge-loop-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/recallforge-loop-dark.svg">
+  <img src="assets/projects/recallforge-loop-light.svg" alt="Read, recall, review the mistake and try a new question a few days later." width="100%">
+</picture>
+
+<details>
+<summary>Picking up a lesson on another platform</summary>
+
+I use Agent Skills to organize lessons, active recall and spaced review. The tutor records a typed answer and a button selection in the same format. A JSON Schema defines progress, mistakes and the review schedule, so I can resume in another session and adapt the pace to each subject.
+
+I adapted the tutor to multiple models and evaluated it across 12 original scenarios and 15 criteria, including explanations, question design, partial credit and continuity across sessions.
 
 [Learning state schema](https://github.com/SiriZhao/recallforge-skill/blob/main/schemas/learning_state.schema.json) · [System architecture](https://github.com/SiriZhao/recallforge-skill/blob/main/docs/architecture.md)
 
@@ -243,80 +245,79 @@ In a [biology lesson on photosynthesis](https://github.com/SiriZhao/recallforge-
 
 ## Technical toolkit
 
-| Area | Tools and examples |
+| Area | How I use it |
 | --- | --- |
-| **Code** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>I use Python to record algorithm traces and compare solutions across languages in CodeTrail. |
-| **AI apps** | `LLM APIs` `llama.cpp` `GGUF`<br>I run writing prompts in CleanText with local and cloud models and compare the edits with the original. |
-| **Agents** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>Agents share a research snapshot in Alpha Mosaic. RecallForge saves a learner’s progress between sessions. |
-| **Vision** | `OpenCV` `YOLO` `Kalman` `IMM` `IDF1`<br>I replay close encounters and measure both identity continuity and forecast error. |
-| **Edge** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `NVDEC` `TensorRT` `CUDA Graphs`<br>I trace two video streams from capture through hardware decoding and detection. |
-| **Robotics** | `ROS 2 Jazzy` `DDS` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>I test message timing in replay. Our team studies localization and crop-row navigation in simulation. |
-| **Systems** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `Web Workers` `WebAssembly`<br>I compile one Rust parser for both the desktop and browser editions of CleanText. |
-| **Docs** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>I preserve table structure and editable equations when moving notes between Markdown and Word. |
-| **Data** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>I align 10-K filings with market prices by filing date and compare turnover, drawdowns and returns. |
-| **Code protection** | `JavaScript` `SHA-256`<br>CodeTrail’s release build shortens internal JavaScript identifiers and checks that grading stays consistent. I publish checksums for downloads and I’m exploring code encryption and key management for offline apps. |
-| **DevOps** | `Git` `GitHub Actions` `Docker` `pytest` `Vitest` `Playwright` `Ruff` `Pyright`<br>I use shell scripts and PowerShell to automate regression tests, browser checks and cross-platform builds. |
+| **Tracking** | `OpenCV` `YOLO` `Kalman` `IMM` `IDF1`<br>I replay crossings to spot identity swaps and measure how far each forecast lands from the observed position. |
+| **Edge AI** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `NVDEC` `TensorRT` `CUDA Graphs`<br>I bring two camera feeds into the Jetson and time decoding and inference separately. |
+| **Robotics** | `ROS 2 Jazzy` `DDS` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>I map a simulated field in Gazebo, localize the robot and test how it gets around obstacles between crop rows. |
+| **Programming** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>I record each step of an algorithm in CodeTrail so students can compare implementations. |
+| **AI agents** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>Agents can pick up an existing backtest in Alpha Mosaic or resume a lesson in RecallForge. |
+| **Applied AI** | `LLM APIs` `llama.cpp` `GGUF`<br>In CleanText, I compare edits from local and cloud models against the original text. |
+| **Software** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `Web Workers` `WebAssembly`<br>I compile one Rust parser for a desktop app and a browser worker. |
+| **Documents** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>I convert lab notes to Word while keeping tables and equations editable. |
+| **Data analysis** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>I match 10-K filings to market data by publication date and compare turnover, drawdowns and returns. |
+| **Code protection** | `JavaScript` `SHA-256`<br>I check that CodeTrail grades answers the same way after its build renames internal identifiers. I publish download checksums and study code encryption and key management for offline apps. |
+| **Testing** | `Git` `GitHub Actions` `Docker` `pytest` `Vitest` `Playwright` `Ruff` `Pyright`<br>I use shell and PowerShell scripts to run regression tests, check browser interactions and package releases across platforms. |
 
 ## Areas of interest
 
-#### Software I want to build
+#### In the lab
 
-- **Applied AI.** Writing tools that let me compare a suggested edit with my draft and keep the parts I like.
-- **AI agents and multi-agent systems.** Ways for agents to share evidence while pursuing different explanations.
-- **Software systems and algorithm engineering.** Taking an algorithm from a notebook to a repeatable experiment and then to a device.
+- **Computer vision and perception** · Reconnecting a track after a target disappears from view.
+- **Embedded systems and edge AI** · Deciding what to run on the camera and what to send to the Jetson.
+- **Robotics and intelligent machines** · Timing the steps between a camera exposure and the first movement of the chassis.
+- **Smart and precision agriculture** · Choosing routes and camera angles that account for row spacing and overlapping leaves.
 
-#### Questions I’m working on
+#### In my software projects
 
-- **Computer vision and perception.** When an object disappears behind a leaf, how can the tracker recognize it as it comes back into view?
-- **Embedded systems and edge AI.** What should run on the camera, and what can wait for the host computer?
-- **Robotics and intelligent machines.** How can I line up the moment a camera sees a change with the moment the chassis responds?
+- **Applied AI** · Finding the right moment for an assistant to step in while I write or study.
+- **AI agents and multi-agent systems** · Testing competing explanations against the same data.
+- **Software systems and algorithm engineering** · Measuring speed, memory use and prediction error when I move an algorithm onto a device.
 
 #### Where I’d like to take this work
 
-- **Intelligent driving and autonomous systems.** I want to study how a vehicle combines sensor readings to anticipate the paths of nearby road users.
-- **Smart and precision agriculture.** I’m interested in how a robot can plan a route between crop rows that gives its cameras a better view of the plants.
-- **Intelligent manufacturing and industrial automation.** I’d like to explore how visual inspection can guide adjustments on a production line.
+- **Intelligent driving and autonomous systems** · I’d like to learn how vehicles combine camera and sensor data to predict the motion of pedestrians and other vehicles.
+- **Smart manufacturing and industrial automation** · I’m interested in how machines adjust their actions in response to visual inspections on a production line.
 
-## Learning and engineering
+## How I work
+
+One of my favorite tests for CleanText is a document with a single fraction. I export it to Word, open the file and change the numerator. A screenshot of the equation can look perfect and still fail that test.
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/learning-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/learning-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/learning-dark.svg">
-  <img src="assets/profile/learning-light.svg" alt="Explore, learn, design, experiment, build, validate and iterate" width="100%">
+  <img src="assets/profile/learning-light.svg" alt="Write a fraction, export to Word, edit the numerator and save the test case." width="100%">
 </picture>
 
-One of my test documents is a single paragraph with a fraction in it. I import it from Word, export it again and try to edit the numerator. That tiny example gives me a reason to read the file format specification and a regression test I can keep.
-
-I write down what the software should do before I build it. I use AI tools to find references, compare designs and think of test cases. For experiments, I keep the data and evaluation method together. For open-source releases, I include examples that others can run and change.
+I start with a small example like this and write down what should happen. I read the relevant specifications and use AI to compare approaches and suggest test cases. I put examples and instructions in the repository so I can rerun them after a change and others can try them with their own data.
 
 ## Other projects
 
-- [**RecallForge AI**](https://github.com/SiriZhao/recallforge-ai) · Turn PDFs, slides and scans into practice exams and Anki cards. Each excerpt links back to its page or slide. [v0.6.0](https://github.com/SiriZhao/recallforge-ai/releases/tag/v0.6.0)
-- [**Meridian Alpha**](https://github.com/SiriZhao/meridian-alpha) · A portfolio simulator with a SQLite ledger. I can return to an earlier decision and review the market data and risk checks behind it.
+- [**RecallForge AI**](https://github.com/SiriZhao/recallforge-ai) · Make practice exams and Anki cards from PDFs, slides and scans. Each excerpt links back to the source page or slide. [v0.6.0](https://github.com/SiriZhao/recallforge-ai/releases/tag/v0.6.0)
+- [**Meridian Alpha**](https://github.com/SiriZhao/meridian-alpha) · A SQLite ledger records simulated trades alongside the market data and risk checks that informed each decision.
 
 ## Open source contributions
 
 **CC Switch · Qwen Token Plan** · [PR #11056](https://github.com/farion1231/cc-switch/pull/11056)
 
-I use CC Switch to manage several AI providers. Every time I wanted to check my Qwen allowance, I had to open a separate dashboard. I picked up a [community request](https://github.com/farion1231/cc-switch/issues/7484) to put the remaining quota and reset countdown on the provider card. The card and system tray now share a single quota query.
+I used to open a separate dashboard to see how much of my Qwen plan I had left. [Other CC Switch users wanted a shortcut too.](https://github.com/farion1231/cc-switch/issues/7484) My patch puts the balance and reset countdown on the provider card. The card and the system tray share one request.
 
-What if you switch from key A to B and back to A before the first request finishes? I gave each change a revision number so the card can tell the two replies for A apart and show the latest one.
-
-## Collaboration
-
-I’m interested in research collaborations and internships in applied AI, software systems, computer vision, embedded computing and robotics. If you use one of my projects, I’d love to hear what you tried and what you’d change.
+One detail took some care. If you switch keys twice in quick succession, the first reply can arrive last. I number each switch so an old reply can’t overwrite the current balance.
 
 ## GitHub contributions
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
-  <img src="assets/generated/activity-light.svg" alt="A blue snake collects teal squares across my GitHub contribution calendar for the past year" width="100%">
+  <img src="assets/generated/activity-light.svg" alt="A snake follows my GitHub contribution calendar over the past year." width="100%">
 </picture>
 
 [Explore my repositories](https://github.com/SiriZhao?tab=repositories)
 
-## Connect
+## Get in touch
 
-<p align="center">Working on a similar problem? I’d love to compare notes.</p>
-<p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">CleanText discussions</a> · <a href="#user-content-about-me">Back to top ↑</a></p>
+I’m looking for research collaborations and internships in **embodied AI, autonomous driving and AI agent development**. I’d be especially interested in work on robot perception and control, motion forecasting, deploying models on edge devices or getting several agents to tackle a problem together.
+
+If you’re working on a simulator, a field robot or a tool for AI agents, I’d love to hear what you’re trying to figure out. My contact details are in my [résumé](https://sirizhao.github.io/#resume).
+
+<p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">CleanText discussions</a> · <a href="#user-content-about-me">Back to top ↑</a></p>

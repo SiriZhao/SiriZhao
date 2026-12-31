@@ -27,14 +27,13 @@ ENGLISH = "README.md"
 CHINESE = "README.zh-CN.md"
 LEGACY = "README.en.md"
 READMES = [ENGLISH, CHINESE, LEGACY]
-PROJECTS = ["CleanText Studio", "PestMotion", "CodeTrail", "Alpha Mosaic", "RecallForge Skill"]
+PROJECTS = ["PestMotion", "CleanText Studio", "Alpha Mosaic", "CodeTrail", "RecallForge Skill"]
 SECTIONS = [
     ("About me", "关于我"), ("Featured projects", "代表项目"),
     ("Technical toolkit", "技术与工具"), ("Areas of interest", "探索方向"),
-    ("Learning and engineering", "学习与工程实践"),
+    ("How I work", "我怎么做项目"),
     ("Other projects", "其他项目"), ("Open source contributions", "开源贡献"),
-    ("Collaboration", "交流与合作"),
-    ("GitHub contributions", "GitHub 贡献"), ("Connect", "联系与交流"),
+    ("GitHub contributions", "GitHub 贡献"), ("Get in touch", "交流与合作"),
 ]
 NETWORK = "--network" in sys.argv
 
@@ -101,17 +100,24 @@ def check_page(text: str, lang: int) -> list[str]:
     interests = sections.get(SECTIONS[3][lang], "")
     if len(re.findall(r"^- \*\*.+?\*\*", interests, re.M)) != 9:
         failures.append(f"{name}: expected nine areas of interest")
-    research = text.partition("### " + expected[1])[2].partition("### " + expected[2])[0]
+    research = text.partition("### " + expected[0])[2].partition("### " + expected[1])[0]
     tracks = re.findall(r"^#### (\w+) · ", research, re.M)
-    if tracks != ["Algorithm", "Vision", "Robotics"]:
+    if tracks != (["Algorithm", "Vision", "Robotics"], ["算法", "视觉", "机器人"])[lang]:
         failures.append(f"{name}: check PestMotion research sections: {tracks}")
+    for term in ("Jetson Orin NX", "Gazebo", "YOLO", "RoboMaster", "Nav2"):
+        if term not in research:
+            failures.append(f"{name}: missing {term} in the robotics section")
+    contact = sections.get(SECTIONS[-1][lang], "")
+    areas = (("embodied AI", "autonomous driving", "AI agent"), ("具身智能", "智能驾驶", "AI Agent"))
+    if not all(term in contact for term in areas[lang]):
+        failures.append(f"{name}: collaboration interests are incomplete")
     if READMES[1 - lang] not in all_local[name]:
         failures.append(f"{name}: missing language switch")
     pictures = re.findall(r"<picture>(.*?)</picture>", text, re.S)
     home = ("https://sirizhao.github.io/", "https://sirizhao.github.io/zh/")[lang]
     # Use a block wrapper so GFM keeps the multiline picture inside its link.
     if (not pictures or f'<div>\n<a href="{home}"><picture>{pictures[0]}</picture></a>\n</div>' not in text
-            or "AI Agent / Robotics / Software" not in pictures[0]):
+            or ("Robotics / AI Agents / Software", "机器人 / AI 智能体 / 软件开发")[lang] not in pictures[0]):
         failures.append(f"{name}: expected a linked, localized portfolio banner with the current keywords")
     if not pictures or len(pictures) != text.count("<img "):
         failures.append(f"{name}: expected paired pictures")
@@ -120,6 +126,11 @@ def check_page(text: str, lang: int) -> list[str]:
         light = re.search(r'<img src="([^"]+)" alt="[^"]+" width="100%">', block)
         if not dark or not light or "-light." not in light[1] or dark[1] != light[1].replace("-light.", "-dark."):
             failures.append(f"{name}: check picture pair, width and alt text: {block}")
+        if light and not light[1].startswith("assets/generated/"):
+            if ("-zh-" in light[1]) != bool(lang):
+                failures.append(f"{name}: wrong locale for {light[1]}")
+            if light[1].endswith(".svg") and "max-width:" not in block:
+                failures.append(f"{name}: missing narrow drawing for {light[1]}")
         if "max-width:" in block and light:
             mobile = re.findall(r'media="\(max-width: 620px\)[^"]*" srcset="([^"]+)"', block)
             expected_mobile = [light[1].replace("-light.", f"-mobile-{m}.") for m in ("dark", "light")]
@@ -164,6 +175,8 @@ for name in READMES + ["docs/MAINTENANCE.md"]:
                     failures.append(f"{u}: missing SVG structure or description")
                 if re.search(r"<script|<foreignObject|\bhref\s*=|\bon\w+\s*=|url\((?!#)|@import", raw, re.I):
                     failures.append(f"{name}: SVG {u} contains script or external reference")
+                if "-zh-" in u and not re.search(r"[\u4e00-\u9fff]", "".join(root.itertext())):
+                    failures.append(f"{u}: Chinese illustration has no Chinese labels")
                 if u.startswith("assets/generated/activity-") and not all(
                     key in raw for key in ("@keyframes", 'class="s ', "prefers-reduced-motion")
                 ):
@@ -190,7 +203,7 @@ def localized_links(name):
 
 
 def localized_asset(path, language):
-    return re.sub(rf"^(assets/projects/codetrail-(?:project-|written-)?){language}-", r"\1", path)
+    return re.sub(rf"-{language}(?=-|\.)", "", path)
 
 
 diff = localized_links(READMES[0]) ^ localized_links(READMES[1])

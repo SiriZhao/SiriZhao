@@ -12,7 +12,7 @@ THEMES = {
                  blue="#90BFFF", teal="#72D4CE", leaf="#99D9AF", gold="#F0C581",
                  line="#334C61"),
 }
-SANS = "Segoe UI, Helvetica, Arial, sans-serif"
+SANS = "Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
 SERIF = "Georgia, Times New Roman, serif"
 MONO = "Consolas, Menlo, monospace"
 
@@ -63,7 +63,7 @@ def orbit(p):
     return "\n".join(ellipse for _, ellipse in sorted(sections))
 
 
-def hero(p, narrow=False):
+def hero(p, zh, narrow):
     w, h = (560, 202) if narrow else (960, 272)
     x, y, scale = (432, 102, .58) if narrow else (728, 133, 1)
     a = [f'<linearGradient id="signal" x1="0" x2="1"><stop stop-color="{p["teal"]}"/>'
@@ -75,21 +75,18 @@ def hero(p, narrow=False):
          path("M-210 0H210M0 -120V120", p["line"], 1),
          path("M-169 -90h22m-11 -11v22M141 90h22m-11 -11v22", p["soft"], 1.5),
          orbit(p), "</g>"]
-    left = 21 if narrow else 44
-    a.extend([label(left, 32 if narrow else 43, "NANJING AGRICULTURAL UNIVERSITY",
-                    p["teal"], 14 if narrow else 17, 650, track=.4 if narrow else 1.7),
-              label(left - 4, 109 if narrow else 151, "Siri Zhao", p["ink"],
-                    60 if narrow else 89, 700, track=-2.6 if narrow else -4),
-              label(left, 149 if narrow else 204, "AI Agent  /  Robotics  /  Software", p["blue"],
-                    17 if narrow else 27, 600),
-              label(left, 181 if narrow else 242, "UNDERGRADUATE  ·  2025 COHORT",
-                    p["soft"], 15 if narrow else 18, 500, font=MONO, track=1)])
-    return svg("Siri Zhao", "Nanjing Agricultural University, 2025 cohort. "
-               "AI Agent, Robotics and Software.", w, h, a, p)
 
-
-
-
+    x = 23 if narrow else 42
+    school = "南京农业大学   /   2025 级本科生" if zh else "NANJING AGRICULTURAL UNIVERSITY"
+    fields = "机器人  /  AI 智能体  /  软件开发" if zh else "Robotics  /  AI Agents  /  Software"
+    study = "主修农学  ·  辅修计算机科学与技术" if zh else "Undergraduate  ·  2025 cohort"
+    a.extend([
+        label(x, 36 if narrow else 38, school, p["teal"], (19 if zh else 14) if narrow else (21 if zh else 17), 650, track=.3 if narrow else 1.2),
+        label(x-3, 106 if narrow else 148, "Siri Zhao", p["ink"], 60 if narrow else 88, 700, track=-2.8),
+        label(x, 147 if narrow else 199, fields, p["blue"], 19 if zh and narrow else 17 if narrow else 26, 650),
+        label(x, 179 if narrow else 238, study, p["soft"], 17 if narrow else 20)
+    ])
+    return svg("Siri Zhao", " · ".join((school, fields, study)), w, h, a, p)
 
 
 # Each glyph uses a 48-unit square. Shared strokes keep small figures legible.
@@ -111,43 +108,6 @@ GLYPHS = {
 def glyph(name, x, y, color, scale=1):
     return (f'<g transform="translate({x} {y}) scale({scale})">' +
             path(GLYPHS[name], color, 2.65) + "</g>")
-
-
-def cards(p, title, desc, items, accent):
-    """Parallel product and architecture cards."""
-    w = 840
-    n = len(items)
-    step = (w - 24) // n
-    ink, key = p["ink"], p[accent]
-    a = [label(26, 40, title.upper(), key, 18, 650, track=1.9),
-         path("M731 33h81", key, 2)]
-    for i, (symbol, heading, line1, line2) in enumerate(items):
-        cx = 12 + step // 2 + i * step
-        x = cx - step // 2 + 11
-        a.extend([rect(x, 62, step - 22, 174, p["panel"], p["line"]),
-                  glyph(symbol, cx - 20, 78, key, .84),
-                  label(cx, 150, heading, ink, 24, 650, "middle"),
-                  label(cx, 185, line1, p["soft"], 20, 500, "middle"),
-                  label(cx, 212, line2, p["soft"], 20, 500, "middle")])
-    return svg(title, desc, w, 258, a, p)
-
-
-def ecosystem(p):
-    return cards(p, "CleanText Studio   /   Products", "Four ways to work with structured text.", [
-        ("desktop", "Desktop", "Windows", "macOS · Linux"),
-        ("web", "Web", "Browser", "Web Workers"),
-        ("phone", "JingWen", "WeChat", "Mini Program"),
-        ("bridge", "Anna Edition", "Executa", "DOCX · TXT"),
-    ], "teal")
-
-
-def architecture(p):
-    return cards(p, "CleanText Studio   /   v3.5.0",
-                 "Desktop and Web share a Rust table scanner through a native library and WebAssembly.", [
-        ("desktop", "Desktop", "Tauri 2 · React 19", "Python sidecar"),
-        ("layers", "Table scanner", "Rust · cts-structure", "Native library · WASM"),
-        ("web", "Web", "React 19 · Workers", "KaTeX · DOCX"),
-    ], "teal")
 
 
 def motion_sketch(index, p):
@@ -203,157 +163,239 @@ def motion_sketch(index, p):
     return a
 
 
-def pestmotion(p, narrow=False):
-    title = "PestMotion   /   Agricultural robotics"
-    desc = ("Two cameras supply full frames and crops. Motion forecasts span 50, 100 and "
-            "250 ms. A separate robot simulation explores routes between crop rows.")
-    w, h = (468, 548) if narrow else (900, 338)
-    a = [label(22, 37, "PESTMOTION   /   AGRICULTURAL ROBOTICS", p["soft"],
-               16 if narrow else 18, 650, track=1.1 if narrow else 1.7)]
-    items = [("Vision", "Dual 1080p feeds", "K230 · Jetson Orin NX"),
-             ("Algorithm", "Tracking & prediction", "50 · 100 · 250 ms"),
-             ("Robotics", "Crop-row simulation", "ROS 2 · Gazebo")]
-    for i, (name, line1, line2) in enumerate(items):
-        left, top = (14, 56 + i * 162) if narrow else (18 + i * 297, 58)
-        color = (p["blue"], p["teal"], p["leaf"])[i]
-        a.append(rect(left, top, 440 if narrow else 270, 151 if narrow else 260, p["panel"], p["line"]))
-        dx, dy = (left + 9, top + 20) if narrow else (left + 42, top + 17)
+def heading(p, width, title, side):
+    return [path("M26 26v17", p["teal"], 4),
+            label(40, 42, title, p["ink"], 23, 650),
+            label(width-23, 41, side, p["teal"], 18, 600, "end")]
+
+
+def pestmotion(p, zh, narrow):
+    """The camera, track and map represent three different parts of the project."""
+    title = "PestMotion"
+    caption = "农业机器人" if zh else "Agricultural robotics"
+    items = [
+        ("双路视觉", "全图和局部一起看", "K230  →  Jetson Orin NX"),
+        ("运动预测", "跟踪每个目标", "50、100、250 毫秒"),
+        ("机器人仿真", "在作物行间规划路线", "ROS 2  ·  Gazebo"),
+    ] if zh else [
+        ("Two cameras", "Full frames and crops", "K230  →  Jetson Orin NX"),
+        ("Motion prediction", "One track per target", "50, 100 and 250 ms"),
+        ("Robot simulation", "Routes between rows", "ROS 2  ·  Gazebo"),
+    ]
+    w, h = (496, 562) if narrow else (960, 348)
+    a = heading(p, w, title, caption)
+    for i, (name, action, note) in enumerate(items):
+        x, y = (16, 63 + 163*i) if narrow else (20 + i*312, 66)
+        key = p[("blue", "teal", "leaf")[i]]
+        a.append(rect(x, y, 464 if narrow else 296, 153 if narrow else 261, p["panel"], p["line"]))
+        dx, dy = (x+11, y+20) if narrow else (x+57, y+16)
         a.extend([f'<g transform="translate({dx} {dy})">', *motion_sketch(i, p), "</g>"])
-        tx = left + 209 if narrow else left + 135
-        ty = top + 53 if narrow else top + 165
-        align = "start" if narrow else "middle"
-        a.extend([label(tx, ty, name, color, 27, 650, align),
-                  label(tx, ty + 35, line1, p["ink"], 21, 500, align),
-                  label(tx, ty + 63, line2, p["soft"], 19, 500, align)])
-    return svg(title, desc, w, h, a, p)
+        tx, ty, align = (x+210, y+53, "start") if narrow else (x+148, y+163, "middle")
+        a.extend([label(tx, ty, name, key, 27 if zh else 25, 650, align),
+                  label(tx, ty+36, action, p["ink"], 22, 500, align),
+                  label(tx, ty+66, note, p["soft"], 19, 500, align)])
+    return svg(title, caption + " · " + " / ".join(" · ".join(r) for r in items), w, h, a, p)
 
 
-def alpha(p, narrow=False):
-    """Native connector and paired backtests from docs/agent-suite.md and docs/reference/nvda-stress.csv."""
-    w, h = (468, 574) if narrow else (900, 320)
-    ink, soft, key = p["ink"], p["soft"], p["blue"]
-    a = [label(24, 38, "ALPHA MOSAIC   /   AGENT RESEARCH", key, 18, 650, track=1.5)]
-    # A tile represents one tool on the corresponding local MCP server.
-    x = 22 if narrow else 18
-    groups = [("Research", 10, key), ("Evidence", 4, p["teal"]), ("Lab", 14, p["leaf"])]
-    a.extend([rect(x, 58, 424, 242, p["panel"], p["line"]),
-              label(x + 22, 99, "6 Skills", ink, 26, 650),
-              path(f"M{x+126} 90h40m-8-8 8 8-8 8", key, 2.5),
-              label(x + 188, 99, "3 MCP servers", ink, 26, 650),
-              label(x + 22, 131, "Local servers", soft, 20),
-              label(x + 402, 131, "28 tools", soft, 20, 600, "end"),
-              path(f"M{x+22} 146h380", p["line"], 1.5)])
-    for i, (name, n, accent) in enumerate(groups):
-        y = 179 + 44 * i
-        a.extend([label(x + 22, y, name, ink, 22, 550),
-                  label(x + 402, y, str(n), accent, 23, 650, "end", MONO)])
-        for j in range(n):
-            a.append(rect(x + 142 + 15 * j, y - 16, 11, 18, accent, radius=3))
-
-    # The two bars share a zero baseline. Both runs use the same one-way costs.
-    x, y = (22, 313) if narrow else (458, 58)
-    a.extend([rect(x, y, 424, 242, p["panel"], p["line"]),
-              label(x + 22, y + 41, "Net CAGR vs. SPTR", ink, 26, 650),
-              label(x + 22, y + 73, "Backtest  ·  2015–2025  ·  15 bp per side", soft, 20),
-              path(f"M{x+22} {y+88}h380", p["line"], 1.5)])
-    zero = x + 166
-    for i, (name, gap, accent) in enumerate([("Baseline", 0.56, p["teal"]),
-                                              ("Excluding NVDA", -0.28, p["gold"])]):
-        baseline = y + 123 + 66 * i
-        length = round(abs(gap) * 375)
-        a.extend([label(x + 22, baseline, name, ink, 22, 550),
-                  label(x + 402, baseline, f"{gap:+.2f} pp".replace("-", "−"), accent, 23, 650, "end", MONO),
-                  path(f"M{x+22} {baseline+21}h380", p["line"], 1.5),
-                  rect(zero if gap > 0 else zero - length, baseline + 14, length, 14, accent, radius=5),
-                  path(f"M{zero} {baseline+10}v22", ink, 2)])
-    return svg("Alpha Mosaic", "Six Skills use 28 tools across three local MCP servers "
-               "(Research 10, Evidence 4, Lab 14). "
-               "In the 2015–2025 backtest at 15 bp per side, the net CAGR gap versus SPTR "
-               "was +0.56 percentage points at baseline and −0.28 after excluding NVDA.", w, h, a, p)
+def ecosystem(p, zh, narrow):
+    w, h = (484, 438) if narrow else (940, 261)
+    title = "CleanText Studio"
+    caption = "四种用法" if zh else "Four editions"
+    a = heading(p, w, title, caption)
+    items = [
+        ("desktop", "桌面版", "批量整理文档", "本地模型与云端 AI"),
+        ("web", "网页版", "在浏览器中转换", "文件留在本机"),
+        ("phone", "微信小程序", "净文", "在手机上导出 Word"),
+        ("bridge", "Anna 版", "在 AI 工作区写作", "导入和导出 DOCX"),
+    ] if zh else [
+        ("desktop", "Desktop", "Batch conversion", "Local or cloud AI"),
+        ("web", "Web", "In your browser", "Local processing"),
+        ("phone", "JingWen", "WeChat mini app", "Export to Word"),
+        ("bridge", "Anna Edition", "AI workspace", "DOCX import/export"),
+    ]
+    for i, (symbol, name, use, extra) in enumerate(items):
+        x, y = (16+i%2*232, 62+i//2*184) if narrow else (16+i*230, 62)
+        cx = x + 109
+        ink = p["blue" if i%2==0 else "teal"]
+        a += [rect(x, y, 218, 173, p["panel"], p["line"]),
+              glyph(symbol, cx-21, y+14, ink, .88),
+              label(cx, y+88, name, p["ink"], 24, 650, "middle"),
+              label(cx, y+122, use, ink, 20, 550, "middle"),
+              label(cx, y+150, extra, p["soft"], 19, 500, "middle")]
+    return svg(title, caption+" · "+" / ".join(" · ".join(i[1:]) for i in items), w, h, a, p)
 
 
-def recall(p):
-    key = p["gold"]
-    a = [label(26, 40, "RECALLFORGE   /   THE LEARNING CYCLE", key, 18, 650, track=1.8),
-         path("M731 33h81", key),
-         path("M105 110H735A80 80 0 0 1 815 190V202Q815 264 753 264H87Q25 264 25 202V190"
-              "Q25 110 98 110", key, 2.2),
-         path("M82 103l10 7-10 7", key, 2.4),
-         rect(294, 242, 252, 38, p["bg"]),
-         label(420, 271, "Saved study state", key, 22, 600, "middle")]
-    for i, (symbol, name, caption) in enumerate([("book", "Study", "Topic map"),
-                                                 ("recall", "Recall", "New questions"),
-                                                 ("feedback", "Feedback", "Step scoring"),
-                                                 ("repeat", "Retest", "Weak points")]):
-        x = 138 + 188 * i
-        a.extend([dot(x, 110, 40, p["panel"], key, 2), glyph(symbol, x - 22, 88, key, .92),
-                  label(x, 189, name, p["ink"], 26, 650, "middle"),
-                  label(x, 221, caption, p["soft"], 21, 500, "middle")])
-        if i:
-            a.append(path(f"M{x-100} 103l8 7-8 7", key, 2.4))
-    return svg("RecallForge Skill", "Lessons, original questions, feedback and retesting. "
-               "Saved progress informs the next lesson.", 840, 298, a, p)
-
-
-def codetrail(p):
-    """Illustrate the three right shifts in the array insertion exercise."""
-    key = p["teal"]
-    a = [label(32, 52, "38 LANGUAGES   /   12 STUDY PLANS", key, 18, 650, track=1.25),
-         label(30, 119, "CodeTrail", p["ink"], 58, 600, font=SERIF),
-         label(33, 161, "944 lessons   ·   3,064 exercises", p["soft"], 23),
-         rect(428, 18, 392, 164, p["panel"], p["line"])]
-    for row, values in enumerate(((3, 5, 8, 9, 12), (3, 5, 7, 8, 9, 12))):
-        y = 57 + 86 * row
-        for col, value in enumerate(values):
-            x = 474 + 60 * col
-            new = value == 7
-            ink = p["panel"] if new else p["blue"] if value > 7 else p["soft"]
-            a.extend([rect(x - 24, y - 22, 48, 44, key if new else p["bg"],
-                           key if new else p["line"], 8),
-                      label(x, y + 8, str(value), ink, 24, 650, "middle", MONO)])
-    for x in (594, 654, 714):
-        a.append(path(f"M{x} 86l55 28m-4-10 4 10-11 2", p["blue"], 2.5))
-    return svg("CodeTrail", "Insert 7 at index 2. The values 12, 9 and 8 each move one place "
-               "to the right.", 840, 200, a, p)
-
-
-def method(p, narrow=False):
-    steps = ["Explore", "Learn", "Design", "Experiment", "Build", "Validate", "Iterate"]
+def architecture(p, zh, narrow):
+    """Put the shared Rust source between the two consumers."""
+    w, h = (488, 428) if narrow else (950, 244)
+    title = "一套表格解析器" if zh else "One table parser"
+    a = heading(p, w, title, "CleanText Studio")
+    blocks = [
+        ("desktop", "桌面版", "Tauri 2  ·  Python"),
+        ("layers", "Rust 表格解析器", "原生库 / WebAssembly"),
+        ("web", "网页版", "React 19  ·  Web Worker"),
+    ] if zh else [
+        ("desktop", "Desktop", "Tauri 2  ·  Python"),
+        ("layers", "Rust table parser", "Native library / WASM"),
+        ("web", "Web", "React 19  ·  Web Worker"),
+    ]
+    for i, (icon, name, notes) in enumerate(blocks):
+        x, y = (19, 62+i*126) if narrow else (19+i*324, 65)
+        width = 450 if narrow else 264
+        color = p["teal" if i==1 else "blue"]
+        a.append(rect(x, y, width, 94 if narrow else 159, p["panel"], color if i==1 else p["line"]))
+        a.append(glyph(icon, x+26 if narrow else x+112, y+25 if narrow else y+18, color, .84))
+        tx, ty, anchor = (x+95, y+41, "start") if narrow else (x+132, y+96, "middle")
+        a.extend([label(tx, ty, name, color, 24, 650, anchor),
+                  label(tx, ty+32, notes, p["soft"], 20, 500, anchor)])
     if narrow:
-        a = [path("M488 38Q520 38 520 80T483 122h-13m7-7-7 7 7 7", p["teal"])]
-        for x, y, direction in [(105, 38, 1), (224, 38, 1), (350, 38, 1), (360, 122, -1), (190, 122, -1)]:
-            a.append(path(f"M{x} {y}h{direction*18}m{-direction*6}-6 {direction*6} 6 {-direction*6} 6", p["teal"]))
-        for i, (name, x) in enumerate(zip(steps, [56, 173, 296, 430, 420, 265, 102])):
-            a.append(label(x, 45 if i < 4 else 129, name, p["ink"], 21, 600, "middle"))
-        return svg("Learning through experiments", " → ".join(steps), 540, 160, a, p)
-    a = [path("M64 48H776", p["line"], 3)]
-    for i, name in enumerate(steps):
-        x = [64, 175, 284, 420, 550, 658, 776][i]
-        accent = p["teal" if i < 3 else "blue" if i < 5 else "leaf"]
-        a.extend([dot(x, 48, 20, p["panel"], accent, 2),
-                  label(x, 55, str(i + 1), accent, 20, 600, "middle", MONO),
-                  label(x, 102, name, p["ink"], 21, 600, "middle")])
-    return svg("Learning through experiments", " → ".join(steps), 840, 132, a, p)
+        a.extend([path("M244 160v24m-6-6 6 6 6-6", p["teal"], 2.5),
+                  path("M244 310v-24m-6 6 6-6 6 6", p["teal"], 2.5)])
+    else:
+        a.extend([path("M292 143h42m-8-8 8 8-8 8", p["teal"], 2.5),
+                  path("M658 143h-42m8-8-8 8 8 8", p["teal"], 2.5)])
+    return svg(title, " · ".join(" ".join(a[1:]) for a in blocks), w, h, a, p)
+
+
+def alpha(p, zh, narrow):
+    """One dot per tool. Both bars share the same scale and zero."""
+    w, h = (474, 598) if narrow else (944, 336)
+    a = heading(p, w, "Alpha Mosaic", "2015 – 2025")
+    x = 16
+    a.extend([rect(x, 65, 442, 250, p["panel"], p["line"]),
+              label(x+22, 108, "6 个智能体技能  ·  3 个 MCP 服务" if zh else "6 skills  ·  3 MCP servers", p["ink"], 26, 650),
+              label(x+22, 143, "共 28 个研究工具" if zh else "28 tools across three services", p["soft"], 19),
+              path(f"M{x+22} 160h398", p["line"], 1.5)])
+    for i, total in enumerate((10, 4, 14)):
+        name = (("研究","核对","实验") if zh else ("Research","Evidence","Experiments"))[i]
+        y = 193+i*45
+        ink = p[("blue","teal","leaf")[i]]
+        a.append(label(x+22, y, name, p["ink"], 21, 600))
+        for j in range(total):
+            a.append(dot(x+164+j*16, y-7, 5.5, ink))
+        a.append(label(x+415, y, str(total), ink, 22, 650, "end", MONO))
+    x, y = (16,331) if narrow else (486,65)
+    title = "策略与指数的年化收益差" if zh else "Annualized return vs. index"
+    a.extend([rect(x, y, 442, 250, p["panel"], p["line"]),
+              label(x+22, y+43, title, p["ink"], 26, 650),
+              label(x+22, y+77, "标普 500 全收益指数  ·  单位为百分点" if zh else "S&P 500 Total Return  ·  percentage points", p["soft"], 19)])
+    zero = x+174
+    for i, gap in enumerate((.56, -.28)):
+        name = (("可选英伟达","剔除英伟达") if zh else ("NVIDIA eligible","NVIDIA excluded"))[i]
+        color = p["teal" if i==0 else "gold"]
+        baseline = y+121+68*i
+        length = abs(gap)*375
+        a += [label(x+22, baseline, name, p["ink"], 22, 550),
+              label(x+416, baseline, f"{gap:+.2f}".replace("-", "−"), color, 24, 650, "end", MONO),
+              path(f"M{x+22} {baseline+23}h396", p["line"], 2),
+              rect(zero-length*i, baseline+16, length, 14, color, radius=5),
+              path(f"M{zero} {baseline+12}v22", p["ink"], 2)]
+    desc = ("同一策略与指数相比，可选英伟达时领先 0.56 个百分点，剔除后落后 0.28 个百分点。"
+            if zh else "The strategy led by 0.56 percentage points with NVIDIA eligible and trailed by 0.28 with it excluded.")
+    return svg("Alpha Mosaic", desc, w, h, a, p)
+
+
+def recall(p, zh, narrow):
+    """Follow one lesson around a loop, with a vertical return on phones."""
+    w, h = (476, 483) if narrow else (944, 300)
+    key = p["gold"]
+    caption = "复习一节课" if zh else "A review session"
+    a = heading(p, w, "RecallForge Skill", caption)
+    names = [("读讲义", "理清知识点"), ("合上书", "独立做一道新题"),
+             ("看反馈", "找到出错的步骤"), ("隔几天", "换道题再试试")] if zh else [
+             ("Read", "Map the topic"), ("Recall", "Try a fresh question"),
+             ("Review", "Find the missed step"), ("Revisit", "Try again later")]
+    if narrow:
+        a.append(path("M65 104V410Q65 459 115 459H399Q444 459 444 416V106Q444 62 401 62H112Q65 62 65 104", key, 2.5))
+    else:
+        a.extend([path("M126 120H816Q908 120 908 196Q908 266 832 266H112Q36 266 36 196Q36 120 126 120", key, 2.4),
+                  path("M69 117l9 4-7 7", key, 2.4)])
+    for i, (name, hint) in enumerate(names):
+        x, y = (65, 104+i*99) if narrow else (150+i*215, 120)
+        a += [dot(x, y, 33, p["panel"], key, 2.5), glyph(("book","recall","feedback","repeat")[i], x-19, y-19, key, .8)]
+        if narrow:
+            a += [label(126,y-5,name,p["ink"],24,650),
+                  label(126,y+26,hint,p["soft"],21)]
+            if i:
+                a.append(path(f"M59 {y-53}l6 7 6-7", key, 2.4))
+        else:
+            a += [label(x,201,name,p["ink"],25,650,"middle"),label(x,232,hint,p["soft"],20,500,"middle")]
+            if i:
+                a.append(path(f"M{x-115} 113l8 7-8 7", key, 2.4))
+    if narrow:
+        a.append(path("M438 258l6-7 6 7",key,2.4))
+    else:
+        a += [rect(295,248,354,38,p["bg"]),
+              label(472,273,"下次从错题接着学" if zh else "Save progress for next time",key,21,600,"middle")]
+    return svg("RecallForge Skill", " → ".join(k+" · "+v for k,v in names), w,h,a,p)
+
+
+def codetrail(p, zh, narrow):
+    w, h = (480, 338) if narrow else (922, 256)
+    title = "码途  ·  CodeTrail" if zh else "CodeTrail"
+    caption = "顺序表插入" if zh else "Array insertion"
+    a = heading(p, w, title, caption)
+    x, y = (16, 114) if narrow else (451, 28)
+    a.append(rect(x, y, 448, 201, p["panel"], p["line"]))
+    if narrow:
+        a.append(label(240, 86, "把 7 插在 5 和 8 之间，移动 3 个数" if zh else "Make room for 7 by moving 3 numbers", p["ink"],22,600,"middle"))
+    else:
+        a += [label(28,112,"把 7 插在 5 和 8 之间" if zh else "Insert 7 between 5 and 8",p["ink"],30,650),
+              label(28,163,"从右往左，依次挪动 12、9 和 8" if zh else "Shift 12, then 9, then 8 one place right.",p["soft"],21),
+              label(28,211,"共移动 3 个数" if zh else "3 values move",p["teal"],23,650)]
+    for row, values in enumerate(((3,5,8,9,12), (3,5,7,8,9,12))):
+        cy = y+49+103*row
+        for i, n in enumerate(values):
+            cx = x+54+i*68
+            color = p["panel" if n==7 else "blue" if n>7 else "soft"]
+            a += [rect(cx-27,cy-25,54,50,p["teal" if n==7 else "bg"],p["teal" if n==7 else "line"],10),
+                  label(cx,cy+9,str(n),color,26,650,"middle",MONO)]
+    for dx in (190,258,326):
+        a.append(path(f"M{x+dx} {y+81}l63 39m-4-12 4 12-13 1", p["blue"], 2.8))
+    return svg(title, "插入 7 时，12、9 和 8 分别右移一位。" if zh else "Shift 12, 9 and 8 by one place to insert 7.",w,h,a,p)
+
+
+def method(p, zh, narrow):
+    """A real case from CleanText instead of abstract stage names."""
+    w, h = (484, 320) if narrow else (922, 186)
+    steps = ["写下一个分式", "导出 Word", "单独改分子", "存成测试用例"] if zh else [
+        "Write a fraction", "Export to Word", "Edit the numerator", "Save a test case"]
+    a = []
+    for i, text in enumerate(steps):
+        x, y = (42,46+76*i) if narrow else (124+225*i,65)
+        key = p["teal" if i%2==0 else "blue"]
+        if i<3:
+            d = f"M{x} {y+21}v35m-6-6 6 6 6-6" if narrow else f"M{x+33} {y}h159m-8-7 8 7-8 7"
+            a.append(path(d,p["soft"],1.8))
+        a.extend([dot(x,y,21 if narrow else 28,p["panel"],key,2.5),
+                  label(x,y+8,str(i+1),key,24,650,"middle",MONO),
+                  label(x+55 if narrow else x, y+8 if narrow else y+72, text, p["ink"],24 if zh else 22,600,"start" if narrow else "middle")])
+    return svg("测试公式转换" if zh else "Testing equation conversion", " → ".join(steps), w,h,a,p)
 
 
 FIGURES = {
     "profile/hero": hero,
-    "profile/pestmotion-architecture": pestmotion, "profile/learning": method,
-    "profile/hero-mobile": lambda p: hero(p, narrow=True),
-    "profile/pestmotion-architecture-mobile": lambda p: pestmotion(p, narrow=True),
-    "profile/learning-mobile": lambda p: method(p, narrow=True),
-    "projects/cleantext-ecosystem": ecosystem, "projects/cleantext-architecture": architecture,
+    "profile/pestmotion-architecture": pestmotion,
+    "projects/cleantext-ecosystem": ecosystem,
+    "projects/cleantext-architecture": architecture,
     "projects/alpha-architecture": alpha,
-    "projects/alpha-architecture-mobile": lambda p: alpha(p, narrow=True),
-    "projects/recallforge-loop": recall,
     "projects/codetrail": codetrail,
+    "projects/recallforge-loop": recall,
+    "profile/learning": method,
 }
 
 
-if __name__ == "__main__":
+def render():
     for name, draw in FIGURES.items():
-        for mode, colors in THEMES.items():
-            out = ROOT / f"{name}-{mode}.svg"
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(draw(colors), encoding="utf-8", newline="\n")
-    print(f"Rendered {len(FIGURES)} illustrations in {len(THEMES)} themes.")
+        for zh in (False, True):
+            for narrow in (False, True):
+                stem = name + ("-zh" if zh else "") + ("-mobile" if narrow else "")
+                for mode, palette in THEMES.items():
+                    out = ROOT / f"{stem}-{mode}.svg"
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    out.write_text(draw(palette, zh, narrow), encoding="utf-8", newline="\n")
+    print(f"Rendered {len(FIGURES)} figures in two languages, widths and themes.")
+
+
+if __name__ == "__main__":
+    render()

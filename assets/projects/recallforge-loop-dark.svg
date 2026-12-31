@@ -1,30 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="298" viewBox="0 0 840 298" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="300" viewBox="0 0 944 300" role="img" aria-labelledby="t d">
 <title id="t">RecallForge Skill</title>
-<desc id="d">Lessons, original questions, feedback and retesting. Saved progress informs the next lesson.</desc>
-<rect x="1" y="1" width="838" height="296" rx="18" fill="#101F30" stroke="#334C61"/>
-<text x="26" y="40" fill="#F0C581" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.8">RECALLFORGE   /   THE LEARNING CYCLE</text>
-<path d="M731 33h81" stroke="#F0C581" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M105 110H735A80 80 0 0 1 815 190V202Q815 264 753 264H87Q25 264 25 202V190Q25 110 98 110" stroke="#F0C581" stroke-width="2.2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M82 103l10 7-10 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="294" y="242" width="252" height="38" rx="13" fill="#101F30" stroke="none"/>
-<text x="420" y="271" fill="#F0C581" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Saved study state</text>
-<circle cx="138" cy="110" r="40" fill="#192D41" stroke="#F0C581" stroke-width="2"/>
-<g transform="translate(116 88) scale(0.92)"><path d="M4 8Q14 5 24 12Q34 5 44 8V39Q34 36 24 43Q14 36 4 39Z M24 12V43" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="138" y="189" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Study</text>
-<text x="138" y="221" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Topic map</text>
-<circle cx="326" cy="110" r="40" fill="#192D41" stroke="#F0C581" stroke-width="2"/>
-<g transform="translate(304 88) scale(0.92)"><path d="M14 17a10 10 0 1 1 15 8q-5 3-5 8 M23 40h2" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="326" y="189" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Recall</text>
-<text x="326" y="221" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">New questions</text>
-<path d="M226 103l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="514" cy="110" r="40" fill="#192D41" stroke="#F0C581" stroke-width="2"/>
-<g transform="translate(492 88) scale(0.92)"><path d="M5 6H43V35H24L14 43V35H5Z M15 20l6 6 12-12" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="514" y="189" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Feedback</text>
-<text x="514" y="221" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Step scoring</text>
-<path d="M414 103l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="702" cy="110" r="40" fill="#192D41" stroke="#F0C581" stroke-width="2"/>
-<g transform="translate(680 88) scale(0.92)"><path d="M6 21A18 18 0 0 1 38 13L42 18M42 7v11H31M42 27A18 18 0 0 1 10 35L6 30M6 41V30H17" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
-<text x="702" y="189" fill="#F3F7FB" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Retest</text>
-<text x="702" y="221" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Weak points</text>
-<path d="M602 103l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<desc id="d">Read · Map the topic → Recall · Try a fresh question → Review · Find the missed step → Revisit · Try again later</desc>
+<rect x="1" y="1" width="942" height="298" rx="18" fill="#101F30" stroke="#334C61"/>
+<path d="M26 26v17" stroke="#72D4CE" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="42" fill="#F3F7FB" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">RecallForge Skill</text>
+<text x="921" y="41" fill="#72D4CE" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">A review session</text>
+<path d="M126 120H816Q908 120 908 196Q908 266 832 266H112Q36 266 36 196Q36 120 126 120" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M69 117l9 4-7 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="150" cy="120" r="33" fill="#192D41" stroke="#F0C581" stroke-width="2.5"/>
+<g transform="translate(131 101) scale(0.8)"><path d="M4 8Q14 5 24 12Q34 5 44 8V39Q34 36 24 43Q14 36 4 39Z M24 12V43" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="150" y="201" fill="#F3F7FB" font-size="25" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Read</text>
+<text x="150" y="232" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Map the topic</text>
+<circle cx="365" cy="120" r="33" fill="#192D41" stroke="#F0C581" stroke-width="2.5"/>
+<g transform="translate(346 101) scale(0.8)"><path d="M14 17a10 10 0 1 1 15 8q-5 3-5 8 M23 40h2" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="365" y="201" fill="#F3F7FB" font-size="25" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Recall</text>
+<text x="365" y="232" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Try a fresh question</text>
+<path d="M250 113l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="580" cy="120" r="33" fill="#192D41" stroke="#F0C581" stroke-width="2.5"/>
+<g transform="translate(561 101) scale(0.8)"><path d="M5 6H43V35H24L14 43V35H5Z M15 20l6 6 12-12" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="580" y="201" fill="#F3F7FB" font-size="25" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Review</text>
+<text x="580" y="232" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Find the missed step</text>
+<path d="M465 113l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="795" cy="120" r="33" fill="#192D41" stroke="#F0C581" stroke-width="2.5"/>
+<g transform="translate(776 101) scale(0.8)"><path d="M6 21A18 18 0 0 1 38 13L42 18M42 7v11H31M42 27A18 18 0 0 1 10 35L6 30M6 41V30H17" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="795" y="201" fill="#F3F7FB" font-size="25" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Revisit</text>
+<text x="795" y="232" fill="#B0C7D8" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Try again later</text>
+<path d="M680 113l8 7-8 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="295" y="248" width="354" height="38" rx="13" fill="#101F30" stroke="none"/>
+<text x="472" y="273" fill="#F0C581" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Save progress for next time</text>
 </svg>

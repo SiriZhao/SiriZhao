@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="320" viewBox="0 0 484 320" role="img" aria-labelledby="t d">
+<title id="t">测试公式转换</title>
+<desc id="d">写下一个分式 → 导出 Word → 单独改分子 → 存成测试用例</desc>
+<rect x="1" y="1" width="482" height="318" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<path d="M42 67v35m-6-6 6 6 6-6" stroke="#455F75" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="42" cy="46" r="21" fill="#FFFFFF" stroke="#096C70" stroke-width="2.5"/>
+<text x="42" y="54" fill="#096C70" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">1</text>
+<text x="97" y="54" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">写下一个分式</text>
+<path d="M42 143v35m-6-6 6 6 6-6" stroke="#455F75" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="42" cy="122" r="21" fill="#FFFFFF" stroke="#225C9F" stroke-width="2.5"/>
+<text x="42" y="130" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">2</text>
+<text x="97" y="130" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">导出 Word</text>
+<path d="M42 219v35m-6-6 6 6 6-6" stroke="#455F75" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="42" cy="198" r="21" fill="#FFFFFF" stroke="#096C70" stroke-width="2.5"/>
+<text x="42" y="206" fill="#096C70" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">3</text>
+<text x="97" y="206" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">单独改分子</text>
+<circle cx="42" cy="274" r="21" fill="#FFFFFF" stroke="#225C9F" stroke-width="2.5"/>
+<text x="42" y="282" fill="#225C9F" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">4</text>
+<text x="97" y="282" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">存成测试用例</text>
+</svg>

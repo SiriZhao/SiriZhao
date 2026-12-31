@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="438" viewBox="0 0 484 438" role="img" aria-labelledby="t d">
+<title id="t">CleanText Studio</title>
+<desc id="d">Four editions · Desktop · Batch conversion · Local or cloud AI / Web · In your browser · Local processing / JingWen · WeChat mini app · Export to Word / Anna Edition · AI workspace · DOCX import/export</desc>
+<rect x="1" y="1" width="482" height="436" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<path d="M26 26v17" stroke="#096C70" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="42" fill="#122C45" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">CleanText Studio</text>
+<text x="461" y="41" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">Four editions</text>
+<rect x="16" y="62" width="218" height="173" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(104 76) scale(0.88)"><path d="M4 6h40v27H4zM24 34v8M14 42h20" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="125" y="150" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Desktop</text>
+<text x="125" y="184" fill="#225C9F" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="550" text-anchor="middle" letter-spacing="0">Batch conversion</text>
+<text x="125" y="212" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Local or cloud AI</text>
+<rect x="248" y="62" width="218" height="173" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(336 76) scale(0.88)"><path d="M4 8h40v32H4z M4 17h40M10 12h1M16 12h1M22 12h1" stroke="#096C70" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="357" y="150" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Web</text>
+<text x="357" y="184" fill="#096C70" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="550" text-anchor="middle" letter-spacing="0">In your browser</text>
+<text x="357" y="212" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Local processing</text>
+<rect x="16" y="246" width="218" height="173" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(104 260) scale(0.88)"><path d="M12 4h24v40H12zM20 9h8M22 39h4" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="125" y="334" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">JingWen</text>
+<text x="125" y="368" fill="#225C9F" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="550" text-anchor="middle" letter-spacing="0">WeChat mini app</text>
+<text x="125" y="396" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Export to Word</text>
+<rect x="248" y="246" width="218" height="173" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(336 260) scale(0.88)"><path d="M8 5h13v13H8zM27 30h13v13H27z M14 18v18h13M34 30V12H21" stroke="#096C70" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="357" y="334" fill="#122C45" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Anna Edition</text>
+<text x="357" y="368" fill="#096C70" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="550" text-anchor="middle" letter-spacing="0">AI workspace</text>
+<text x="357" y="396" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">DOCX import/export</text>
+</svg>

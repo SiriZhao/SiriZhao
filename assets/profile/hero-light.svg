@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="272" viewBox="0 0 960 272" role="img" aria-labelledby="t d">
 <title id="t">Siri Zhao</title>
-<desc id="d">Nanjing Agricultural University, 2025 cohort. AI Agent, Robotics and Software.</desc>
+<desc id="d">NANJING AGRICULTURAL UNIVERSITY · Robotics  /  AI Agents  /  Software · Undergraduate  ·  2025 cohort</desc>
 <rect x="1" y="1" width="958" height="270" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
 <linearGradient id="signal" x1="0" x2="1"><stop stop-color="#096C70"/><stop offset="1" stop-color="#225C9F"/></linearGradient>
 <g transform="translate(728 133) scale(1)">
@@ -169,8 +169,8 @@
 <ellipse cx="0" cy="0" rx="40.9" ry="29.1" transform="translate(-123.6 65.1) rotate(115.2)" fill="#F1F6F8" fill-opacity=".42" stroke="#225C9F" stroke-width="1.45"/>
 <ellipse cx="0" cy="0" rx="42.3" ry="29.4" transform="translate(-120.6 66.3) rotate(108.9)" fill="#F1F6F8" fill-opacity=".42" stroke="#225C9F" stroke-width="1.45"/>
 </g>
-<text x="44" y="43" fill="#096C70" font-size="17" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.7">NANJING AGRICULTURAL UNIVERSITY</text>
-<text x="40" y="151" fill="#122C45" font-size="89" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="-4">Siri Zhao</text>
-<text x="44" y="204" fill="#225C9F" font-size="27" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">AI Agent  /  Robotics  /  Software</text>
-<text x="44" y="242" fill="#455F75" font-size="18" font-family="Consolas, Menlo, monospace" font-weight="500" text-anchor="start" letter-spacing="1">UNDERGRADUATE  ·  2025 COHORT</text>
+<text x="42" y="38" fill="#096C70" font-size="17" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.2">NANJING AGRICULTURAL UNIVERSITY</text>
+<text x="39" y="148" fill="#122C45" font-size="88" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="700" text-anchor="start" letter-spacing="-2.8">Siri Zhao</text>
+<text x="42" y="199" fill="#225C9F" font-size="26" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Robotics  /  AI Agents  /  Software</text>
+<text x="42" y="238" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Undergraduate  ·  2025 cohort</text>
 </svg>

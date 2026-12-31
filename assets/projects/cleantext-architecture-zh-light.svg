@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="244" viewBox="0 0 950 244" role="img" aria-labelledby="t d">
+<title id="t">一套表格解析器</title>
+<desc id="d">桌面版 Tauri 2  ·  Python · Rust 表格解析器 原生库 / WebAssembly · 网页版 React 19  ·  Web Worker</desc>
+<rect x="1" y="1" width="948" height="242" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<path d="M26 26v17" stroke="#096C70" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="42" fill="#122C45" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">一套表格解析器</text>
+<text x="927" y="41" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">CleanText Studio</text>
+<rect x="19" y="65" width="264" height="159" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(131 83) scale(0.84)"><path d="M4 6h40v27H4zM24 34v8M14 42h20" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="151" y="161" fill="#225C9F" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">桌面版</text>
+<text x="151" y="193" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Tauri 2  ·  Python</text>
+<rect x="343" y="65" width="264" height="159" rx="13" fill="#FFFFFF" stroke="#096C70"/>
+<g transform="translate(455 83) scale(0.84)"><path d="M3 14L24 4L45 14L24 24Z M3 24L24 34L45 24 M3 34L24 44L45 34" stroke="#096C70" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="475" y="161" fill="#096C70" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">Rust 表格解析器</text>
+<text x="475" y="193" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">原生库 / WebAssembly</text>
+<rect x="667" y="65" width="264" height="159" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(779 83) scale(0.84)"><path d="M4 8h40v32H4z M4 17h40M10 12h1M16 12h1M22 12h1" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="799" y="161" fill="#225C9F" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">网页版</text>
+<text x="799" y="193" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">React 19  ·  Web Worker</text>
+<path d="M292 143h42m-8-8 8 8-8 8" stroke="#096C70" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M658 143h-42m8-8-8 8 8 8" stroke="#096C70" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
