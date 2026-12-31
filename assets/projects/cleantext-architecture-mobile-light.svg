@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="488" height="428" viewBox="0 0 488 428" role="img" aria-labelledby="t d">
+<title id="t">One table parser</title>
+<desc id="d">Desktop Tauri 2  ·  Python · Rust table parser Native library / WASM · Web React 19  ·  Web Worker</desc>
+<rect x="1" y="1" width="486" height="426" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<path d="M26 26v17" stroke="#096C70" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="42" fill="#122C45" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">One table parser</text>
+<text x="465" y="41" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">CleanText Studio</text>
+<rect x="19" y="62" width="450" height="94" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(45 87) scale(0.84)"><path d="M4 6h40v27H4zM24 34v8M14 42h20" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="114" y="103" fill="#225C9F" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Desktop</text>
+<text x="114" y="135" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Tauri 2  ·  Python</text>
+<rect x="19" y="188" width="450" height="94" rx="13" fill="#FFFFFF" stroke="#096C70"/>
+<g transform="translate(45 213) scale(0.84)"><path d="M3 14L24 4L45 14L24 24Z M3 24L24 34L45 24 M3 34L24 44L45 34" stroke="#096C70" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="114" y="229" fill="#096C70" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Rust table parser</text>
+<text x="114" y="261" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Native library / WASM</text>
+<rect x="19" y="314" width="450" height="94" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(45 339) scale(0.84)"><path d="M4 8h40v32H4z M4 17h40M10 12h1M16 12h1M22 12h1" stroke="#225C9F" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="114" y="355" fill="#225C9F" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Web</text>
+<text x="114" y="387" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">React 19  ·  Web Worker</text>
+<path d="M244 160v24m-6-6 6 6 6-6" stroke="#096C70" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M244 310v-24m-6 6 6-6 6 6" stroke="#096C70" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

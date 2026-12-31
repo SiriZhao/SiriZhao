@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="476" height="483" viewBox="0 0 476 483" role="img" aria-labelledby="t d">
+<title id="t">RecallForge Skill</title>
+<desc id="d">读讲义 · 理清知识点 → 合上书 · 独立做一道新题 → 看反馈 · 找到出错的步骤 → 隔几天 · 换道题再试试</desc>
+<rect x="1" y="1" width="474" height="481" rx="18" fill="#101F30" stroke="#334C61"/>
+<path d="M26 26v17" stroke="#72D4CE" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="42" fill="#F3F7FB" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">RecallForge Skill</text>
+<text x="453" y="41" fill="#72D4CE" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">复习一节课</text>
+<path d="M65 104V410Q65 459 115 459H399Q444 459 444 416V106Q444 62 401 62H112Q65 62 65 104" stroke="#F0C581" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="65" cy="104" r="33" fill="#192D41" stroke="#F0C581" stroke-width="2.5"/>
+<g transform="translate(46 85) scale(0.8)"><path d="M4 8Q14 5 24 12Q34 5 44 8V39Q34 36 24 43Q14 36 4 39Z M24 12V43" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="126" y="99" fill="#F3F7FB" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">读讲义</text>
+<text x="126" y="130" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">理清知识点</text>
+<circle cx="65" cy="203" r="33" fill="#192D41" stroke="#F0C581" stroke-width="2.5"/>
+<g transform="translate(46 184) scale(0.8)"><path d="M14 17a10 10 0 1 1 15 8q-5 3-5 8 M23 40h2" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="126" y="198" fill="#F3F7FB" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">合上书</text>
+<text x="126" y="229" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">独立做一道新题</text>
+<path d="M59 150l6 7 6-7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="65" cy="302" r="33" fill="#192D41" stroke="#F0C581" stroke-width="2.5"/>
+<g transform="translate(46 283) scale(0.8)"><path d="M5 6H43V35H24L14 43V35H5Z M15 20l6 6 12-12" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="126" y="297" fill="#F3F7FB" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">看反馈</text>
+<text x="126" y="328" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">找到出错的步骤</text>
+<path d="M59 249l6 7 6-7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="65" cy="401" r="33" fill="#192D41" stroke="#F0C581" stroke-width="2.5"/>
+<g transform="translate(46 382) scale(0.8)"><path d="M6 21A18 18 0 0 1 38 13L42 18M42 7v11H31M42 27A18 18 0 0 1 10 35L6 30M6 41V30H17" stroke="#F0C581" stroke-width="2.65" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="126" y="396" fill="#F3F7FB" font-size="24" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">隔几天</text>
+<text x="126" y="427" fill="#B0C7D8" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">换道题再试试</text>
+<path d="M59 348l6 7 6-7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M438 258l6-7 6 7" stroke="#F0C581" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

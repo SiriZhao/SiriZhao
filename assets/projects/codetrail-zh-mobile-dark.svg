@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="338" viewBox="0 0 480 338" role="img" aria-labelledby="t d">
+<title id="t">码途  ·  CodeTrail</title>
+<desc id="d">插入 7 时，12、9 和 8 分别右移一位。</desc>
+<rect x="1" y="1" width="478" height="336" rx="18" fill="#101F30" stroke="#334C61"/>
+<path d="M26 26v17" stroke="#72D4CE" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="42" fill="#F3F7FB" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">码途  ·  CodeTrail</text>
+<text x="457" y="41" fill="#72D4CE" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">顺序表插入</text>
+<rect x="16" y="114" width="448" height="201" rx="13" fill="#192D41" stroke="#334C61"/>
+<text x="240" y="86" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">把 7 插在 5 和 8 之间，移动 3 个数</text>
+<rect x="43" y="138" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="70" y="172" fill="#B0C7D8" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">3</text>
+<rect x="111" y="138" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="138" y="172" fill="#B0C7D8" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">5</text>
+<rect x="179" y="138" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="206" y="172" fill="#90BFFF" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">8</text>
+<rect x="247" y="138" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="274" y="172" fill="#90BFFF" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">9</text>
+<rect x="315" y="138" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="342" y="172" fill="#90BFFF" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">12</text>
+<rect x="43" y="241" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="70" y="275" fill="#B0C7D8" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">3</text>
+<rect x="111" y="241" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="138" y="275" fill="#B0C7D8" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">5</text>
+<rect x="179" y="241" width="54" height="50" rx="10" fill="#72D4CE" stroke="#72D4CE"/>
+<text x="206" y="275" fill="#192D41" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">7</text>
+<rect x="247" y="241" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="274" y="275" fill="#90BFFF" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">8</text>
+<rect x="315" y="241" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="342" y="275" fill="#90BFFF" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">9</text>
+<rect x="383" y="241" width="54" height="50" rx="10" fill="#101F30" stroke="#334C61"/>
+<text x="410" y="275" fill="#90BFFF" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">12</text>
+<path d="M206 195l63 39m-4-12 4 12-13 1" stroke="#90BFFF" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M274 195l63 39m-4-12 4 12-13 1" stroke="#90BFFF" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M342 195l63 39m-4-12 4 12-13 1" stroke="#90BFFF" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

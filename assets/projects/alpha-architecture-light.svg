@@ -1,61 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="336" viewBox="0 0 944 336" role="img" aria-labelledby="t d">
 <title id="t">Alpha Mosaic</title>
-<desc id="d">Six Skills use 28 tools across three local MCP servers (Research 10, Evidence 4, Lab 14). In the 2015–2025 backtest at 15 bp per side, the net CAGR gap versus SPTR was +0.56 percentage points at baseline and −0.28 after excluding NVDA.</desc>
-<rect x="1" y="1" width="898" height="318" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
-<text x="24" y="38" fill="#225C9F" font-size="18" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="1.5">ALPHA MOSAIC   /   AGENT RESEARCH</text>
-<rect x="18" y="58" width="424" height="242" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<text x="40" y="99" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">6 Skills</text>
-<path d="M144 90h40m-8-8 8 8-8 8" stroke="#225C9F" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="206" y="99" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">3 MCP servers</text>
-<text x="40" y="131" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Local servers</text>
-<text x="420" y="131" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">28 tools</text>
-<path d="M40 146h380" stroke="#C7D8DF" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="40" y="179" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Research</text>
-<text x="420" y="179" fill="#225C9F" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">10</text>
-<rect x="160" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="175" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="190" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="205" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="220" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="235" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="250" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="265" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="280" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<rect x="295" y="163" width="11" height="18" rx="3" fill="#225C9F" stroke="none"/>
-<text x="40" y="223" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Evidence</text>
-<text x="420" y="223" fill="#096C70" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">4</text>
-<rect x="160" y="207" width="11" height="18" rx="3" fill="#096C70" stroke="none"/>
-<rect x="175" y="207" width="11" height="18" rx="3" fill="#096C70" stroke="none"/>
-<rect x="190" y="207" width="11" height="18" rx="3" fill="#096C70" stroke="none"/>
-<rect x="205" y="207" width="11" height="18" rx="3" fill="#096C70" stroke="none"/>
-<text x="40" y="267" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Lab</text>
-<text x="420" y="267" fill="#287551" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">14</text>
-<rect x="160" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="175" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="190" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="205" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="220" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="235" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="250" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="265" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="280" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="295" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="310" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="325" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="340" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="355" y="251" width="11" height="18" rx="3" fill="#287551" stroke="none"/>
-<rect x="458" y="58" width="424" height="242" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<text x="480" y="99" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Net CAGR vs. SPTR</text>
-<text x="480" y="131" fill="#455F75" font-size="20" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Backtest  ·  2015–2025  ·  15 bp per side</text>
-<path d="M480 146h380" stroke="#C7D8DF" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="480" y="181" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Baseline</text>
-<text x="860" y="181" fill="#096C70" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+0.56 pp</text>
-<path d="M480 202h380" stroke="#C7D8DF" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="624" y="195" width="210" height="14" rx="5" fill="#096C70" stroke="none"/>
-<path d="M624 191v22" stroke="#122C45" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="480" y="247" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">Excluding NVDA</text>
-<text x="860" y="247" fill="#996226" font-size="23" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">−0.28 pp</text>
-<path d="M480 268h380" stroke="#C7D8DF" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="519" y="261" width="105" height="14" rx="5" fill="#996226" stroke="none"/>
-<path d="M624 257v22" stroke="#122C45" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<desc id="d">The strategy led by 0.56 percentage points with NVIDIA eligible and trailed by 0.28 with it excluded.</desc>
+<rect x="1" y="1" width="942" height="334" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<path d="M26 26v17" stroke="#096C70" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="42" fill="#122C45" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Alpha Mosaic</text>
+<text x="921" y="41" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">2015 – 2025</text>
+<rect x="16" y="65" width="442" height="250" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<text x="38" y="108" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">6 skills  ·  3 MCP servers</text>
+<text x="38" y="143" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">28 tools across three services</text>
+<path d="M38 160h398" stroke="#C7D8DF" stroke-width="1.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="38" y="193" fill="#122C45" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">Research</text>
+<circle cx="180" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="196" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="212" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="228" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="244" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="260" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="276" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="292" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="308" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<circle cx="324" cy="186" r="5.5" fill="#225C9F" stroke="none" stroke-width="1"/>
+<text x="431" y="193" fill="#225C9F" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">10</text>
+<text x="38" y="238" fill="#122C45" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">Evidence</text>
+<circle cx="180" cy="231" r="5.5" fill="#096C70" stroke="none" stroke-width="1"/>
+<circle cx="196" cy="231" r="5.5" fill="#096C70" stroke="none" stroke-width="1"/>
+<circle cx="212" cy="231" r="5.5" fill="#096C70" stroke="none" stroke-width="1"/>
+<circle cx="228" cy="231" r="5.5" fill="#096C70" stroke="none" stroke-width="1"/>
+<text x="431" y="238" fill="#096C70" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">4</text>
+<text x="38" y="283" fill="#122C45" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">Experiments</text>
+<circle cx="180" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="196" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="212" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="228" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="244" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="260" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="276" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="292" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="308" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="324" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="340" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="356" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="372" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<circle cx="388" cy="276" r="5.5" fill="#287551" stroke="none" stroke-width="1"/>
+<text x="431" y="283" fill="#287551" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">14</text>
+<rect x="486" y="65" width="442" height="250" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<text x="508" y="108" fill="#122C45" font-size="26" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">Annualized return vs. index</text>
+<text x="508" y="142" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">S&amp;P 500 Total Return  ·  percentage points</text>
+<text x="508" y="186" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">NVIDIA eligible</text>
+<text x="902" y="186" fill="#096C70" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">+0.56</text>
+<path d="M508 209h396" stroke="#C7D8DF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="660.0" y="202" width="210.00000000000003" height="14" rx="5" fill="#096C70" stroke="none"/>
+<path d="M660 198v22" stroke="#122C45" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="508" y="254" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">NVIDIA excluded</text>
+<text x="902" y="254" fill="#996226" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="end" letter-spacing="0">−0.28</text>
+<path d="M508 277h396" stroke="#C7D8DF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="555.0" y="270" width="105.00000000000001" height="14" rx="5" fill="#996226" stroke="none"/>
+<path d="M660 266v22" stroke="#122C45" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

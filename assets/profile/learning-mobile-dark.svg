@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="160" viewBox="0 0 540 160" role="img" aria-labelledby="t d">
-<title id="t">Learning through experiments</title>
-<desc id="d">Explore → Learn → Design → Experiment → Build → Validate → Iterate</desc>
-<rect x="1" y="1" width="538" height="158" rx="18" fill="#101F30" stroke="#334C61"/>
-<path d="M488 38Q520 38 520 80T483 122h-13m7-7-7 7 7 7" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M105 38h18m-6-6 6 6 -6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M224 38h18m-6-6 6 6 -6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M350 38h18m-6-6 6 6 -6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M360 122h-18m6-6 -6 6 6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M190 122h-18m6-6 -6 6 6 6" stroke="#72D4CE" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
-<text x="56" y="45" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Explore</text>
-<text x="173" y="45" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Learn</text>
-<text x="296" y="45" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Design</text>
-<text x="430" y="45" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Experiment</text>
-<text x="420" y="129" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Build</text>
-<text x="265" y="129" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Validate</text>
-<text x="102" y="129" fill="#F3F7FB" font-size="21" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Iterate</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="320" viewBox="0 0 484 320" role="img" aria-labelledby="t d">
+<title id="t">Testing equation conversion</title>
+<desc id="d">Write a fraction → Export to Word → Edit the numerator → Save a test case</desc>
+<rect x="1" y="1" width="482" height="318" rx="18" fill="#101F30" stroke="#334C61"/>
+<path d="M42 67v35m-6-6 6 6 6-6" stroke="#B0C7D8" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="42" cy="46" r="21" fill="#192D41" stroke="#72D4CE" stroke-width="2.5"/>
+<text x="42" y="54" fill="#72D4CE" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">1</text>
+<text x="97" y="54" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">Write a fraction</text>
+<path d="M42 143v35m-6-6 6 6 6-6" stroke="#B0C7D8" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="42" cy="122" r="21" fill="#192D41" stroke="#90BFFF" stroke-width="2.5"/>
+<text x="42" y="130" fill="#90BFFF" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">2</text>
+<text x="97" y="130" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">Export to Word</text>
+<path d="M42 219v35m-6-6 6 6 6-6" stroke="#B0C7D8" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="42" cy="198" r="21" fill="#192D41" stroke="#72D4CE" stroke-width="2.5"/>
+<text x="42" y="206" fill="#72D4CE" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">3</text>
+<text x="97" y="206" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">Edit the numerator</text>
+<circle cx="42" cy="274" r="21" fill="#192D41" stroke="#90BFFF" stroke-width="2.5"/>
+<text x="42" y="282" fill="#90BFFF" font-size="24" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">4</text>
+<text x="97" y="282" fill="#F3F7FB" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">Save a test case</text>
 </svg>

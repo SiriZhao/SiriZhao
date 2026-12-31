@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="338" viewBox="0 0 480 338" role="img" aria-labelledby="t d">
+<title id="t">CodeTrail</title>
+<desc id="d">Shift 12, 9 and 8 by one place to insert 7.</desc>
+<rect x="1" y="1" width="478" height="336" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<path d="M26 26v17" stroke="#096C70" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="42" fill="#122C45" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">CodeTrail</text>
+<text x="457" y="41" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">Array insertion</text>
+<rect x="16" y="114" width="448" height="201" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<text x="240" y="86" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="middle" letter-spacing="0">Make room for 7 by moving 3 numbers</text>
+<rect x="43" y="138" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="70" y="172" fill="#455F75" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">3</text>
+<rect x="111" y="138" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="138" y="172" fill="#455F75" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">5</text>
+<rect x="179" y="138" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="206" y="172" fill="#225C9F" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">8</text>
+<rect x="247" y="138" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="274" y="172" fill="#225C9F" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">9</text>
+<rect x="315" y="138" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="342" y="172" fill="#225C9F" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">12</text>
+<rect x="43" y="241" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="70" y="275" fill="#455F75" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">3</text>
+<rect x="111" y="241" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="138" y="275" fill="#455F75" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">5</text>
+<rect x="179" y="241" width="54" height="50" rx="10" fill="#096C70" stroke="#096C70"/>
+<text x="206" y="275" fill="#FFFFFF" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">7</text>
+<rect x="247" y="241" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="274" y="275" fill="#225C9F" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">8</text>
+<rect x="315" y="241" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="342" y="275" fill="#225C9F" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">9</text>
+<rect x="383" y="241" width="54" height="50" rx="10" fill="#F1F6F8" stroke="#C7D8DF"/>
+<text x="410" y="275" fill="#225C9F" font-size="26" font-family="Consolas, Menlo, monospace" font-weight="650" text-anchor="middle" letter-spacing="0">12</text>
+<path d="M206 195l63 39m-4-12 4 12-13 1" stroke="#225C9F" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M274 195l63 39m-4-12 4 12-13 1" stroke="#225C9F" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M342 195l63 39m-4-12 4 12-13 1" stroke="#225C9F" stroke-width="2.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
