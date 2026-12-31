@@ -151,62 +151,81 @@ def architecture(p):
 
 
 def motion_sketch(index, p):
-    """Conceptual diagrams use normalized geometry, independent of research data."""
-    c = (p["blue"], p["teal"], p["leaf"])[index]
+    """Illustrate one crop, three forecast horizons and a simulated inspection route."""
+    blue, teal, green = p["blue"], p["teal"], p["leaf"]
+    line, paper = p["line"], p["panel"]
     if index == 0:
-        shapes = [rect(13, 4, 161, 96, p["bg"], p["line"], 8),
-                  path("M25 27V16h12 M150 16h12v11 M25 77v11h12 M150 88h12V77", c),
-                  path("M13 51h161M92 4v96", p["line"], 1)]
-        for x, y, size in [(41, 29, 35), (88, 62, 24), (130, 22, 19)]:
-            shapes.extend([rect(x, y, size, size, "none", c, 2),
-                           dot(x + size / 2, y + size / 2, 3.5, c)])
-        return shapes
+        # A crop from the full view, linked to the same target at greater magnification.
+        a = [rect(4, 8, 130, 89, p["bg"], line, 8),
+             path("M18 83Q18 22 101 26Q90 83 18 83Z", green, 1.5, .14, green),
+             path("M12 89Q59 45 101 26M35 69L34 48M43 63L71 65M57 54L59 36", green, 1.6, .8),
+             path("M14 30V18H26M112 18h12v12M14 75v12h12", blue, 2.2),
+             rect(59, 37, 26, 26, "none", blue, 2),
+             dot(72, 50, 3.5, teal)]
+        for y, yy in [(37, 15), (63, 97)]:
+            a.append(path(f"M85 {y}L147 {yy}", blue, 1.5, .85, extra='stroke-dasharray="4 4"'))
+        a.extend([dot(146, 56, 39, paper, blue, 2.4),
+                  path("M115 70Q142 42 167 34M128 59L129 36M143 49L166 56", green, 2, .55),
+                  path("M125 46v-9h9M158 37h9v9M125 66v9h9M158 75h9v-9", teal, 2.2),
+                  path("M134 50L157 62M134 62L157 50M138 43L154 69", teal, 2.5),
+                  dot(146, 56, 8, teal, paper, 1.6), dot(140, 47, 4, teal)])
+        return a
     if index == 1:
-        shapes = [path("M8 93H180 M8 14V93", p["line"]),
-                  path("M86 53Q134 11 177 9Q155 44 168 77Q119 36 86 53Z", c, 1, .13, c),
-                  path("M8 83C31 82 64 69 86 53", c, 2.8),
-                  path("M86 53Q125 27 175 43", c, 2.8, extra='stroke-dasharray="5 6"'),
-                  path("M86 53L150 8", p["soft"], 1.5, .8, extra='stroke-dasharray="2 5"')]
-        for x, y in [(15, 82), (37, 77), (60, 70), (86, 53)]:
-            shapes.append(dot(x, y, 4, p["panel"], c, 2.5))
-        shapes.append(dot(175, 43, 5, c))
-        return shapes
-    shapes = [path("M20 88L57 15H177L140 88Z", p["line"], 1.5, fill=p["bg"])]
-    for x in range(40, 140, 20):
-        shapes.append(path(f"M{x} 88l37-73", p["line"], 1))
-    for i in range(1, 4):
-        shapes.append(path(f"M{20+i*9} {88-i*18}h120", p["line"], 1))
-    shapes.extend([path("M40 88L68 33H88L69 70H89L108 33H128L109 70H129L148 33",
-                        c, 2.8), dot(40, 88, 5, c), dot(148, 33, 6, p["panel"], c, 3)])
-    return shapes
+        # A curved path and three estimates. The width suggests growing uncertainty.
+        a = [path("M6 94H182 M6 9V94", line, 1.6),
+             path("M76 59Q121 6 173 12Q156 33 168 68Q128 34 76 59Z", teal, 1, .15, teal),
+             path("M7 82C32 88 49 74 76 59", teal, 3.4),
+             path("M76 59Q117 21 169 39", teal, 3, extra='stroke-dasharray="5 6"'),
+             path("M76 59L157 7", p["soft"], 1.5, .8, extra='stroke-dasharray="2 5"')]
+        for x, y in [(12, 83), (33, 81), (54, 72), (76, 59)]:
+            a.append(dot(x, y, 4, paper, teal, 2.4))
+        for x, y in [(93, 46), (111, 38), (169, 39)]:
+            a.append(dot(x, y, 5.5, teal, paper, 1.7))
+        a.extend([path("M7 12Q40 20 69 46", blue, 2.1, .75),
+                  dot(8, 12, 4, paper, blue, 2), dot(36, 23, 4, paper, blue, 2),
+                  dot(57, 36, 4, paper, blue, 2)])
+        return a
+
+    # Overhead view of a robot looking sideways into the neighbouring row.
+    a = []
+    for x in (18, 62, 106, 150):
+        a.append(path(f"M{x} 6V101", line, 2))
+        for y in (14, 36, 58, 80, 102):
+            a.append(path(f"M{x} {y}q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10",
+                          green, 1.3, .78, green))
+    a.extend([path("M40 98V24Q40 4 62 4T84 24V98", green, 3.2),
+              path("M84 98Q84 111 106 111T128 95V15", green, 2, .9, extra='stroke-dasharray="5 5"'),
+              dot(40, 98, 4, green), dot(128, 15, 5, paper, green, 2.5),
+              path("M84 60L118 42Q128 60 118 78Z", teal, 1, .23, teal),
+              rect(71, 43, 26, 34, paper, green, 6),
+              path("M71 49v8m0 7v8M97 49v8m0 7v8", green, 4),
+              path("M79 57l5 8 5-8", green, 2.4), dot(106, 60, 4.5, teal, paper, 2)])
+    return a
 
 
 def pestmotion(p, narrow=False):
-    title = "PestMotion   /   Vision  ·  Algorithm  ·  Robotics"
-    desc = "System concept. Visual observations feed tracking and prediction. The robotics team studies mapping and navigation in simulation."
-    w, h = (468, 528) if narrow else (900, 336)
-    a = [label(24, 38, "PESTMOTION   /   RESEARCH MAP", p["soft"], 18, 650, track=1.8)]
-    items = [("Vision", "K230  /  Jetson", "Detection frames"),
-             ("Algorithm", "Multi-scale forecasts", "Tracking  /  IMM"),
-             ("Robotics", "ROS 2  /  Gazebo", "Mapping  /  Nav2")]
+    title = "PestMotion   /   Agricultural robotics"
+    desc = ("Two cameras supply full frames and crops. Motion forecasts span 50, 100 and "
+            "250 ms. A separate robot simulation explores routes between crop rows.")
+    w, h = (468, 548) if narrow else (900, 338)
+    a = [label(22, 37, "PESTMOTION   /   AGRICULTURAL ROBOTICS", p["soft"],
+               16 if narrow else 18, 650, track=1.1 if narrow else 1.7)]
+    items = [("Vision", "Dual 1080p feeds", "K230 · Jetson Orin NX"),
+             ("Algorithm", "Tracking & prediction", "50 · 100 · 250 ms"),
+             ("Robotics", "Crop-row simulation", "ROS 2 · Gazebo")]
     for i, (name, line1, line2) in enumerate(items):
-        left, top = (14, 58 + i * 157) if narrow else (18 + i * 297, 60)
+        left, top = (14, 56 + i * 162) if narrow else (18 + i * 297, 58)
         color = (p["blue"], p["teal"], p["leaf"])[i]
-        a.append(rect(left, top, 440 if narrow else 270, 141 if narrow else 255, p["panel"], p["line"]))
-        dx, dy = (left + 4, top + 20) if narrow else (left + 40, top + 19)
+        a.append(rect(left, top, 440 if narrow else 270, 151 if narrow else 260, p["panel"], p["line"]))
+        dx, dy = (left + 9, top + 20) if narrow else (left + 42, top + 17)
         a.extend([f'<g transform="translate({dx} {dy})">', *motion_sketch(i, p), "</g>"])
-        tx = left + 202 if narrow else left + 135
-        ty = top + 49 if narrow else top + 164
+        tx = left + 209 if narrow else left + 135
+        ty = top + 53 if narrow else top + 165
         align = "start" if narrow else "middle"
         a.extend([label(tx, ty, name, color, 27, 650, align),
                   label(tx, ty + 35, line1, p["ink"], 21, 500, align),
-                  label(tx, ty + 63, line2, p["soft"], 20, 500, align)])
-        if i and not narrow:
-            a.append(path(f"M{left-22} 132h17m-6-6 6 6-6 6", p["soft"], 2))
-        elif i:
-            a.append(path(f"M99 {top-14}v12m-5-5 5 5 5-5", p["soft"], 2))
+                  label(tx, ty + 63, line2, p["soft"], 19, 500, align)])
     return svg(title, desc, w, h, a, p)
-
 
 
 def alpha(p, narrow=False):

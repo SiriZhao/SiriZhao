@@ -1,4 +1,4 @@
-<p align="right"><a href="README.md">English</a> · <strong>简体中文</strong></p>
+<p align="right"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="https://sirizhao.github.io/zh/">个人网站 ↗</a></p>
 
 <div>
 <a href="https://sirizhao.github.io/zh/"><picture>
@@ -19,12 +19,12 @@
 
 我做的工具，大多是自己上课时想用的。整理实验笔记时，我想把公式带进 Word 里接着改，于是有了 **CleanText Studio**。学算法时，我想看看换一组输入会影响哪一步，就做了 **CodeTrail**。
 
-从相机拍下画面到机器人做出反应，目标已经移动了多远？在本科科研项目 **PestMotion** 里，我结合**计算机视觉和嵌入式计算**来研究这个问题。我也对多智能体协作感兴趣，尤其想看不同的智能体怎样用同一份数据检验各自的猜想。
+我的本科科研项目 **PestMotion** 把农学和计算机科学连在了一起。我在研究怎样让农业机器人在枝叶间跟住移动的小目标，这也是我学习**计算机视觉和嵌入式系统**的动力。我也对多智能体协作感兴趣，尤其想看不同的智能体怎样用同一份数据检验各自的猜想。
 
 ## 代表项目
 
 01 [**CleanText Studio**](#01--cleantext-studio) · 智能文档 · v3.5.0<br>
-02 [**PestMotion**](#02--pestmotion) · 运动预测与机器人<br>
+02 [**PestMotion**](#02--pestmotion) · 农业机器人 · [目标跟踪演示](https://sirizhao.github.io/zh/#identity)<br>
 03 [**CodeTrail**](#03--codetrail) · 编程与备考 · v2.2.0<br>
 04 [**Alpha Mosaic**](#04--alpha-mosaic) · 智能体量化研究 · v0.8.0<br>
 05 [**RecallForge Skill**](#05--recallforge-skill) · 交互式学习 · v3.0.0
@@ -71,62 +71,70 @@
 
 ### 02 · PestMotion
 
-**本科科研 · 运动预测与农业机器人** · `第一阶段实机联调完成`
+**本科科研 · 智能农业机器人** · `第一阶段实机联调完成`
 
-相机拍下的是上一刻的位置。等农业机器人收到图像、识别出目标，它可能已经转弯、停下，甚至离开了视野。我在 PestMotion 里研究的是，**机器人能提前多久预测目标的位置，又有多大把握？**
+两只小虫钻到叶片背后，过了一会儿，左右两边各出来一只。**它们是擦肩而过，还是各自折返了？** 农业机器人沿着作物行巡检时，既要分清眼前这只虫是哪一只，也要判断下一帧该往哪里找它。
 
 <picture>
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion 从视觉检测帧估计运动轨迹，机器人团队在 ROS 2 和 Gazebo 中研究建图与导航" width="100%">
+  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion 的三个研究方向涵盖双摄检测、短时运动预测和作物行间导航仿真。" width="100%">
 </picture>
 
-#### Algorithm · 多目标跟踪与运动预测
+#### Algorithm · 目标交错时，怎样跟住同一只虫
 
-我先把来自不同设备的检测结果按时间戳对齐，再判断相邻帧里的检测框对应哪条轨迹。检测框偶尔抖动时，Kalman 滤波器会结合历史轨迹和新观测，更新每个目标的位置和速度。
+我在仿真里反复回放两条轨迹，分别改变目标间距、采样频率和检测框中心的抖动幅度。两条轨迹靠得很近时，我先用 **IDF1** 看跟踪器能否一直认对目标，再逐帧倒回去，找出两个编号从哪一帧开始对调。
 
-实时检测和录像回放现在共用同一套跟踪与预测流程。我常把目标转弯的片段单独拎出来，将预测位置和随后观测到的位置对齐，看看预测到多远时，匀速模型和交互多模型（IMM）估计器的误差开始拉开。
+我把多尺度预测接入了 **Jetson Orin NX** 上的工作台。回放实机录下的检测结果时，我常把画面停在目标转向的那一帧，看看当时的预测，再往后放几帧，对照目标实际走到了哪里。
 
-<details>
-<summary>算法实验 · 身份关联、模型选择与预测校准</summary>
+[看看叶片背后的两种走法](https://sirizhao.github.io/zh/#identity) · [试着调整预测时长](https://sirizhao.github.io/zh/#research)
 
-- **身份关联** 先用马氏距离筛选可能对应的观测，再对所有轨迹做全局匹配。遇到目标短暂消失又重新出现的片段，我会检查跟踪器能否接上原来的编号。
-- **多模型预测** 比较匀速（CV）、匀加速（CA）和简化转弯模型（CTRV-lite）。IMM 融合不同运动假设，自适应选择器则根据运动状态切换预测器。
-- **影子评估（Shadow Evaluation）** 让几个预测器同时读取相同的观测。等下一批画面传来，再把预测位置和对应时刻的观测值对齐，统计各个预测时距下的位置误差和区间覆盖率。
-- **多尺度预测** 按时间戳对齐间隔不均的观测。对每个目标分别统计不同预测时距的历史误差，据此调整各时间尺度的权重，再与匀速基线比较。
-- **下一步实验** 分别改变转弯速度和传输延迟，区分运动模型本身的误差与画面滞后带来的误差。
+**跳起来之后，预测点什么时候开始往下走？**
 
-</details>
-
-#### Vision · 从相机到边缘计算平台
-
-第一阶段，我们把运行 CanMV 的 **Kendryte K230** 视觉端接到了主机工作台上。主机用 OpenCV 处理图像，接收 YOLO 检测结果。在 **NVIDIA Jetson Orin NX** 上，我沿着同一帧画面，分别记录采集、传输、解码和推理的耗时。遇到丢帧或断线重连，就能顺着时间戳找到延迟积在哪一段。
-
-<picture>
+<div>
+<a href="https://sirizhao.github.io/zh/#jump"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-studio-dark.png">
-  <img src="assets/profile/pestmotion-studio-light.png" alt="PestMotion Studio 公开视频回放，第 480 帧的四条目标轨迹、预测表与运行测量" width="100%">
-</picture>
+  <img src="assets/profile/pestmotion-studio-light.png" alt="昆虫越过最高点开始下降。蓝线记录已走过的轨迹，橙点标出三个时刻的预测位置，右侧曲线按时间展开。" width="100%">
+</picture></a>
+</div>
 
-[观看 12 秒实验回放](assets/profile/pestmotion-workbench.mp4) · 这段回放采用通用 COCO 检测器，可以同时看到四条轨迹、模型预测和处理耗时。
+[播放起跳与落地 · 15 秒](https://sirizhao.github.io/zh/#jump) · [下载 MP4](assets/profile/pestmotion-workbench.mp4)
+
+蓝线是已经走过的轨迹，橙点是多尺度模型对接下来 50、100 和 250 毫秒的预测。第二遍放慢到四分之一速，图上的空心圆是 100 毫秒前给出的预测，可以沿着蓝线看它们落得准不准。
 
 <details>
-<summary>边缘计算 · 数据通路与性能诊断</summary>
+<summary>检测框怎样接成轨迹，几种预测方法怎样比较</summary>
 
-- **通信** UART 传递结构化观测，USB、TCP 与 RTSP 用于不同采集和传输场景。按帧序号、图像尺寸和时间戳对齐视频与检测结果，用 JSONL 保存可回放的记录。
-- **视觉实验** 在实拍视频回放中对照整帧和局部裁剪的检测结果。合并重复框后，利用连续多帧的观测确认目标，再将图像坐标传给跟踪模块。
-- **部署研究** 在 ARM64 Linux 环境下，研究 CUDA 与 TensorRT 推理、主机侧跟踪和端侧感知之间的任务分配。
-- **画面时效** 相机拍得快、跟踪器处理得慢，排队的画面就会越来越旧。我在 Linux 上测试 GStreamer 采集时，让缓冲区优先保留最新一帧。除了帧率，我还会看每次做预测时，画面已经滞后了多久。
+- **目标关联**　先用马氏距离筛选可能的匹配，再为所有轨迹统一分配检测框，用卡尔曼滤波更新位置和速度。
+- **运动模型**　比较匀速（CV）、匀加速（CA）和简化转弯模型（CTRV-lite）。交互多模型（IMM）估计器融合不同运动假设，自适应选择器则随运动状态切换预测器。
+- **多尺度预测**　短时间内的轨迹能更快反映转弯，较长的观测窗口有助于平滑抖动。预测器根据近期误差，分别为每个目标、每个预测时距调整长短观测窗口的权重。
+- **影子评估**　让几个预测器同时读取相同的观测，比较位置误差，再看后续观测有多大比例落在各自的预测区间内。
 
 </details>
 
-#### Robotics · 建图、定位与导航
+#### Vision · 两路相机，四个视图
 
-在机器人工作台里，点选一条预测轨迹就能回看对应的画面。做软件在环实验时，我通过 ROS 2 和 DDS 回放不同预测时距下的轨迹，给部分消息加上延迟，再观察接收端怎样恢复到最新状态。
+看全图，能知道虫子在植株的什么位置。放大局部，细小的目标就更容易辨认。最近一次实机联调中，**Kendryte K230** 把两路 **1080p** 视频传到 Jetson。每路画面的全图和一个局部区域分别做检测，合并重叠框后，再用这一帧更新一次轨迹。
 
-**团队仿真** 在 ROS 2 Jazzy 和 Gazebo Harmonic 里，我们用扩展卡尔曼滤波器融合车轮里程计和惯性测量数据，用 SLAM Toolbox 建图。重新载入地图后，机器人通过 AMCL 找回自己的位置，再由 Nav2 引导到达目标。我们还在二维栅格里研究了 A* 寻路、作物行间巡检和动态避障。
+Windows 工作台能并排查看两路画面。我可以从检测框一路查回原始帧，对着时间戳看采集、传输、解码和推理各花了多久。
 
-**下一步** 我打算把观测位置从图像坐标系转换到车体坐标系，研究短时预测能怎样辅助路径规划。团队也计划联调感知计算平台、RoboMaster C 板和底盘控制系统，逐步探索自主巡检和多机器人协作。
+<details>
+<summary>从 K230 采集到 Jetson 推理，再回到录像里的那一帧</summary>
+
+- **采集与传输**　K230 运行 CanMV，通过 USB 传输 H.264 视频。我也用 UART 传递结构化观测，通过 TCP、RTSP 接入网络视频流。
+- **边缘推理**　Jetson 用 NVDEC 分别解码两路视频，再用 TensorRT 和 CUDA Graphs 把同一帧的全图和局部成对送入模型。两路相机各自维护跟踪状态，我用 OpenCV 对照原始画面和 YOLO 检测框。
+- **回放定位**　导出录像时保留原始时间戳，逐帧关联 JSONL 记录。这样既能回看某个检测结果为什么来得晚，也能对照目标转弯时两路相机各自拍到了什么。
+
+</details>
+
+#### Robotics · 什么时候该换个角度再看一眼
+
+假如机器人预测的是 100 毫秒后的位置，消息在路上花了 60 毫秒，规划模块就还有 40 毫秒可以用。我用 **ROS 2 和 DDS** 回放两路仿真数据，在其中一路读取时插入停顿。恢复之后，再对照收发两端的时间戳，看旧观测会不会挤在一起涌过来。
+
+**团队仿真**　在 Gazebo 里，我们用扩展卡尔曼滤波器融合车轮里程计和惯性测量数据，用 SLAM Toolbox 建图，再通过 AMCL 定位，让 Nav2 引导机器人返回目标点。我们还在栅格地图里用 A* 研究作物行间巡检和遇到移动障碍时的路径重规划。
+
+**下一步**　我想先把图像里的目标位置映射到车体坐标系，再比较两种巡检策略。叶片挡住视线时，是原地等目标重新出现，还是移到另一个角度再看？团队也计划联调感知计算平台、RoboMaster C 板和底盘控制系统。
 
 ### 03 · CodeTrail
 
@@ -240,9 +248,9 @@
 | **编程** | `Python` `C` `JavaScript` `TypeScript` `SQL`<br>在码途里用 Python 记录算法每一步的状态，对照不同语言的写法。 |
 | **应用 AI** | `LLM APIs` `llama.cpp` `GGUF`<br>在 CleanText 里用本地或云端模型润色文章，对照原文逐处看改动。 |
 | **智能体** | `Agent Skills` `MCP` `Pydantic` `JSON Schema` `SQLite`<br>让 Alpha Mosaic 的智能体共享研究快照，用结构化记录帮 RecallForge 跨会话续学。 |
-| **视觉** | `OpenCV` `YOLO` `Kalman` `IMM`<br>回放同一段录像，找出跟踪器丢失目标的时刻，比较不同预测时距下的轨迹误差。 |
-| **边缘** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `UART` `RTSP` `GStreamer`<br>对齐视频帧与检测结果，分段测量采集、传输、解码和推理耗时。 |
-| **机器人** | `ROS 2 Jazzy` `DDS` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>在团队仿真中融合里程计和惯性数据，研究定位与导航。 |
+| **视觉** | `OpenCV` `YOLO` `Kalman` `IMM` `IDF1`<br>回放目标交错的片段，分别看编号能否接续、预测位置偏了多远。 |
+| **边缘** | `K230` `CanMV` `Jetson Orin NX` `ARM64 Linux` `NVDEC` `TensorRT` `CUDA Graphs`<br>沿着两路视频的时间戳，分析采集、硬件解码和检测各自的耗时。 |
+| **机器人** | `ROS 2 Jazzy` `DDS` `Gazebo Harmonic` `EKF` `SLAM Toolbox` `Nav2` `AMCL`<br>用双流回放研究消息时序，在团队仿真中探索定位与行间导航。 |
 | **软件** | `React 19` `Vite` `Tauri 2` `Rust` `FastAPI` `Web Workers` `WebAssembly`<br>把同一份 Rust 解析器代码编译成桌面原生库和浏览器模块，供 CleanText 两端共用。 |
 | **文档** | `Markdown AST` `OOXML` `DOCX` `OMML` `LaTeX` `OCR`<br>在 Markdown 和 Word 之间转换笔记，保留表格结构和可编辑公式。 |
 | **数据** | `NumPy` `pandas` `OpenBB` `QuantStats` `PyPortfolioOpt`<br>按披露时间把 10-K 年报和行情对齐，比较不同策略的换手率、回撤和收益。 |
@@ -291,7 +299,7 @@
 
 **CC Switch · 千问 Token Plan 额度查询** · [PR #11056](https://github.com/farion1231/cc-switch/pull/11056)
 
-[有位用户提到](https://github.com/farion1231/cc-switch/issues/7484)，想在 CC Switch 里直接看千问套餐还剩多少额度。我提交的改动把剩余额度、重置倒计时和刷新按钮放到了供应商卡片上。
+我平时用 CC Switch 管理几家模型服务，查千问套餐的余量却总要另开网页。[社区里也有人提过这个需求](https://github.com/farion1231/cc-switch/issues/7484)。我提交的改动把剩余额度和重置倒计时放到了供应商卡片上，卡片和系统托盘共用同一次额度查询。
 
 如果第一次查询还没结束，用户就把密钥从 A 换成 B，又换回 A，卡片该显示哪次的结果？我给每次切换都标上版本号，让卡片能分清两次查询 A 的结果，显示最新的额度。
 
