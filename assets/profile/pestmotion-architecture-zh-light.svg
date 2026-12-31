@@ -1,12 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="397" viewBox="0 0 960 397" role="img" aria-labelledby="t d">
 <title id="t">PestMotion</title>
-<desc id="d">农业机器人 · 双路视觉 · 全图和局部一起看 · K230  →  Jetson Orin NX / 运动预测 · 跟踪每个目标 · 50、100、250 毫秒 / 机器人仿真 · 在作物行间规划路线 · ROS 2  ·  Gazebo</desc>
-<rect x="1" y="1" width="958" height="346" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
+<desc id="d">智能大豆除虫机器人 · RoboMaster 步兵战车 · 自动巡检 · 激光杀虫 · 双路视觉 · 全图和局部一起看 · K230  →  Jetson Orin NX / 运动预测 · 跟踪每个目标 · 50、100、250 毫秒 / 机器人仿真 · 在大豆行间规划路线 · ROS 2  ·  Gazebo</desc>
+<rect x="1" y="1" width="958" height="395" rx="18" fill="#F1F6F8" stroke="#C7D8DF"/>
 <path d="M26 26v17" stroke="#096C70" stroke-width="4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 <text x="40" y="42" fill="#122C45" font-size="23" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="start" letter-spacing="0">PestMotion</text>
-<text x="937" y="41" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">农业机器人</text>
-<rect x="20" y="66" width="296" height="261" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<g transform="translate(77 82)">
+<text x="937" y="41" fill="#096C70" font-size="18" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">智能大豆除虫机器人</text>
+<text x="23" y="84" fill="#455F75" font-size="21" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="550" text-anchor="start" letter-spacing="0">RoboMaster 步兵战车</text>
+<circle cx="362" cy="77" r="5" fill="#287551" stroke="none" stroke-width="1"/>
+<text x="377" y="84" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">自动巡检</text>
+<circle cx="673" cy="77" r="5" fill="#996226" stroke="none" stroke-width="1"/>
+<text x="688" y="84" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">激光杀虫</text>
+<rect x="20" y="115" width="296" height="261" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(77 131)">
 <rect x="4" y="8" width="130" height="89" rx="8" fill="#F1F6F8" stroke="#C7D8DF"/>
 <path d="M18 83Q18 22 101 26Q90 83 18 83Z" stroke="#287551" stroke-width="1.5" fill="#287551" opacity="0.14" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M12 89Q59 45 101 26M35 69L34 48M43 63L71 65M57 54L59 36" stroke="#287551" stroke-width="1.6" fill="none" opacity="0.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -22,11 +27,11 @@
 <circle cx="146" cy="56" r="8" fill="#096C70" stroke="#FFFFFF" stroke-width="1.6"/>
 <circle cx="140" cy="47" r="4" fill="#096C70" stroke="none" stroke-width="1"/>
 </g>
-<text x="168" y="229" fill="#225C9F" font-size="27" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">双路视觉</text>
-<text x="168" y="265" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">全图和局部一起看</text>
-<text x="168" y="295" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">K230  →  Jetson Orin NX</text>
-<rect x="332" y="66" width="296" height="261" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<g transform="translate(389 82)">
+<text x="168" y="278" fill="#225C9F" font-size="27" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">双路视觉</text>
+<text x="168" y="314" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">全图和局部一起看</text>
+<text x="168" y="344" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">K230  →  Jetson Orin NX</text>
+<rect x="332" y="115" width="296" height="261" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(389 131)">
 <path d="M6 94H182 M6 9V94" stroke="#C7D8DF" stroke-width="1.6" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M76 59Q121 6 173 12Q156 33 168 68Q128 34 76 59Z" stroke="#096C70" stroke-width="1" fill="#096C70" opacity="0.15" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M7 82C32 88 49 74 76 59" stroke="#096C70" stroke-width="3.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
@@ -44,11 +49,11 @@
 <circle cx="36" cy="23" r="4" fill="#FFFFFF" stroke="#225C9F" stroke-width="2"/>
 <circle cx="57" cy="36" r="4" fill="#FFFFFF" stroke="#225C9F" stroke-width="2"/>
 </g>
-<text x="480" y="229" fill="#096C70" font-size="27" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">运动预测</text>
-<text x="480" y="265" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">跟踪每个目标</text>
-<text x="480" y="295" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">50、100、250 毫秒</text>
-<rect x="644" y="66" width="296" height="261" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
-<g transform="translate(701 82)">
+<text x="480" y="278" fill="#096C70" font-size="27" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">运动预测</text>
+<text x="480" y="314" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">跟踪每个目标</text>
+<text x="480" y="344" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">50、100、250 毫秒</text>
+<rect x="644" y="115" width="296" height="261" rx="13" fill="#FFFFFF" stroke="#C7D8DF"/>
+<g transform="translate(701 131)">
 <path d="M18 6V101" stroke="#C7D8DF" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M18 14q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#287551" stroke-width="1.3" fill="#287551" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M18 36q-10 0-10-10q10 0 10 10q10 0 10-10q-10 0-10 10" stroke="#287551" stroke-width="1.3" fill="#287551" opacity="0.78" stroke-linecap="round" stroke-linejoin="round" />
@@ -83,7 +88,7 @@
 <path d="M79 57l5 8 5-8" stroke="#287551" stroke-width="2.4" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="106" cy="60" r="4.5" fill="#096C70" stroke="#FFFFFF" stroke-width="2"/>
 </g>
-<text x="792" y="229" fill="#287551" font-size="27" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">机器人仿真</text>
-<text x="792" y="265" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">在作物行间规划路线</text>
-<text x="792" y="295" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">ROS 2  ·  Gazebo</text>
+<text x="792" y="278" fill="#287551" font-size="27" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="650" text-anchor="middle" letter-spacing="0">机器人仿真</text>
+<text x="792" y="314" fill="#122C45" font-size="22" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">在大豆行间规划路线</text>
+<text x="792" y="344" fill="#455F75" font-size="19" font-family="Segoe UI, Helvetica, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">ROS 2  ·  Gazebo</text>
 </svg>

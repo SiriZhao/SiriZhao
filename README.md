@@ -17,13 +17,13 @@
 
 I’m **Siri Zhao**, an undergraduate at **Nanjing Agricultural University** (2025 cohort). I major in **Agronomy** and minor in **Computer Science and Technology**.
 
-I spend much of my time on **PestMotion**, our agricultural robot. I study how it can follow an insect as it moves through the leaves, turns suddenly or slips out of view.
+I spend much of my time on **PestMotion**, a robot that patrols soybean fields on its own and uses a laser to kill insect pests. I write the software that tracks insects and predicts where they’ll move, even when they jump or slip behind a leaf.
 
 A few of my open-source projects started in class. I wrote **CleanText Studio** so I could keep editing the equations in my lab notes after exporting them to Word. I built **CodeTrail** because I wanted to rewind a program and see exactly when a variable changed.
 
 ## Featured projects
 
-01 [**PestMotion**](#user-content-01--pestmotion) · Agricultural robotics · [Jump replay](https://sirizhao.github.io/#jump)<br>
+01 [**PestMotion**](#user-content-01--pestmotion) · Soybean pest control · [Jump replay](https://sirizhao.github.io/#jump)<br>
 02 [**CleanText Studio**](#user-content-02--cleantext-studio) · Document tools · v3.5.0<br>
 03 [**Alpha Mosaic**](#user-content-03--alpha-mosaic) · AI agents for research · v0.8.0<br>
 04 [**CodeTrail**](#user-content-04--codetrail) · Programming practice · v2.2.0<br>
@@ -31,9 +31,9 @@ A few of my open-source projects started in class. I wrote **CleanText Studio** 
 
 ### 01 · PestMotion
 
-**Undergraduate research in agricultural robotics**<br>Phase I on-device integration complete
+**Robotic pest control for soybeans · Undergraduate research**<br>Phase I on-device integration complete
 
-By the time the robot has processed a frame, the insect it spotted may already be in the air. I’m trying to predict where it will be by the time the robot can react.
+Our team adapted a **RoboMaster infantry robot** for autonomous patrols and laser pest control in soybean fields. Timing matters. An insect can be sitting on a leaf when the camera captures a frame and already be in the air by the time the Jetson processes it.
 
 <div>
 <a href="https://sirizhao.github.io/#jump"><picture>
@@ -52,7 +52,7 @@ I’m responsible for the robot’s **NVIDIA Jetson Orin NX** and for **robot si
   <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-mobile-dark.svg">
   <source media="(max-width: 620px)" srcset="assets/profile/pestmotion-architecture-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/pestmotion-architecture-dark.svg">
-  <img src="assets/profile/pestmotion-architecture-light.svg" alt="Two cameras feed a Jetson, which tracks targets and forecasts motion. I test routes in simulation." width="100%">
+  <img src="assets/profile/pestmotion-architecture-light.svg" alt="PestMotion, a RoboMaster infantry robot adapted for autonomous patrols and laser pest control in soybean fields. The diagram shows dual-camera vision, motion prediction and robot simulation." width="100%">
 </picture>
 
 #### Algorithm · Tracking an insect through a turn
@@ -90,7 +90,7 @@ I built the simulation in Gazebo. I fuse wheel odometry and IMU readings with an
 
 [Block a lane on the sample map](https://sirizhao.github.io/#route) and see how many extra steps the robot takes to reach the same spot.
 
-Timing matters here. If a prediction looks 100 milliseconds ahead and reaches the planner after 60 milliseconds, the robot has 40 milliseconds left to act. I replay two simulated streams over ROS 2 and DDS, pause one receiver, then check which messages reach it when it resumes.
+If a prediction looks 100 milliseconds ahead and reaches the planner after 60 milliseconds, the robot has 40 milliseconds left to act. I replay two simulated streams over ROS 2 and DDS, pause one receiver, then check which messages reach it when it resumes.
 
 Next I’ll map image coordinates to the robot’s frame and work with my teammates on the RoboMaster C board and chassis controls. I’d like to test how far the robot needs to move sideways to see a target again after a leaf blocks the camera.
 
@@ -268,7 +268,7 @@ I adapted the tutor to multiple models and evaluated it across 12 original scena
 - **Computer vision and perception** · Reconnecting a track after a target disappears from view.
 - **Embedded systems and edge AI** · Deciding what to run on the camera and what to send to the Jetson.
 - **Robotics and intelligent machines** · Timing the steps between a camera exposure and the first movement of the chassis.
-- **Smart and precision agriculture** · Choosing routes and camera angles that account for row spacing and overlapping leaves.
+- **Smart and precision agriculture** · How can a robot spot pests early as the soybean canopy grows denser?
 
 #### In my software projects
 
@@ -320,6 +320,6 @@ One detail took some care. If you switch keys twice in quick succession, the fir
 
 I’m looking for research collaborations and internships in **embodied AI, autonomous driving and AI agent development**. I’d be especially interested in work on robot perception and control, motion forecasting, deploying models on edge devices or getting several agents to tackle a problem together.
 
-If you’re working on a simulator, a field robot or a tool for AI agents, I’d love to hear what you’re trying to figure out. My contact details are in my [résumé](https://sirizhao.github.io/#resume).
+If you’re working on robot simulation, crop protection or tools for AI agents, I’d love to hear what you’re trying to figure out. My contact details are in my [résumé](https://sirizhao.github.io/#resume).
 
 <p align="center"><a href="https://github.com/SiriZhao">@SiriZhao</a> · <a href="https://github.com/SiriZhao/CleanText-Studio/discussions">CleanText discussions</a> · <a href="#user-content-about-me">Back to top ↑</a></p>

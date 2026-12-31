@@ -104,7 +104,9 @@ def check_page(text: str, lang: int) -> list[str]:
     tracks = re.findall(r"^#### (\w+) · ", research, re.M)
     if tracks != (["Algorithm", "Vision", "Robotics"], ["算法", "视觉", "机器人"])[lang]:
         failures.append(f"{name}: check PestMotion research sections: {tracks}")
-    for term in ("Jetson Orin NX", "Gazebo", "YOLO", "RoboMaster", "Nav2"):
+    field_work = (("RoboMaster infantry robot", "soybean", "autonomous", "laser"),
+                  ("RoboMaster 步兵战车", "智能大豆除虫机器人", "自动巡检", "激光杀虫"))[lang]
+    for term in ("Jetson Orin NX", "Gazebo", "YOLO", "Nav2", *field_work):
         if term not in research:
             failures.append(f"{name}: missing {term} in the robotics section")
     contact = sections.get(SECTIONS[-1][lang], "")

@@ -19,7 +19,7 @@ git diff --check
 
 Show PestMotion, CleanText Studio, Alpha Mosaic, CodeTrail and RecallForge Skill in that order. Keep the index near the introduction. Use a two-column Markdown table for the toolkit and a list for the nine interests so readers can search, copy and translate them. Keep implementation notes in disclosures and the main outcome of each project visible above them.
 
-PestMotion covers tracking, on-device vision and robot simulation. Siri handles the Jetson host and simulations. Teammates focus on YOLO vision, mechanical design and fabrication, and RoboMaster development. Siri plans to join the RoboMaster work. Distinguish on-device milestones, offline simulation and future integration plans when changing them. The camera, trajectory and coverage drawings illustrate the method. The Studio replay shows an actual session.
+PestMotion is a RoboMaster infantry robot adapted for autonomous patrols and laser pest control in soybean fields. Siri handles the Jetson host and robot simulation. Teammates focus on YOLO vision, mechanical design and fabrication, and RoboMaster development. Siri plans to join the RoboMaster work. Distinguish on-device milestones, offline simulation and future integration plans when changing them. The diagram shows the robot’s two tasks above three areas of research. The Studio replay shows tracking and prediction during an insect’s jump.
 
 ## Profile navigation
 

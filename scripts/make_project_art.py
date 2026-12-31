@@ -172,20 +172,30 @@ def heading(p, width, title, side):
 def pestmotion(p, zh, narrow):
     """The camera, track and map represent three different parts of the project."""
     title = "PestMotion"
-    caption = "农业机器人" if zh else "Agricultural robotics"
+    caption = "智能大豆除虫机器人" if zh else "Soybean pest control"
+    platform = "RoboMaster 步兵战车" if zh else "RoboMaster infantry robot"
+    tasks = ("自动巡检", "激光杀虫") if zh else ("Autonomous patrols", "Laser pest control")
     items = [
         ("双路视觉", "全图和局部一起看", "K230  →  Jetson Orin NX"),
         ("运动预测", "跟踪每个目标", "50、100、250 毫秒"),
-        ("机器人仿真", "在作物行间规划路线", "ROS 2  ·  Gazebo"),
+        ("机器人仿真", "在大豆行间规划路线", "ROS 2  ·  Gazebo"),
     ] if zh else [
         ("Two cameras", "Full frames and crops", "K230  →  Jetson Orin NX"),
         ("Motion prediction", "One track per target", "50, 100 and 250 ms"),
-        ("Robot simulation", "Routes between rows", "ROS 2  ·  Gazebo"),
+        ("Robot simulation", "Routes in soybean fields", "ROS 2  ·  Gazebo"),
     ]
-    w, h = (496, 562) if narrow else (960, 348)
+    w, h = (496, 611) if narrow else (960, 397)
     a = heading(p, w, title, caption)
+    # Keep the robot's field tasks distinct from the three research panels.
+    if narrow:
+        a.extend([dot(28, 77, 5, p["leaf"]), label(43, 84, tasks[0], p["ink"], 21, 600),
+                  dot(264, 77, 5, p["gold"]), label(279, 84, tasks[1], p["ink"], 21, 600)])
+    else:
+        a.extend([label(23, 84, platform, p["soft"], 21, 550),
+                  dot(362, 77, 5, p["leaf"]), label(377, 84, tasks[0], p["ink"], 22, 600),
+                  dot(673, 77, 5, p["gold"]), label(688, 84, tasks[1], p["ink"], 22, 600)])
     for i, (name, action, note) in enumerate(items):
-        x, y = (16, 63 + 163*i) if narrow else (20 + i*312, 66)
+        x, y = (16, 112 + 163*i) if narrow else (20 + i*312, 115)
         key = p[("blue", "teal", "leaf")[i]]
         a.append(rect(x, y, 464 if narrow else 296, 153 if narrow else 261, p["panel"], p["line"]))
         dx, dy = (x+11, y+20) if narrow else (x+57, y+16)
@@ -194,7 +204,8 @@ def pestmotion(p, zh, narrow):
         a.extend([label(tx, ty, name, key, 27 if zh else 25, 650, align),
                   label(tx, ty+36, action, p["ink"], 22, 500, align),
                   label(tx, ty+66, note, p["soft"], 19, 500, align)])
-    return svg(title, caption + " · " + " / ".join(" · ".join(r) for r in items), w, h, a, p)
+    summary = " · ".join((caption, platform, *tasks))
+    return svg(title, summary + " · " + " / ".join(" · ".join(r) for r in items), w, h, a, p)
 
 
 def ecosystem(p, zh, narrow):
